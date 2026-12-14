@@ -23,4 +23,5 @@ Cuando el usuario pida generar contenido con APIMart (imágenes, vídeo o texto)
 
 ## Verificado
 - Texto e imágenes (gpt-image-2): funcionan. La API devuelve el texto en streaming; el script lo reconstruye.
-- Vídeo y música: los campos de la petición no están verificados. Si un modelo los rechaza, lee el mensaje de error y ajusta con `--extra`.
+- Vídeo (veo3.1-fast-official, 16:9): funciona. Tardó unos 90 s y costó 0,32 $. El resultado viene en `result.videos[].url`.
+- Música y otros modelos de vídeo: sin probar. Si un modelo rechaza algún campo, lee el mensaje de error y ajusta con `--extra`.
