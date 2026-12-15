@@ -1,7 +1,7 @@
 # Registro de generación · anclas de MyMapache
 
 Modelo: `seedream-5-0-pro` · `resolution: 2K` · `output_format: png` · `watermark: false`.
-`01_master_frente.png` es la candidata 2 (`candidatas/01_master_c2.png`), elegida por el usuario. Los prompts `04b`, `05b` y `07b` son los originales con un único cambio en la frase de la cola.
+`01_master_frente.png` es la candidata 2 (`candidatas/01_master_c2.png`), elegida por el usuario. Los prompts `04b`, `05b` y `07b` son los originales con un único cambio en la frase de la cola. `07_retoque` es una edición del intento 2 de la 07 para dejar la cola con 2 anillos, a petición del usuario.
 Las rutas de referencia son relativas a la raíz del repositorio y van en el orden en que se enviaron.
 
 | Archivo | Prompt | Referencias | size | task_id | Fecha (UTC) | Coste ($) | Nota |
@@ -17,9 +17,10 @@ Las rutas de referencia son relativas a la raíz del repositorio y van en el ord
 | `mascota/ancla/05_espalda.png` | 05b | `mascota/ancla/01_master_frente.png`<br>`mascota/ancla/02_giro.png` | 3:4 | `task_01M9W8KDVK10ARTAEVC1JHXF8X` | 2026-12-15T07:11:38+00:00 | 0.0744 | intento 2: cola con 2 anillos en el 1 |
 | `mascota/ancla/06_expresiones.png` | 06 | `mascota/ancla/01_master_frente.png`<br>`mascota/ref/mymapache_ref_cabeza.png` | 1:1 | `task_01M9W8FDTS54KKM2197YPMRQ9J` | 2026-12-15T07:09:40+00:00 | 0.0744 | intento 1 |
 | `mascota/ancla/descartes/07_pose_marca_intento1.png` | 07 | `mascota/ancla/01_master_frente.png`<br>`mascota/ref/mymapache_ref_cabeza.png` | 3:4 | `task_01M9W8FDSDR8VS9JFZ6NKREJXC` | 2026-12-15T07:09:21+00:00 | 0.0744 | intento 1 |
-| `mascota/ancla/07_pose_marca.png` | 07b | `mascota/ancla/01_master_frente.png`<br>`mascota/ref/mymapache_ref_cabeza.png` | 3:4 | `task_01M9W8KCCC725A51784QQJEYCG` | 2026-12-15T07:11:37+00:00 | 0.0744 | intento 2: cola con 2 anillos y punta redonda en el 1 |
+| `mascota/ancla/descartes/07_pose_marca_intento2.png` | 07b | `mascota/ancla/01_master_frente.png`<br>`mascota/ref/mymapache_ref_cabeza.png` | 3:4 | `task_01M9W8KCCC725A51784QQJEYCG` | 2026-12-15T07:11:37+00:00 | 0.0744 | intento 2: cola con 2 anillos y punta redonda en el 1 |
+| `mascota/ancla/07_pose_marca.png` | 07_retoque | `mascota/ancla/descartes/07_pose_marca_intento2.png` | 3:4 | `task_01M9W8ZMSDG6RKVE6CH4DVDPGC` | 2026-12-15T07:18:13+00:00 | 0.072 | retoque del intento 2: cola con 2 anillos (petición del usuario) |
 
-**Total: 12 llamadas, 0.8832 $.**
+**Total: 13 llamadas, 0.9552 $.**
 
 ## Prompts enviados
 
@@ -136,6 +137,12 @@ Behind the feet, a single broad translucent coral highlighter stroke crosses the
 Keep identical: head shape, cheek tufts, ears, dark mask, nose, body proportions, cream belly, tail with three dark rings and slanted coral tip, colors and matte material.
 
 Eye-level camera, 85mm lens look, soft studio light, gentle contact shadow, seamless warm off-white background #FFFDF8, generous margin. One single character. The image contains no text or logos.
+```
+
+### 07_retoque
+
+```text
+Edit the reference image: change only the tail so it has exactly two dark #2B2A33 rings instead of three, with mint fur between them, and the same slanted chisel-cut coral tip. Keep everything else identical: character, pose, wink, highlighter marker, floor stroke, colors, material, lighting, framing and background.
 ```
 
 ### 07b
