@@ -7,3 +7,11 @@
 Prompt: `07_video_prompt.txt`.
 
 Revisión: el movimiento funciona (guiño, trazo en el suelo, vuelta a la pose), pero el personaje se sale de marca. Le salen ojos azules con iris y cejas, y el subrayador se convierte en un bolígrafo con capuchón negro, clip y una etiqueta con código de barras y pseudotexto.
+
+| Archivo | Modelo | Fotogramas | Parámetros | task_id | Fecha (UTC) | Coste ($) |
+|---|---|---|---|---|---|---|
+| `07_seedance_borrador_480p.mp4` | `seedance-2.5` (`draft: true`) | `07_primer_fotograma_9x16.png` como primer y último fotograma | 8 s · `size: adaptive` (sale en 9:16) · 480p · con audio | `task_01M9WB6TJ3NJX8ZX27QQ9JA1A2` | 2026-12-15T07:45 | 0.7726 (77 260 tokens, 10 $ por millón) |
+
+Prompt: `07_seedance_prompt.txt`.
+
+Revisión: se mantiene en marca. Los ojos siguen cremas con pupila oscura, el subrayador sigue coral y liso, y la cola mantiene los 2 anillos. Hace un bucle: empieza y termina en la pose de la 07, con el guiño.
