@@ -9,6 +9,7 @@ rows.sort(key=lambda r: (r["prompt_id"][:2], r["fecha"]))
 
 out = ["# Registro de generación · anclas de MyMapache", "",
        "Modelo: `seedream-5-0-pro` · `resolution: 2K` · `output_format: png` · `watermark: false`.",
+       "`01_master_frente.png` es la candidata 2 (`candidatas/01_master_c2.png`), elegida por el usuario. Los prompts `04b`, `05b` y `07b` son los originales con un único cambio en la frase de la cola.",
        "Las rutas de referencia son relativas a la raíz del repositorio y van en el orden en que se enviaron.", "",
        "| Archivo | Prompt | Referencias | size | task_id | Fecha (UTC) | Coste ($) | Nota |",
        "|---|---|---|---|---|---|---|---|"]
