@@ -15,3 +15,7 @@ Revisión: el movimiento funciona (guiño, trazo en el suelo, vuelta a la pose),
 Prompt: `07_seedance_prompt.txt`.
 
 Revisión: se mantiene en marca. Los ojos siguen cremas con pupila oscura, el subrayador sigue coral y liso, y la cola mantiene los 2 anillos. Hace un bucle: empieza y termina en la pose de la 07, con el guiño.
+| `07_seedance_1080p.mp4` | `seedance-2.5` (`draft_task_id` del borrador) | los del borrador | 1080p · H.265 de 10 bits | `task_01M9WBEV0305YPM20QF2MTR02P` | 2026-12-15T08:00 | 4.2991 (390 825 tokens, 11 $ por millón) |
+| `07_seedance_1080p_h264.mp4` | conversión local con ffmpeg | — | H.264 · 8 bits · CRF 16, para que se reproduzca en cualquier sitio | — | 2026-12-15 | 0 |
+
+Revisión del render en 1080p: idéntico al borrador y en marca.
