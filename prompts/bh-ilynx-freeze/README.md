@@ -9,6 +9,11 @@ El texto del prompt está en `prompt.txt`, en inglés porque el modelo lo sigue 
 - **v2** (task_01MA1ETW2FZYKF9948P1QPRHTV, 1,27 $): el arranque, el congelado y los detalles salen fieles, pero llega a los detalles con cortes secos, con la bici sobre el fondo soleado de las fotos, y el final vuelve al despegue.
 - **v3** (task_01MA1FCD8R6VVR03999WZSN5K2, 1,44 $). Resultado: detalles aún más nítidos y el final ya avanza hasta el aterrizaje, pero el modelo sigue montándolo con cortes y fondos de tierra en los primeros planos. Planteamiento: las fotos de detalle van recortadas (`c01`–`c03`) para quitar el fondo de tierra y sol. El prompt pide un solo vuelo de cámara sin cortes, con los primeros planos en el aire, sobre cielo gris y pinos, y con el aterrizaje al final. Dura 15 s. Se han quitado de las referencias las fotos de 3/4, amortiguador, plato y XTR para reducir el peso de los fondos soleados. En v3, `@图片1`–`@图片3` son los recortes, y `@图片10` y `@图片11` son el cockpit y la pipa.
 
+- **v4, por planos** (`planos/`, unos 1,67 $): 3 fotogramas clave hechos con gemini-3-pro-image-preview (`k1`–`k3`, 0,02 $ cada uno) y 4 vuelos de seedance-2.5 en modo primer/último fotograma (4 s cada uno, unos 0,39 $). Se montan con `montar.sh` entre el despegue real (MAIN, de 23,5 s a 25 s) y el descongelado real (de 25 s a 27,4 s), con los vuelos acelerados ×1,8 y el audio del MAIN. Total: 12,9 s.
+  - Encadenado: B (salto congelado → SPLIT PIVOT), C (SPLIT PIVOT → display), D (display → motor) y E (motor → salto congelado). El fotograma congelado es el del segundo 25 del MAIN (`i06`).
+  - Limitación: el modo primer/último fotograma no admite imágenes de referencia, así que la fidelidad de los detalles depende de los fotogramas clave.
+  - Para el final a 1080p, cada vuelo se pasa a 1080p con su `draft_task_id` y se vuelve a montar con `bash montar.sh MAIN.mp4 B.mp4 C.mp4 D.mp4 E.mp4 final.mp4 1920 1080`.
+
 ## Referencias
 
 ### Vídeos (sin audio; en total, 10 s de los 30 s permitidos)
