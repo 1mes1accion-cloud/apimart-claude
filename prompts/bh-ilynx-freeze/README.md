@@ -14,6 +14,8 @@ El texto del prompt está en `prompt.txt`, en inglés porque el modelo lo sigue 
   - Limitación: el modo primer/último fotograma no admite imágenes de referencia, así que la fidelidad de los detalles depende de los fotogramas clave.
   - Para el final a 1080p, cada vuelo se pasa a 1080p con su `draft_task_id` y se vuelve a montar con `bash montar.sh MAIN.mp4 B.mp4 C.mp4 D.mp4 E.mp4 final.mp4 1920 1080`.
 
+- **Final 1080p** (`outputs/BH-iLYNX+DL_congelado_final_1080p.mp4`, 12,9 s): los 4 vuelos pasados a 1080p con `draft_task_id` (task_01MA1GS13VA4E87WA5GKBZ7BMR, …GS1DVSH37MNEHQCHQTDV7, …GS1QZ8VSQMRCRK2BVRXRN, …GS22A43X5BEBEZFTM5YW0) a 2,16 $ cada uno (8,64 $). Textos pequeños imperfectos: el logo del display sale como "GL" en lugar de "dL", la letra pequeña de la pantalla no se lee y la placa del motor se lee casi como "N2S". "SPLIT PIVOT", "AVINOX" del display y el "0" están bien.
+
 ## Referencias
 
 ### Vídeos (sin audio; en total, 10 s de los 30 s permitidos)
