@@ -1,37 +1,38 @@
 ROLE
-You are a cinematographer and VFX director who makes premium mountain-bike product films with frozen-moment, bullet-time camera moves. Your priorities, in order: the bike looks exactly like the reference photos, the rider, location and grade match @视频1, and the camera move is smooth and dynamic.
+You are a cinematographer and VFX director who makes premium mountain-bike product films with frozen-moment, bullet-time camera moves. Your priorities, in order: one unbroken camera move with no cuts, the bike looks exactly like the references, and the rider, location and grade match @视频1.
 
 CONTEXT
-@视频1 is the master reference for the rider, location, grade and opening framing. It is a slow-motion low-angle shot from below. The rider launches off a pale rocky lip and flies across an overcast grey-white sky, above dark green pines and Mediterranean scrub. The rider wears all black: a black full-face helmet, a black jacket, black trousers and black gloves, and stretches one arm out in the air. The grade is cool, desaturated and moody, close to monochrome; the red bike is the only saturated color in the frame.
+@视频1 is the master reference for the rider, location, grade and opening framing. It is a slow-motion low-angle shot from below. The rider launches off a pale rocky lip and flies across an overcast grey-white sky, above dark green pines and Mediterranean scrub. The rider wears all black: a black full-face helmet, a black jacket, black trousers and black gloves, and stretches one arm out in the air. The grade is cool, desaturated and moody, close to monochrome; the red bike is the only saturated color.
 @图片6 is the exact frame where time freezes: the rider's pose, the bike angle and the position in the sky.
-@视频2 is a reference for camera language only: the freeze at the top of the jump, then fast wide-angle swoops and an orbit around and under the frozen rider. Take nothing else from @视频2: not its rider, bike, sunny blue sky, location or on-screen text.
-The bike is a BH iLYNX+ DL full-suspension carbon e-MTB in gloss metallic candy red. It has big white "BH" letters on the down tube, a gold-stanchion Fox 38 fork with blue top caps, a gold Kashima dropper post, a Fox Float X rear shock, a black Avinox motor at the bottom bracket, black e*thirteen Helix R cranks, a Shimano XTR drivetrain, and Maxxis tires on black DT Swiss rims. Keep its shapes, colors, logos, text and proportions identical in every frame.
-- @图片1: left (non-drive side) chainstay with the white printed text "SPLIT PIVOT" and three small gear icons before it.
+@视频2 is a reference for camera language only: the freeze at the top of the jump, then one continuous fast wide-angle flight around and under the frozen rider, with no cuts. Take nothing else from @视频2: not its rider, bike, sunny blue sky, location or on-screen text.
+The bike is a BH iLYNX+ DL full-suspension carbon e-MTB in gloss metallic candy red. It has big white "BH" letters on the down tube, a gold-stanchion Fox 38 fork with blue top caps, a gold Kashima dropper post, a Fox Float X rear shock, a black Avinox motor at the bottom bracket, black e*thirteen Helix R cranks, and black DT Swiss rims with Maxxis tires. Keep its shapes, colors, logos, text and proportions identical in every frame.
+Detail references (copy the design and the text only; relight them with the overcast daylight of @视频1):
+- @图片1: the white printed text "SPLIT PIVOT", with three small gear icons before it, on the left (non-drive side) chainstay.
 - @图片2 and @图片5: the Avinox color display set into the top of the frame just behind the head tube, with the white "iLYNX+ DL" logo below it. The screen shows what is in @图片2: "Turbo", a large "0", "km/h", "18:55" and "100%".
-- @图片3 and @图片4: the Avinox motor on the left side of the bottom bracket: a round ribbed black cover with "AVINOX" and a red "M2S" badge, inside the black motor guard, next to the crank arm.
-- @图片7 to @图片15: the full bike and its other parts. @图片4, @图片5, @图片8 and @图片9 are studio 3D renders: use them only for the shape of the bike and ignore their red studio backgrounds and lighting.
+- @图片3 and @图片4: the round ribbed black Avinox motor cover, with "AVINOX" and a red "M2S" badge, on the left side of the bottom bracket next to the black crank arm.
+- @图片7 to @图片11: the full bike, cockpit and head tube. @图片4, @图片5, @图片8 and @图片9 are studio 3D renders: use them only for the shape of the bike and ignore their red studio backgrounds.
 
 TASK
-One continuous 12-second shot in 16:9, with no cuts and no scene changes.
+One continuous 15-second shot in 16:9: a single unbroken camera flight through a frozen moment, with no cuts, no dissolves and no scene changes.
 0-2.5 s: The opening of @视频1: the same low angle and slow motion. The rider launches off the rocky lip and rises into the overcast sky.
-2.5 s: At the top of the jump, in the exact pose of @图片6, the whole world freezes: rider, bike, wheels, dust, leaves and clouds stop dead. Only the camera keeps moving, with the energy of @视频2.
-2.5-4.5 s, detail 1: The camera swoops in an orbit around the frozen rider to the rear left of the bike and pushes in close to the left chainstay. The text "SPLIT PIVOT" fills the frame, sharp and perfectly legible, exactly as in @图片1. Then a quick pull-back to a wide view of the frozen rider.
-4.5-6.5 s, detail 2: The camera rises above the rider and looks down past the knees onto the front of the frame. It pushes in on the Avinox display behind the head tube; the screen glows exactly as in @图片2. Then a quick pull-back.
-6.5-8.5 s, detail 3: The camera dives down to the left side of the bottom bracket and pushes in on the round Avinox motor cover with the red "M2S" badge, exactly as in @图片3. Then a pull-back.
-8.5-9.5 s: The camera pulls out wide and returns to the low angle from below of @图片6.
-9.5-12 s: Time unfreezes and the slow motion of @视频1 resumes on the same trajectory. The rider flies on across the sky, drops toward the landing and leaves the frame.
+2.5 s: At the top of the jump, in the exact pose of @图片6, the whole world freezes: rider, bike, wheels, dust, pine needles and clouds hang motionless in mid-air. Only the camera keeps moving.
+2.5-5 s, detail 1: Without cutting, the camera flies up from below and curves around the rear of the frozen rider to the left side of the bike, then glides in along the left chainstay until the text "SPLIT PIVOT" fills the frame, sharp and legible as in @图片1. Behind the chainstay: the spokes of the rear wheel, the grey sky and the dark pines out of focus. Then it pulls back out.
+5-7.5 s, detail 2: The camera keeps flying, rises over the rider's back and looks straight down between the frozen black knees onto the top of the frame. It pushes in on the Avinox display behind the head tube; the screen glows as in @图片2. The ground is far below, small and out of focus. Then it pulls back out.
+7.5-10 s, detail 3: The camera keeps flying, sweeps down past the rider's left foot and pushes in on the round Avinox motor cover with the red "M2S" badge, as in @图片3. The grey sky shows behind it. Then it pulls back out.
+10-11 s: The camera flies back out to a wide view and settles on the low angle from below of @图片6, in one smooth move.
+11-15 s: Time unfreezes and the slow motion of @视频1 resumes. The rider flies forward over and past the camera and lands on the dirt landing beyond. The suspension compresses, a burst of dust rises, and the rider rides away out of frame. Time only moves forward: the rider never goes back to the take-off lip.
 
 STYLE
-Photorealistic premium film, cinema camera, matching the grade of @视频1: cool, desaturated, soft overcast daylight. The gloss red paint glows as the only strong color. Shallow depth of field in the close-ups, with frozen dust and pine needles softly out of focus in the air. Fast, smooth camera moves with speed ramps into and out of each close-up, slight wide-angle distortion on the swoops as in @视频2, and no camera shake.
+Photorealistic premium film, cinema camera, matching the grade of @视频1: cool, desaturated, soft overcast daylight. The gloss red paint is the only strong color. Shallow depth of field in the close-ups, with frozen dust and pine needles softly out of focus around the bike. Fast, smooth flight with speed ramps into and out of each close-up, slight wide-angle distortion on the swoops as in @视频2, and no camera shake.
 
 EXAMPLES
-Do: the camera glides about 30 cm from the chainstay; the letters "SPLIT PIVOT" are razor sharp and correctly spelled; the soft grey sky reflects in the red lacquer; frozen dust hangs behind.
-Do: a high angle over the handlebar shows the display screen clearly, with the rider's frozen black knees framing it on both sides.
-Do: the motor close-up shows the ribbed round cover and the small red "M2S" badge, crisp, with the black crank arm in the foreground.
-Do not: garbled or invented text, a different bike color or frame shape, the rider moving during the freeze, a sunny blue sky, a red studio background, a cut to another location, or a different rider.
+Do: the camera glides about 30 cm from the chainstay while the frozen rear wheel and grey sky stay visible around it; the letters "SPLIT PIVOT" are razor sharp and correctly spelled.
+Do: a high angle over the rider's back shows the display between the black knees, with the ground far below.
+Do: the motor close-up shows the ribbed round cover and the small red "M2S" badge with the black crank arm in the foreground and the overcast sky behind.
+Do not: cut to separate product shots; show the bike standing on the ground; use a sunny dry dirt background, a blue sky or a red studio background in any close-up; play time backwards; use garbled text; change the bike's color or shape; move the rider during the freeze.
 
 AUDIO
-Wind and the low rumble of the take-off. At the freeze, a deep whoosh and then near silence, with a soft airy tone during the camera moves and a subtle click at each close-up. At the unfreeze, the wind rushes back.
+Wind and the low rumble of the take-off. At the freeze, a deep whoosh and then near silence, with a soft airy tone during the camera flight and a subtle click at each close-up. At the unfreeze the wind rushes back, followed by the heavy landing thud and the tires on dirt.
 
 CONSTRAINTS
-The bike's geometry, colors and logos never change. Only the "BH", "SPLIT PIVOT", "AVINOX", "M2S" and "iLYNX+ DL" markings shown in the reference photos appear. No added text, titles, subtitles or watermark on screen. The rider stays identical to @视频1, with the helmet on throughout.
+The bike's geometry, colors and logos never change. Only the "BH", "SPLIT PIVOT", "AVINOX", "M2S" and "iLYNX+ DL" markings shown in the references appear. No added text, titles, subtitles or watermark on screen. The rider stays identical to @视频1, with the helmet on throughout.

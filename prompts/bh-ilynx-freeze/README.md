@@ -2,7 +2,12 @@
 
 El texto del prompt está en `prompt.txt`, en inglés porque el modelo lo sigue mejor. Los rótulos `@视频N` y `@图片N` son los que documenta APIMart: el número es la posición en `video_urls` y en `image_urls`, empezando en 1.
 
-`request_draft.json` es la petición enviada, con las URL de las referencias subidas a APIMart. Esas URL caducan a los 3 días.
+`request_draft.json` es la petición del borrador v2 (12 s) y `request_draft_v3.json` la del v3 (15 s). Ambas llevan las URL de las referencias subidas a APIMart, que caducan a los 3 días.
+
+## Versiones
+
+- **v2** (task_01MA1ETW2FZYKF9948P1QPRHTV, 1,27 $): el arranque, el congelado y los detalles salen fieles, pero llega a los detalles con cortes secos, con la bici sobre el fondo soleado de las fotos, y el final vuelve al despegue.
+- **v3** (task_01MA1FCD8R6VVR03999WZSN5K2): las fotos de detalle van recortadas (`c01`–`c03`) para quitar el fondo de tierra y sol. El prompt pide un solo vuelo de cámara sin cortes, con los primeros planos en el aire, sobre cielo gris y pinos, y con el aterrizaje al final. Dura 15 s. Se han quitado de las referencias las fotos de 3/4, amortiguador, plato y XTR para reducir el peso de los fondos soleados. En v3, `@图片1`–`@图片3` son los recortes, y `@图片10` y `@图片11` son el cockpit y la pipa.
 
 ## Referencias
 
