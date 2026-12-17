@@ -1,0 +1,19 @@
+{
+  "model": "seedance-2.5",
+  "prompt": "Bullet-time shot inside a frozen moment. Everything in the world is completely frozen and motionless: the mountain biker in all black, the gloss candy-red BH iLYNX+ DL e-MTB, both wheels, the dust particles, the pine trees and the clouds. Nothing moves except the camera. One continuous, smooth, fast camera flight with no cuts, with speed ramps: it accelerates out of the first frame and decelerates into the last frame. Cinema camera, slight wide-angle feel, cool desaturated overcast grade; the red paint is the only saturated color. The bike keeps its exact shape, colors and markings as in the first and last frames. No added text, no watermark. Camera path: from the top view of the display, the camera swoops down along the left side of the frozen rider, past the left knee and shoe, and settles low beside the bottom bracket on the round Avinox motor cover with the red \"M2S\" badge.",
+  "size": "adaptive",
+  "duration": 4,
+  "generate_audio": false,
+  "draft": true,
+  "resolution": "480p",
+  "image_with_roles": [
+    {
+      "url": "https://getapib.org/image/9998202505651548-942f0f77-4e80-4730-8288-c4a4c540d1e1-k2.jpg",
+      "role": "first_frame"
+    },
+    {
+      "url": "https://getapib.org/image/9998202505651096-08f988b4-25f6-4196-b38e-5537ba7c7b8e-k3.jpg",
+      "role": "last_frame"
+    }
+  ]
+}
