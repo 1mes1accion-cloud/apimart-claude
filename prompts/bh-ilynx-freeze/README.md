@@ -19,6 +19,9 @@ El texto del prompt está en `prompt.txt`, en inglés porque el modelo lo sigue 
 - **Final con textos corregidos** (`outputs/BH-iLYNX+DL_congelado_final_1080p_textos.mp4`): se hace con `planos/post_textos.py`, que sigue con flujo óptico el display (fotogramas 127–162) y la tapa del motor (186–214). Sobre ellos pega la pantalla real de la foto 38, el logo "iLYNX+ dL" del render Display_Pantalla.mp4 (borrando antes el "GL" falso) y la placa "M2S" de la foto 68, con color igualado y fundidos de 3 fotogramas. Necesita `opencv-python-headless`. Sin corregir: el "AVINOX" en relieve de la tapa del motor, que se ve poco.
   `python3 planos/post_textos.py final_1080p.mp4 salida.mp4 i02_display.jpg i03_motor_m2s.jpg disp4k.png`, donde `disp4k.png` es el fotograma del segundo 9,5 de Display_Pantalla.mp4.
 
+- **v2 del final** (`outputs/BH-iLYNX+DL_congelado_final_1080p_v2.mp4`, 12,36 s): al alejarse del Split Pivot, la cámara dejaba ver el sillín sin rider (fotogramas 101–113). `planos/transicion_whip.py` los quita y oculta el salto con un barrido vertical de 4+4 fotogramas, con desenfoque direccional y un leve zoom, del 100 al 114. Desde el 114 el rider ya aparece montado. La música sigue sin cortes.
+  `python3 planos/transicion_whip.py final_textos.mp4 final_v2.mp4 100 114 4 90`
+
 ## Referencias
 
 ### Vídeos (sin audio; en total, 10 s de los 30 s permitidos)
