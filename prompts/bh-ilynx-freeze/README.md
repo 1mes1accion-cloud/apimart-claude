@@ -7,7 +7,7 @@ El texto del prompt está en `prompt.txt`, en inglés porque el modelo lo sigue 
 ## Versiones
 
 - **v2** (task_01MA1ETW2FZYKF9948P1QPRHTV, 1,27 $): el arranque, el congelado y los detalles salen fieles, pero llega a los detalles con cortes secos, con la bici sobre el fondo soleado de las fotos, y el final vuelve al despegue.
-- **v3** (task_01MA1FCD8R6VVR03999WZSN5K2): las fotos de detalle van recortadas (`c01`–`c03`) para quitar el fondo de tierra y sol. El prompt pide un solo vuelo de cámara sin cortes, con los primeros planos en el aire, sobre cielo gris y pinos, y con el aterrizaje al final. Dura 15 s. Se han quitado de las referencias las fotos de 3/4, amortiguador, plato y XTR para reducir el peso de los fondos soleados. En v3, `@图片1`–`@图片3` son los recortes, y `@图片10` y `@图片11` son el cockpit y la pipa.
+- **v3** (task_01MA1FCD8R6VVR03999WZSN5K2, 1,44 $). Resultado: detalles aún más nítidos y el final ya avanza hasta el aterrizaje, pero el modelo sigue montándolo con cortes y fondos de tierra en los primeros planos. Planteamiento: las fotos de detalle van recortadas (`c01`–`c03`) para quitar el fondo de tierra y sol. El prompt pide un solo vuelo de cámara sin cortes, con los primeros planos en el aire, sobre cielo gris y pinos, y con el aterrizaje al final. Dura 15 s. Se han quitado de las referencias las fotos de 3/4, amortiguador, plato y XTR para reducir el peso de los fondos soleados. En v3, `@图片1`–`@图片3` son los recortes, y `@图片10` y `@图片11` son el cockpit y la pipa.
 
 ## Referencias
 
