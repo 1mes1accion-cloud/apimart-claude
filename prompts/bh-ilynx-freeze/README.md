@@ -64,3 +64,23 @@ python3 apimart.py raw POST /videos/generations '{"model":"seedance-2.5","draft_
 - El display está en la parte superior del cuadro, justo detrás de la pipa, no en el tubo diagonal. El prompt lo sitúa ahí.
 - Si el texto "SPLIT PIVOT" sale deformado, prueba otras semillas (`"seed"`). Si no se arregla, se puede corregir en postproducción.
 - Las URL de subida a APIMart (`/v1/uploads/images` y `/v1/uploads/videos`, con `retention_days=3`) son gratuitas en el tramo de 3 días.
+
+## Making of para redes (vertical 9:16)
+
+`making_of/making_of.py` monta un vídeo de 45 s a 1080x1920 y 30 fps que va del vídeo real al resultado final:
+
+1. Gancho
+2. Plano real y congelado en el segundo 25
+3. Tres fotogramas clave hechos con gemini-3-pro-image
+4. Cuatro vuelos encadenados con seedance-2.5. El tramo del sillín vacío del vuelo 2 se salta y se enseña después.
+5. Montaje
+6. Retoques: textos del display y del motor (antes/después) y el barrido que tapa el sillín vacío
+7. Resultado final y cierre
+
+Los borradores iniciales con fotos estáticas no aparecen. La música es la del MAIN desde el segundo 15, con whooshes sintetizados en los cambios de sección.
+
+```bash
+python3 making_of/making_of.py making_of/config.ejemplo.json outputs/making_of_BH-iLYNX_vertical.mp4
+```
+
+`config.ejemplo.json` lleva las rutas que se usaron en la sesión. Cámbialas por las tuyas.

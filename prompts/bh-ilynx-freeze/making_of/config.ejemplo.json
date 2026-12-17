@@ -1,0 +1,10 @@
+{
+ "real_clip": "/tmp/claude-0/s/138445439629/scratchpad/refs/v1_main_salto.mp4",
+ "freeze": "/tmp/claude-0/s/138445439629/scratchpad/refs/i06_main_congelado_25s.jpg",
+ "keys": ["/home/user/apimart-claude/outputs/task_task_01MA1G3DPT16812685C4C24M9A_0.jpg","/home/user/apimart-claude/outputs/task_task_01MA1G3JE2Y9TM43SJFGWE9K2E_0.jpg","/home/user/apimart-claude/outputs/task_task_01MA1G3JY1FXKAH1EYBH5M2XH9_0.jpg"],
+ "flights": ["/home/user/apimart-claude/outputs/task_task_01MA1GS13VA4E87WA5GKBZ7BMR_0.mp4","/home/user/apimart-claude/outputs/task_task_01MA1GS1DVSH37MNEHQCHQTDV7_0.mp4","/home/user/apimart-claude/outputs/task_task_01MA1GS1QZ8VSQMRCRK2BVRXRN_0.mp4","/home/user/apimart-claude/outputs/task_task_01MA1GS22A43X5BEBEZFTM5YW0_0.mp4"],
+ "final_raw": "/home/user/apimart-claude/outputs/BH-iLYNX+DL_congelado_final_1080p.mp4",
+ "final_textos": "/home/user/apimart-claude/outputs/BH-iLYNX+DL_congelado_final_1080p_textos.mp4",
+ "final_v2": "/home/user/apimart-claude/outputs/BH-iLYNX+DL_congelado_final_1080p_v2.mp4",
+ "music": "/mnt/user-data/uploads/a1e22a1b-9cec-4583-9f7d-eda77faed1bd/BH-iLYNX+DL-MAIN.mp4"
+}
