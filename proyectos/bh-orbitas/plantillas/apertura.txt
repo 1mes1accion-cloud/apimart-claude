@@ -1,0 +1,27 @@
+[ROLE]
+You are a world-class commercial cinematographer and FPV operator shooting a premium launch film for a high-end electric mountain bike brand.
+
+[CONTEXT]
+This is the opening shot of a vertical 9:16 social-media film. The film then continues with fast 180-degree orbits around different bikes, so this shot must end in a fast camera move to the left that can cut straight into the next orbit. Speed ramps are refined later in the edit.
+
+[MATERIAL]
+The first frame is @图片1: a photo of the {bike_name} in its location. It is the ground truth for the bike, the location and the light.
+
+[SUBJECT]
+{bike_description} The bike stands still and upright on its own, alone, with no rider.
+
+[LOCATION]
+{location}
+
+[TASK - CAMERA MOVE]
+One single continuous shot of {duration} seconds.
+- 0 to 0.8 s: the image stays completely still, exactly like the photograph.
+- Then the camera suddenly rushes forward and down toward the bike in a fast FPV-style push-in, with strong motion blur, passing close to the BH logo on the frame.
+- Last second: the camera whips around the front of the bike to the left at high speed, with heavy motion blur, the bike staying centred.
+Ultra-wide 16 mm lens, low angle, smooth and controlled even when fast.
+
+[STYLE]
+Photorealistic premium bike commercial. {light} Crisp detail on the carbon frame, colour grade matching the photo, light film grain.
+
+[CONSTRAINTS]
+The bike stays identical to the photo and never moves, rotates, floats or deforms; logos and lettering stay exactly as in the photo. No people, no rider, no other bikes, no text, no subtitles, no watermark, no added logos, no cuts.

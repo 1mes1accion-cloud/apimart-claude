@@ -1,0 +1,51 @@
+{
+  "comun": {
+    "modelo": "seedance-2.5",
+    "aspecto": "9:16",
+    "duracion": 5,
+    "audio": false,
+    "video_ref": "outputs/bh-orbitas/ref/orbita_ref.mp4",
+    "usar_video_ref": false,
+    "curva_orbita": [[0, 6], [0.3, 2], [0.5, 0.8], [0.7, 2], [1, 6]]
+  },
+  "apertura": {
+    "bici": "ilynx-dl",
+    "foto": "fotos/ilynx-dl/02-tres-cuartos.jpg",
+    "duracion": 4,
+    "congelado": 0.6,
+    "curva": [[0, 4], [0.4, 4], [0.6, 0.8], [0.8, 2], [1, 4]]
+  },
+  "bicis": [
+    {
+      "id": "ilynx-dl",
+      "nombre": "BH iLynx+ DL",
+      "fotos": [
+        "fotos/ilynx-dl/03-perfil-vertical.jpg",
+        "fotos/ilynx-dl/02-tres-cuartos.jpg",
+        "fotos/ilynx-dl/01-perfil-ancho.jpg",
+        "fotos/ilynx-dl/04-detalle-trasero.jpg",
+        "fotos/ilynx-dl/05-detalle-delantero.jpg",
+        "fotos/ilynx-dl/06-detalle-cuadro.jpg"
+      ],
+      "descripcion": "A full-suspension carbon electric mountain bike: glossy candy-red carbon frame with a large white 'BH' logo on the down tube, motor and battery integrated in the down tube, gold Fox Factory fork with black lowers, gold Fox rear shock, gold dropper seatpost with a black saddle, Shimano 12-speed drivetrain with a large silver cassette, black DT Swiss wheels and black Maxxis tyres with white lettering.",
+      "localizacion": "A dry Mediterranean mountain-bike trail: pale sandy dirt track that rises into a smooth berm behind the bike, low green scrub, holm oaks and pine trees on both sides, a grey stormy sky.",
+      "luz": "Soft overcast daylight under a grey stormy sky, no hard shadows.",
+      "centro": 0.5
+    },
+    {
+      "id": "ilynx-nx",
+      "nombre": "BH iLynx+ NX",
+      "fotos": [
+        "fotos/ilynx-nx/03-perfil-vertical.jpg",
+        "fotos/ilynx-nx/01-tres-cuartos.jpg",
+        "fotos/ilynx-nx/02-perfil-ancho.jpg",
+        "fotos/ilynx-nx/04-detalle-delantero.jpg",
+        "fotos/ilynx-nx/05-detalle-trasero.jpg"
+      ],
+      "descripcion": "A full-suspension carbon electric mountain bike: glossy black raw-carbon frame with a copper-gold 'BH' logo on the down tube, silver-grey rear triangle, motor and battery integrated in the down tube, Fox Factory fork with gold stanchions and orange-gold Fox logos, Fox Float X rear shock, black dropper seatpost and saddle, Shimano 12-speed drivetrain, black DT Swiss wheels and black Maxxis Minion tyres with white lettering.",
+      "localizacion": "A red-clay mountain-bike trail on top of a small dirt ridge, surrounded by bright yellow flowering gorse bushes and green shrubs, with a soft out-of-focus green meadow valley in the background.",
+      "luz": "Warm late-afternoon sunlight, soft and golden, gentle shadows.",
+      "centro": 0.5
+    }
+  ]
+}

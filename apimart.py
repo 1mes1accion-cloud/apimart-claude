@@ -11,6 +11,7 @@ Ejemplos:
   python3 apimart.py image "un gato astronauta, estilo acuarela" --size 1:1
   python3 apimart.py video "olas al atardecer" --model sora-2 --duration 10
   python3 apimart.py task <task_id> --wait
+  python3 apimart.py upload foto.jpg clip.mp4
 """
 import argparse
 import json
@@ -51,6 +52,31 @@ def request(method, path, body=None):
         return json.loads(text or "{}")
     except json.JSONDecodeError:
         sys.exit(f"Respuesta no JSON: {text[:1000]}")
+    except urllib.error.HTTPError as e:
+        sys.exit(f"HTTP {e.code}: {e.read().decode(errors='replace')}")
+
+
+def upload(path, kind=None):
+    """Sube un archivo local a /uploads/{images|videos|audios} y devuelve la respuesta (con `url`)."""
+    import mimetypes
+    import uuid
+    ext = os.path.splitext(path)[1].lower()
+    kind = kind or ("videos" if ext in (".mp4", ".mov", ".webm") else
+                    "audios" if ext in (".mp3", ".wav", ".m4a") else "images")
+    boundary = uuid.uuid4().hex
+    mime = mimetypes.guess_type(path)[0] or "application/octet-stream"
+    with open(path, "rb") as f:
+        payload = f.read()
+    body = (f"--{boundary}\r\nContent-Disposition: form-data; name=\"file\"; "
+            f"filename=\"{os.path.basename(path)}\"\r\nContent-Type: {mime}\r\n\r\n").encode() \
+        + payload + f"\r\n--{boundary}--\r\n".encode()
+    req = urllib.request.Request(f"{BASE_URL}/uploads/{kind}", data=body, method="POST", headers={
+        "Authorization": f"Bearer {API_KEY}",
+        "Content-Type": f"multipart/form-data; boundary={boundary}",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=300) as r:
+            return json.loads(r.read().decode())
     except urllib.error.HTTPError as e:
         sys.exit(f"HTTP {e.code}: {e.read().decode(errors='replace')}")
 
@@ -159,6 +185,9 @@ def main():
     v.add_argument("--extra", help="JSON con campos adicionales para el cuerpo")
     v.add_argument("--no-wait", action="store_true")
 
+    up = sub.add_parser("upload", help="Subir imagen/vídeo/audio local y obtener una URL pública")
+    up.add_argument("files", nargs="+")
+
     t = sub.add_parser("task", help="Consultar una tarea")
     t.add_argument("task_id")
     t.add_argument("--wait", action="store_true")
@@ -195,6 +224,9 @@ def main():
             body["image_urls"] = a.image_url
         body.update(json.loads(a.extra) if a.extra else {})
         finish_async(request("POST", "/videos/generations", body), not a.no_wait, "vid")
+    elif a.cmd == "upload":
+        for f in a.files:
+            print(f"{f}\t{upload(f).get('url')}")
     elif a.cmd == "task":
         res = wait_task(a.task_id) if a.wait else request("GET", f"/tasks/{a.task_id}")
         print(json.dumps(res, indent=2, ensure_ascii=False))

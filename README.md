@@ -21,6 +21,7 @@ python3 apimart.py chat "Escribe un eslogan" --model gpt-5-mini
 python3 apimart.py image "un gato astronauta, acuarela" --model gpt-image-2 --size 1:1
 python3 apimart.py video "olas al atardecer" --model veo3.1-fast-official --no-wait
 python3 apimart.py task <task_id> --wait
+python3 apimart.py upload foto.jpg
 python3 apimart.py raw POST /ruta '{"campo": "valor"}'
 ```
 
