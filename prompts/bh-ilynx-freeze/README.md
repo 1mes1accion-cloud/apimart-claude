@@ -16,6 +16,9 @@ El texto del prompt está en `prompt.txt`, en inglés porque el modelo lo sigue 
 
 - **Final 1080p** (`outputs/BH-iLYNX+DL_congelado_final_1080p.mp4`, 12,9 s): los 4 vuelos pasados a 1080p con `draft_task_id` (task_01MA1GS13VA4E87WA5GKBZ7BMR, …GS1DVSH37MNEHQCHQTDV7, …GS1QZ8VSQMRCRK2BVRXRN, …GS22A43X5BEBEZFTM5YW0) a 2,16 $ cada uno (8,64 $). Textos pequeños imperfectos: el logo del display sale como "GL" en lugar de "dL", la letra pequeña de la pantalla no se lee y la placa del motor se lee casi como "N2S". "SPLIT PIVOT", "AVINOX" del display y el "0" están bien.
 
+- **Final con textos corregidos** (`outputs/BH-iLYNX+DL_congelado_final_1080p_textos.mp4`): se hace con `planos/post_textos.py`, que sigue con flujo óptico el display (fotogramas 127–162) y la tapa del motor (186–214). Sobre ellos pega la pantalla real de la foto 38, el logo "iLYNX+ dL" del render Display_Pantalla.mp4 (borrando antes el "GL" falso) y la placa "M2S" de la foto 68, con color igualado y fundidos de 3 fotogramas. Necesita `opencv-python-headless`. Sin corregir: el "AVINOX" en relieve de la tapa del motor, que se ve poco.
+  `python3 planos/post_textos.py final_1080p.mp4 salida.mp4 i02_display.jpg i03_motor_m2s.jpg disp4k.png`, donde `disp4k.png` es el fotograma del segundo 9,5 de Display_Pantalla.mp4.
+
 ## Referencias
 
 ### Vídeos (sin audio; en total, 10 s de los 30 s permitidos)
