@@ -148,28 +148,44 @@ Ajustes por bici en `bicis.json`:
 
 Orden personalizado: `python3 orbitas.py montar --orden apertura ilynx-nx ilynx-dl`.
 
-### Logos 3D flotantes y cierre de marca (`logos.py`)
+### Logos inflados en 3D y cierre de marca (`logos.py` + `render_logo.py`)
 
 Los logos se ponen en el montaje, no en la generación: el prompt prohíbe textos añadidos, así el modelo no los deforma. Los archivos están en `logos/` (fuera de git, como las fotos).
 
-- **Posición** (`logo` de cada bici en `bicis.json`): `lugar` arriba o abajo, `y` = centro vertical como fracción del alto, `ancho` y `alto_max` = tamaño máximo. Se colocan en la franja libre por encima o por debajo de la bici, con aire a los dos lados.
+- **Volumen inflado**: la silueta del logo se convierte en una malla 3D cerrada que se abomba como un globo. La altura es `sqrt(2u)`, con `∇²u = -1` dentro de la silueta: un trazo fino queda como un tubo redondo y las zonas anchas como una almohada.
+- **Render realista** con Blender (Cycles): plástico lacado con capa de barniz (blanco o negro), tres luces de área y desenfoque de movimiento. Los reflejos salen de un mapa de entorno hecho con el propio fotograma de la escena.
+- **Sin giro propio**: el logo es un objeto fijo en la escena, alineado con la bici, y la cámara lo rodea en la misma órbita que a ella. Al principio se ve de canto (vista frontal de la bici), de cara en el perfil y otra vez de canto en la trasera. `orbita` da el ángulo de cámara real del clip en cada fracción (0° = frente, 90° = perfil, 180° = trasera). Pasa por la misma rampa, así que va deprisa en los extremos y despacio en el perfil.
+- **Posición** (`logo` de cada bici en `bicis.json`): `lugar` arriba o abajo, `y` = centro vertical como fracción del alto, `ancho` y `alto_max` = tamaño máximo. Se colocan en la franja libre por encima o por debajo de la bici, con aire a los dos lados. La cámara está a la altura del buje, así que ve los logos de arriba un poco desde abajo y los de abajo un poco desde arriba.
 - **Color**: con `"color": "auto"` se mide el fondo de la caja del logo en 5 fotogramas. Se elige blanco o negro, el que conserve más contraste (WCAG) en el peor de ellos. `"blanco"` o `"negro"` lo fija a mano.
-- **Fondos mixtos**: los logos negros llevan un halo claro muy difuso. Sobre fondo claro no se ve y sobre zonas oscuras separa el logo del fondo (iLynx+ NX pasa de pradera luminosa a arbustos oscuros).
+- **`engordar`**: ensancha los trazos finos con bordes redondos (radio en fracción del ancho del logo, p. ej. `0.005`). Así el volumen inflado se nota también en logos de línea fina (iLynx+ DL, Gravel X AT…); con `0` se respeta el grosor original.
+- **Negro lacado**: el logo negro usa poco mapa de entorno. Si no, el barniz refleja el cielo y parece plata.
 - **`en_linea`**: pone en una sola línea un logo apilado; el bloque de abajo pasa a la derecha. Se usa con Atom+ NX, porque sobre la bici no hay altura libre para la versión apilada.
-- **3D**: el logo se extruye en capas con los cantos sombreados. Lleva una ligera inclinación: la cámara está a la altura del buje, así que se ve la cara inferior de los logos de arriba y la superior de los de abajo. Gira hasta ±26° siguiendo la órbita, rápido en los extremos y lento en el perfil, igual que la rampa. Además flota con un vaivén suave y proyecta una sombra difusa.
-- **Aparición**: entra con un fundido mientras la cámara frena y sale antes del corte, así los cortes secos quedan limpios.
-- **Cierre** (`comun.cierre`): tras la última órbita hay un corte a negro de 0,35 s. Después el logo BH blanco aparece girando en 3D y queda flotando hasta los 3,2 s.
+- **Aparición**: fundido corto al entrar y al salir de cada órbita, para que los cortes secos queden limpios. Entre medias flota con un vaivén muy suave.
+- **Cierre** (`comun.cierre`): tras la última órbita hay un corte a negro de 0,35 s. Después aparece el logo BH blanco inflado, mientras la cámara termina de rodearlo (de 62° a 90°, frenando), y queda flotando hasta los 3,2 s.
 - `python3 orbitas.py montar --sin-logos` monta sin logos ni cierre.
+- **Requisitos**: un Python 3.13 con `bpy` y `scipy`. Por ejemplo:
+
+```bash
+python3 -m venv --system-site-packages ~/blender-venv && ~/blender-venv/bin/pip install bpy scipy
+```
+
+```bash
+BH_BLENDER_PY=~/blender-venv/bin/python python3 orbitas.py montar
+```
+
+  El render tarda unos 0,5 s por fotograma en borrador (48 muestras) y más en final (128 muestras, 1080p).
 
 ## 7. Costes (precio de tu cuenta, consultado en `/v1/pricing/model`)
 
-| | 480p (borrador) | 1080p (final) |
-|---|---|---|
-| seedance-2.5 por segundo | 0,096 $ | 0,535 $ |
-| Clip de órbita de 5 s | 0,48 $ | 2,67 $ |
-| Vídeo de 7 bicis + apertura (39 s) | ~3,7 $ | ~21 $ |
+| seedance-2.5 | 480p (borrador) | 720p | 1080p | 4k |
+|---|---|---|---|---|
+| Por segundo | 0,096 $ | 0,216 $ | 0,535 $ | 0,861 $ |
+| Clip de órbita de 5 s | 0,48 $ | 1,08 $ | 2,67 $ | 4,30 $ |
+| 7 clips | 3,4 $ | 7,6 $ | 18,7 $ | 30,1 $ |
 
-La referencia de vídeo se cobra aparte, por sus segundos (2,4 s).
+La referencia de vídeo se cobra aparte, por sus segundos (2,4 s): un 8 % más por clip que la usa.
+
+`muse-video-ext` (consultado el 18‑dic‑2026) solo admite `720p` o `auto` y cuesta 0,012 $/s (0,06 $ por clip de 5 s). No sube de calidad respecto a seedance 1080p/4k. Además no parte de los borradores (`draft_task_id` es de seedance), así que habría que generar las órbitas de nuevo.
 
 ## 8. Resultado de la primera prueba (borradores 480p, 17‑dic‑2026)
 

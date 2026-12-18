@@ -301,7 +301,7 @@ def cmd_montar(a):
             conf = dict(b["logo"], centro=centro)
             con_logo = p.replace(".mp4", "_logo.mp4")
             logos.logo_en_pieza(p, con_logo, W, H, 30, os.path.join(AQUI, conf["archivo"]), conf,
-                                mapa_origen(curva, dur, centro))
+                                mapa_origen(curva, dur, centro), final=a.final)
             p = con_logo
         piezas.append(p)
     if not piezas:
@@ -310,7 +310,7 @@ def cmd_montar(a):
     if fin and not a.sin_logos:
         p = os.path.join(tmp, f"{len(piezas):02d}_cierre.mp4")
         logos.cierre(p, W, H, 30, os.path.join(AQUI, fin["archivo"]), dur=fin.get("duracion", 3.2),
-                     ancho=fin.get("ancho", 0.52))
+                     ancho=fin.get("ancho", 0.52), final=a.final)
         print(f"cierre: pantalla negra + {fin['archivo']} ({fin.get('duracion', 3.2)} s)")
         piezas.append(p)
     lista = os.path.join(tmp, "lista.txt")
