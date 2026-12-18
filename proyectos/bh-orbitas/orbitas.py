@@ -102,6 +102,7 @@ def construir(cfg, clave, estado, subir=True):
     plantilla = open(os.path.join(AQUI, "plantillas", "orbita.txt")).read()
     prompt = plantilla.format(image_refs=refs, bike_name=b["nombre"], video_ref_line=linea_video,
                               bike_description=b["descripcion"], location=b["localizacion"],
+                              position=b.get("posicion", "on its own in the middle of the trail"),
                               duration=dur, mid=f"{dur / 2:g}", hero_ref="@图片1", light=b["luz"])
     cuerpo = {
         "model": com["modelo"], "prompt": prompt, "duration": dur, "size": com["aspecto"],
@@ -245,7 +246,7 @@ def cmd_montar(a):
     W, H = (1080, 1920) if a.final else (540, 960)
     encuadre = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1"
     tareas = estado.get("tareas", {})
-    orden = a.orden or ["apertura"] + [b["id"] for b in cfg["bicis"]]
+    orden = a.orden or ([] if cfg.get("apertura", {}).get("omitir") else ["apertura"]) + [b["id"] for b in cfg["bicis"]]
     tmp = tempfile.mkdtemp(prefix="montaje_", dir=SALIDA)
     piezas = []
     for clave in orden:

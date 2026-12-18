@@ -1,5 +1,5 @@
 [ROLE]
-You are a world-class commercial cinematographer and gimbal operator shooting a premium launch film for a high-end electric mountain bike brand.
+You are a world-class commercial cinematographer and gimbal operator shooting a premium launch film for a premium bicycle brand.
 
 [CONTEXT]
 This clip is ONE segment of a vertical 9:16 social-media film made of many separate clips: one bike and one location per clip. Every clip uses exactly the same camera move, so the edit can chain them with seamless orbital transitions: the end of each clip flows into the start of the next one. Speed ramps are added later in the edit, so the camera must move at a smooth, constant speed, in one single take with no cuts.
@@ -8,7 +8,7 @@ This clip is ONE segment of a vertical 9:16 social-media film made of many separ
 {image_refs} are photos of the same real bike, the {bike_name}. They are the ground truth for the bike's design, proportions, colours, logos and components, and for the location and light.
 {video_ref_line}
 [SUBJECT]
-{bike_description} The bike stands still and upright on its own in the middle of the trail, alone, with no rider.
+{bike_description} The bike stands still and upright, {position}, alone, with no rider.
 
 [LOCATION]
 {location}
@@ -21,7 +21,7 @@ One single continuous shot of {duration} seconds: a 180-degree orbit around the 
 Camera at wheel-hub height (about 50 cm), slight low angle, constant distance of about 2 metres, ultra-wide 16 mm lens with mild barrel distortion, gimbal-smooth. Strong parallax: the background sweeps continuously across the frame behind the bike.
 
 [STYLE]
-Photorealistic premium bike commercial. {light} Crisp detail on the carbon frame and components, colour grade matching the photos, light film grain, motion blur only on the background.
+Photorealistic premium bike commercial. {light} Crisp detail on the frame and components, colour grade matching the photos, light film grain, motion blur only on the background.
 
 [CONSTRAINTS]
 The bike stays identical to the photos in every frame and never moves, rotates, floats or deforms; logos and lettering stay exactly as in the photos. No people, no rider, no other bikes, no animals, no text, no subtitles, no watermark, no added logos, no cuts, no zoom, no camera shake, no slow motion, no time-lapse.

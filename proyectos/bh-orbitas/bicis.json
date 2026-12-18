@@ -13,7 +13,8 @@
     "foto": "fotos/ilynx-dl/02-tres-cuartos.jpg",
     "duracion": 4,
     "congelado": 0.6,
-    "curva": [[0, 4], [0.4, 4], [0.6, 0.8], [0.8, 2], [1, 4]]
+    "curva": [[0, 4], [0.4, 4], [0.6, 0.8], [0.8, 2], [1, 4]],
+    "omitir": true
   },
   "bicis": [
     {
@@ -30,7 +31,8 @@
       "descripcion": "A full-suspension carbon electric mountain bike: glossy candy-red carbon frame with a large white 'BH' logo on the down tube, motor and battery integrated in the down tube, gold Fox Factory fork with black lowers, gold Fox rear shock, gold dropper seatpost with a black saddle, Shimano 12-speed drivetrain with a large silver cassette, black DT Swiss wheels and black Maxxis tyres with white lettering.",
       "localizacion": "A dry Mediterranean mountain-bike trail: pale sandy dirt track that rises into a smooth berm behind the bike, low green scrub, holm oaks and pine trees on both sides, a grey stormy sky.",
       "luz": "Soft overcast daylight under a grey stormy sky, no hard shadows.",
-      "centro": 0.5
+      "centro": 0.5,
+      "posicion": "on its own in the middle of the trail"
     },
     {
       "id": "ilynx-nx",
@@ -45,7 +47,76 @@
       "descripcion": "A full-suspension carbon electric mountain bike: glossy black raw-carbon frame with a copper-gold 'BH' logo on the down tube, silver-grey rear triangle, motor and battery integrated in the down tube, Fox Factory fork with gold stanchions and orange-gold Fox logos, Fox Float X rear shock, black dropper seatpost and saddle, Shimano 12-speed drivetrain, black DT Swiss wheels and black Maxxis Minion tyres with white lettering.",
       "localizacion": "A red-clay mountain-bike trail on top of a small dirt ridge, surrounded by bright yellow flowering gorse bushes and green shrubs, with a soft out-of-focus green meadow valley in the background.",
       "luz": "Warm late-afternoon sunlight, soft and golden, gentle shadows.",
-      "centro": 0.5
+      "centro": 0.5,
+      "posicion": "on its own in the middle of the trail"
+    },
+    {
+      "id": "carretera-plata",
+      "nombre": "BH silver carbon road bike",
+      "fotos": [
+        "fotos/carretera-plata/01-perfil.jpg",
+        "fotos/carretera-plata/02-perfil-ancho.jpg",
+        "fotos/carretera-plata/03-frontal.jpg",
+        "fotos/carretera-plata/04-frontal-alto.jpg"
+      ],
+      "descripcion": "A carbon road bike: metallic silver-grey frame with a large black 'BH' logo on the down tube and a small black 'BH' logo on the fork leg, black one-piece carbon handlebar and stem, black seatpost and saddle, Shimano 105 2x12 groupset with black chainrings and a black BH crank arm, disc brakes, black deep-rim carbon wheels with black Hutchinson tyres, a black water bottle in the frame.",
+      "localizacion": "A narrow mountain road of grey asphalt with a white dashed centre line winding uphill behind the bike, a tall pine forest on the left and a grassy bank with fallen orange pine needles on the right.",
+      "posicion": "in the middle of the road, on the white centre line",
+      "luz": "Soft, slightly hazy daylight filtered through the pine trees."
+    },
+    {
+      "id": "carretera-negra",
+      "nombre": "BH black carbon aero road bike",
+      "fotos": [
+        "fotos/carretera-negra/01-perfil-vertical.jpg",
+        "fotos/carretera-negra/02-perfil-ancho.jpg",
+        "fotos/carretera-negra/03-frontal.jpg"
+      ],
+      "descripcion": "A carbon aero road bike: glossy black raw-carbon frame with an iridescent pink-and-silver 'BH' logo on the down tube, black integrated cockpit with a small blue accent, black saddle, a small red rear light on the seatpost, Shimano Dura-Ace 2x12 groupset, disc brakes, deep black carbon wheels with white 'Stealth' graphics and black Pirelli P Zero tyres with white lettering, an empty black bottle cage.",
+      "localizacion": "A mountain-pass road of light grey asphalt with a faded white centre line curving away behind the bike, rounded hills covered in dry golden grass and dark scrub, a deep blue sky.",
+      "posicion": "in the middle of the road, on the faded centre line",
+      "luz": "Bright, clear sunlight with crisp shadows of the bike on the asphalt."
+    },
+    {
+      "id": "xc-roja",
+      "nombre": "BH red carbon cross-country mountain bike",
+      "fotos": [
+        "fotos/xc-roja/01-perfil.jpg",
+        "fotos/xc-roja/02-perfil-ancho.jpg",
+        "fotos/xc-roja/03-detalle-frontal.jpg"
+      ],
+      "descripcion": "A full-suspension carbon cross-country mountain bike: satin dark-red / burgundy carbon frame with a subtle tonal 'BH' logo on the down tube and a white 'BH' logo on the head tube, gold Fox Factory fork with black lowers and orange Fox logos, small gold rear shock, black seatpost and saddle, Shimano XT 12-speed drivetrain with a silver cassette, black wheels with black Maxxis tyres.",
+      "localizacion": "A quarry: dark grey gravel ground in front of a tall pale-grey rock face with layered stone texture, a dry-stone wall and green shrubs at the top right.",
+      "posicion": "on the dark gravel, a few metres in front of the rock face",
+      "luz": "Low warm sunlight raking across the rock face, long soft shadows."
+    },
+    {
+      "id": "gravel-plata",
+      "nombre": "BH silver carbon gravel bike",
+      "fotos": [
+        "fotos/gravel-plata/01-perfil.jpg",
+        "fotos/gravel-plata/02-perfil-cerca.jpg",
+        "fotos/gravel-plata/03-perfil-ancho.jpg",
+        "fotos/gravel-plata/04-frontal.jpg"
+      ],
+      "descripcion": "A carbon gravel bike: glossy light silver-grey frame with a large dark-grey 'BH' logo on the down tube and a black 'BH' logo on the head tube, black rear stays, brown leather-look saddle and brown perforated bar tape, black FSA stem and drop handlebar, Shimano GRX 1x12 groupset, disc brakes, black wheels with tan-wall gravel tyres.",
+      "localizacion": "A straight gravel path through a dense green forest tunnel of tall trees, grassy edges, scattered dry white leaves on the path, bright light at the end of the tunnel.",
+      "posicion": "in the middle of the gravel path",
+      "luz": "Soft green-filtered summer light with dappled sun patches."
+    },
+    {
+      "id": "urbana-champan",
+      "nombre": "BH champagne electric city bike",
+      "fotos": [
+        "fotos/urbana-champan/01-perfil-vertical.jpg",
+        "fotos/urbana-champan/02-perfil-ancho.jpg",
+        "fotos/urbana-champan/03-tres-cuartos-delantero.jpg",
+        "fotos/urbana-champan/04-tres-cuartos-trasero.jpg"
+      ],
+      "descripcion": "A step-through electric city bike: matte champagne-gold aluminium frame with the battery integrated in the down tube and a light-blue 'BH' logo, black suspension fork, black rear rack, black mudguards, side kickstand, black saddle, upright handlebar with a small display, black wheels with black reflective-stripe tyres.",
+      "localizacion": "A historic cobbled lane: a whitewashed brick wall with a black-painted base and terracotta roof tiles on top, green rose bushes and black-framed windows behind it, an arched dark-green wooden door with an autumn wreath, cobblestones covered with fallen brown autumn leaves.",
+      "posicion": "on its kickstand on the cobblestones, about one metre in front of the white wall, which stays behind the bike during the whole orbit",
+      "luz": "Soft overcast autumn daylight."
     }
   ]
 }

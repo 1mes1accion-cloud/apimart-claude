@@ -1,5 +1,5 @@
 [ROLE]
-You are a world-class commercial cinematographer and FPV operator shooting a premium launch film for a high-end electric mountain bike brand.
+You are a world-class commercial cinematographer and FPV operator shooting a premium launch film for a premium bicycle brand.
 
 [CONTEXT]
 This is the opening shot of a vertical 9:16 social-media film. The film then continues with fast 180-degree orbits around different bikes, so this shot must end in a fast camera move to the left that can cut straight into the next orbit. Speed ramps are refined later in the edit.
