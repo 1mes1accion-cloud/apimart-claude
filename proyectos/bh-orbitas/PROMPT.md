@@ -4,15 +4,15 @@ Vídeo vertical 9:16 para redes: **7 bicis, 7 localizaciones y una órbita de 18
 
 **Norma de costes:** antes de lanzar cualquier vídeo se indica el coste y se espera confirmación. Todas las pruebas, a 480p.
 
-| # | id | Bici (nombre provisional) | Localización |
+| # | id | Bici | Localización |
 |---|---|---|---|
 | 1 | `ilynx-dl` | iLynx+ DL, roja | Sendero mediterráneo de arena |
 | 2 | `ilynx-nx` | iLynx+ NX, negra | Tierra roja y aulagas |
-| 3 | `carretera-plata` | Carretera, plata | Carretera de montaña entre pinos |
-| 4 | `carretera-negra` | Carretera aero, negra | Puerto de montaña, cielo azul |
-| 5 | `xc-roja` | XC doble suspensión, burdeos | Cantera de roca gris |
-| 6 | `gravel-plata` | Gravel, plata | Túnel verde de bosque |
-| 7 | `urbana-champan` | Eléctrica urbana, champán | Callejón empedrado, hojas de otoño |
+| 3 | `irs1` | iRS1 | Carretera de montaña entre pinos |
+| 4 | `ultralight` | Ultralight | Puerto de montaña, cielo azul |
+| 5 | `lynx-sls` | Lynx SLS | Cantera de roca gris |
+| 6 | `gravel-x-at` | Gravel X AT | Túnel verde de bosque |
+| 7 | `atom-nx` | Atom+ NX | Callejón empedrado, hojas de otoño |
 
 **Logos flotantes:** se ponen en el montaje, no en la generación. Así se ven exactos y se pueden animar.
 
