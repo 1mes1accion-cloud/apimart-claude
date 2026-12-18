@@ -6,15 +6,70 @@
     "audio": false,
     "video_ref": "outputs/bh-orbitas/ref/orbita_ref.mp4",
     "usar_video_ref": false,
-    "curva_orbita": [[0, 6], [0.3, 2], [0.5, 0.8], [0.7, 2], [1, 6]],
-    "orden_montaje": ["ilynx-dl+ref", "ultralight+ref", "atom-nx+ref", "gravel-x-at+ref", "lynx-sls+ref", "ilynx-nx", "irs1+ref"]
+    "curva_orbita": [
+      [
+        0,
+        6
+      ],
+      [
+        0.3,
+        2
+      ],
+      [
+        0.5,
+        0.8
+      ],
+      [
+        0.7,
+        2
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    "orden_montaje": [
+      "ilynx-dl+ref",
+      "ultralight+ref",
+      "atom-nx+ref",
+      "gravel-x-at+ref",
+      "lynx-sls+ref",
+      "ilynx-nx",
+      "irs1+ref"
+    ],
+    "cierre": {
+      "archivo": "logos/bh-logo-white.webp",
+      "duracion": 3.2,
+      "ancho": 0.52
+    }
   },
   "apertura": {
     "bici": "ilynx-dl",
     "foto": "fotos/ilynx-dl/02-tres-cuartos.jpg",
     "duracion": 4,
     "congelado": 0.6,
-    "curva": [[0, 4], [0.4, 4], [0.6, 0.8], [0.8, 2], [1, 4]],
+    "curva": [
+      [
+        0,
+        4
+      ],
+      [
+        0.4,
+        4
+      ],
+      [
+        0.6,
+        0.8
+      ],
+      [
+        0.8,
+        2
+      ],
+      [
+        1,
+        4
+      ]
+    ],
     "omitir": true
   },
   "bicis": [
@@ -33,7 +88,15 @@
       "localizacion": "A dry Mediterranean mountain-bike trail: pale sandy dirt track that rises into a smooth berm behind the bike, low green scrub, holm oaks and pine trees on both sides, a grey stormy sky.",
       "luz": "Soft overcast daylight under a grey stormy sky, no hard shadows.",
       "centro": 0.5,
-      "posicion": "on its own in the middle of the trail"
+      "posicion": "on its own in the middle of the trail",
+      "logo": {
+        "archivo": "logos/ilynx-dl.webp",
+        "lugar": "abajo",
+        "y": 0.905,
+        "ancho": 0.5,
+        "alto_max": 0.085,
+        "color": "auto"
+      }
     },
     {
       "id": "ilynx-nx",
@@ -49,7 +112,14 @@
       "localizacion": "A red-clay mountain-bike trail on top of a small dirt ridge, surrounded by bright yellow flowering gorse bushes and green shrubs, with a soft out-of-focus green meadow valley in the background.",
       "luz": "Warm late-afternoon sunlight, soft and golden, gentle shadows.",
       "centro": 0.5,
-      "posicion": "on its own in the middle of the trail"
+      "posicion": "on its own in the middle of the trail",
+      "logo": {
+        "archivo": "logos/ilynx-nx.png",
+        "lugar": "arriba",
+        "y": 0.15,
+        "ancho": 0.6,
+        "color": "auto"
+      }
     },
     {
       "id": "irs1",
@@ -64,7 +134,15 @@
       "localizacion": "A narrow mountain road of grey asphalt with a white dashed centre line winding uphill behind the bike, a tall pine forest on the left and a grassy bank with fallen orange pine needles on the right.",
       "posicion": "in the middle of the road, on the white centre line",
       "luz": "Soft, slightly hazy daylight filtered through the pine trees.",
-      "centro": 0.75
+      "centro": 0.75,
+      "logo": {
+        "archivo": "logos/irs1.png",
+        "lugar": "abajo",
+        "y": 0.86,
+        "ancho": 0.35,
+        "alto_max": 0.11,
+        "color": "auto"
+      }
     },
     {
       "id": "ultralight",
@@ -77,7 +155,14 @@
       "descripcion": "A carbon aero road bike: glossy black raw-carbon frame with an iridescent pink-and-silver 'BH' logo on the down tube, black integrated cockpit with a small blue accent, black saddle, a small red rear light on the seatpost, Shimano Dura-Ace 2x12 groupset, disc brakes, deep black carbon wheels with white 'Stealth' graphics and black Pirelli P Zero tyres with white lettering, an empty black bottle cage.",
       "localizacion": "A mountain-pass road of light grey asphalt with a faded white centre line curving away behind the bike, rounded hills covered in dry golden grass and dark scrub, a deep blue sky.",
       "posicion": "in the middle of the road, on the faded centre line",
-      "luz": "Bright, clear sunlight with crisp shadows of the bike on the asphalt."
+      "luz": "Bright, clear sunlight with crisp shadows of the bike on the asphalt.",
+      "logo": {
+        "archivo": "logos/ultralight.png",
+        "lugar": "arriba",
+        "y": 0.11,
+        "ancho": 0.62,
+        "color": "auto"
+      }
     },
     {
       "id": "lynx-sls",
@@ -91,7 +176,15 @@
       "localizacion": "A quarry: dark grey gravel ground in front of a tall pale-grey rock face with layered stone texture, a dry-stone wall and green shrubs at the top right.",
       "posicion": "on the dark gravel, a few metres in front of the rock face",
       "luz": "Low warm sunlight raking across the rock face, long soft shadows.",
-      "centro": 0.55
+      "centro": 0.55,
+      "logo": {
+        "archivo": "logos/lynx-sls.png",
+        "lugar": "arriba",
+        "y": 0.095,
+        "ancho": 0.45,
+        "alto_max": 0.09,
+        "color": "auto"
+      }
     },
     {
       "id": "gravel-x-at",
@@ -106,7 +199,15 @@
       "localizacion": "A straight gravel path through a dense green forest tunnel of tall trees, grassy edges, scattered dry white leaves on the path, bright light at the end of the tunnel.",
       "posicion": "in the middle of the gravel path",
       "luz": "Soft green-filtered summer light with dappled sun patches.",
-      "centro": 0.55
+      "centro": 0.55,
+      "logo": {
+        "archivo": "logos/gravel-x-at.webp",
+        "lugar": "arriba",
+        "y": 0.15,
+        "ancho": 0.5,
+        "alto_max": 0.12,
+        "color": "auto"
+      }
     },
     {
       "id": "atom-nx",
@@ -121,7 +222,16 @@
       "localizacion": "A historic cobbled lane: a whitewashed brick wall with a black-painted base and terracotta roof tiles on top, green rose bushes and black-framed windows behind it, an arched dark-green wooden door with an autumn wreath, cobblestones covered with fallen brown autumn leaves.",
       "posicion": "on its kickstand on the cobblestones, about one metre in front of the white wall, which stays behind the bike during the whole orbit",
       "luz": "Soft overcast autumn daylight.",
-      "centro": 0.55
+      "centro": 0.55,
+      "logo": {
+        "archivo": "logos/atom-nx.png",
+        "lugar": "arriba",
+        "y": 0.09,
+        "ancho": 0.55,
+        "alto_max": 0.075,
+        "color": "auto",
+        "en_linea": true
+      }
     }
   ]
 }

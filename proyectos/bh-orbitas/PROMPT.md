@@ -148,6 +148,19 @@ Ajustes por bici en `bicis.json`:
 
 Orden personalizado: `python3 orbitas.py montar --orden apertura ilynx-nx ilynx-dl`.
 
+### Logos 3D flotantes y cierre de marca (`logos.py`)
+
+Los logos se ponen en el montaje, no en la generación: el prompt prohíbe textos añadidos, así el modelo no los deforma. Los archivos están en `logos/` (fuera de git, como las fotos).
+
+- **Posición** (`logo` de cada bici en `bicis.json`): `lugar` arriba o abajo, `y` = centro vertical como fracción del alto, `ancho` y `alto_max` = tamaño máximo. Se colocan en la franja libre por encima o por debajo de la bici, con aire a los dos lados.
+- **Color**: con `"color": "auto"` se mide el fondo de la caja del logo en 5 fotogramas. Se elige blanco o negro, el que conserve más contraste (WCAG) en el peor de ellos. `"blanco"` o `"negro"` lo fija a mano.
+- **Fondos mixtos**: los logos negros llevan un halo claro muy difuso. Sobre fondo claro no se ve y sobre zonas oscuras separa el logo del fondo (iLynx+ NX pasa de pradera luminosa a arbustos oscuros).
+- **`en_linea`**: pone en una sola línea un logo apilado; el bloque de abajo pasa a la derecha. Se usa con Atom+ NX, porque sobre la bici no hay altura libre para la versión apilada.
+- **3D**: el logo se extruye en capas con los cantos sombreados. Lleva una ligera inclinación: la cámara está a la altura del buje, así que se ve la cara inferior de los logos de arriba y la superior de los de abajo. Gira hasta ±26° siguiendo la órbita, rápido en los extremos y lento en el perfil, igual que la rampa. Además flota con un vaivén suave y proyecta una sombra difusa.
+- **Aparición**: entra con un fundido mientras la cámara frena y sale antes del corte, así los cortes secos quedan limpios.
+- **Cierre** (`comun.cierre`): tras la última órbita hay un corte a negro de 0,35 s. Después el logo BH blanco aparece girando en 3D y queda flotando hasta los 3,2 s.
+- `python3 orbitas.py montar --sin-logos` monta sin logos ni cierre.
+
 ## 7. Costes (precio de tu cuenta, consultado en `/v1/pricing/model`)
 
 | | 480p (borrador) | 1080p (final) |

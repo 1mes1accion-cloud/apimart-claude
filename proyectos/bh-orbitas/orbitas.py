@@ -24,6 +24,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.abspath(os.path.join(AQUI, "..", ".."))
 sys.path.insert(0, RAIZ)
 import apimart  # noqa: E402
+import logos  # noqa: E402
 
 SALIDA = os.path.join(RAIZ, "outputs", "bh-orbitas")
 ESTADO = os.path.join(SALIDA, "estado.json")
@@ -234,6 +235,29 @@ def expr_rampa(curva, dur, centro=0.5):
     return f"({expr})/TB", acumulado
 
 
+def mapa_origen(curva, dur, centro=0.5, n=4000):
+    """Función t_salida -> fracción del clip generado, inversa de la rampa de expr_rampa."""
+    def remap(x):
+        return x * centro / 0.5 if x <= 0.5 else centro + (x - 0.5) * (1 - centro) / 0.5
+    xs = [remap(x) * dur for x, _ in curva]
+    vs = [v for _, v in curva]
+    T = [dur * i / n for i in range(n + 1)]
+    salida = [0.0]
+    for a, b in zip(T, T[1:]):
+        v = sum(_interp(t, xs, vs) for t in (a, (a + b) / 2, b)) / 3
+        salida.append(salida[-1] + (b - a) / v)
+    return lambda t: _interp(t, salida, T) / dur
+
+
+def _interp(x, xs, ys):
+    if x <= xs[0]:
+        return ys[0]
+    for (x0, y0), (x1, y1) in zip(zip(xs, ys), zip(xs[1:], ys[1:])):
+        if x <= x1:
+            return y0 + (y1 - y0) * (x - x0) / (x1 - x0) if x1 > x0 else y1
+    return ys[-1]
+
+
 def codificar(entrada_args, vf, destino):
     cmd = ["ffmpeg", "-v", "error", "-y", *entrada_args, "-an", "-vf", vf, "-r", "30",
            "-c:v", "libx264", "-crf", "16", "-preset", "medium", "-pix_fmt", "yuv420p", destino]
@@ -273,9 +297,22 @@ def cmd_montar(a):
         p = os.path.join(tmp, f"{len(piezas):02d}_{clave}.mp4")
         codificar(["-i", src], vf, p)
         print(f"{clave}: {dur:.2f} s generados -> {dur_salida:.2f} s con rampa")
+        if clave != "apertura" and b.get("logo") and not a.sin_logos:
+            conf = dict(b["logo"], centro=centro)
+            con_logo = p.replace(".mp4", "_logo.mp4")
+            logos.logo_en_pieza(p, con_logo, W, H, 30, os.path.join(AQUI, conf["archivo"]), conf,
+                                mapa_origen(curva, dur, centro))
+            p = con_logo
         piezas.append(p)
     if not piezas:
         sys.exit("No hay clips que montar")
+    fin = cfg["comun"].get("cierre")
+    if fin and not a.sin_logos:
+        p = os.path.join(tmp, f"{len(piezas):02d}_cierre.mp4")
+        logos.cierre(p, W, H, 30, os.path.join(AQUI, fin["archivo"]), dur=fin.get("duracion", 3.2),
+                     ancho=fin.get("ancho", 0.52))
+        print(f"cierre: pantalla negra + {fin['archivo']} ({fin.get('duracion', 3.2)} s)")
+        piezas.append(p)
     lista = os.path.join(tmp, "lista.txt")
     with open(lista, "w") as f:
         f.writelines(f"file '{p}'\n" for p in piezas)
@@ -302,6 +339,7 @@ def main():
     m.add_argument("--final", action="store_true")
     m.add_argument("--orden", nargs="+", help="Claves en orden; por defecto apertura + bicis.json")
     m.add_argument("--salida")
+    m.add_argument("--sin-logos", action="store_true", help="Montar sin logos ni cierre de marca")
     a = p.parse_args()
     {"prompt": cmd_prompt, "generar": cmd_generar, "esperar": cmd_esperar, "montar": cmd_montar}[a.cmd](a)
 
