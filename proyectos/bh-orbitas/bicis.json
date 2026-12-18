@@ -6,7 +6,8 @@
     "audio": false,
     "video_ref": "outputs/bh-orbitas/ref/orbita_ref.mp4",
     "usar_video_ref": false,
-    "curva_orbita": [[0, 6], [0.3, 2], [0.5, 0.8], [0.7, 2], [1, 6]]
+    "curva_orbita": [[0, 6], [0.3, 2], [0.5, 0.8], [0.7, 2], [1, 6]],
+    "orden_montaje": ["ilynx-dl+ref", "ultralight+ref", "atom-nx+ref", "gravel-x-at+ref", "lynx-sls+ref", "ilynx-nx", "irs1+ref"]
   },
   "apertura": {
     "bici": "ilynx-dl",
@@ -62,7 +63,8 @@
       "descripcion": "A carbon road bike: metallic silver-grey frame with a large black 'BH' logo on the down tube and a small black 'BH' logo on the fork leg, black one-piece carbon handlebar and stem, black seatpost and saddle, Shimano 105 2x12 groupset with black chainrings and a black BH crank arm, disc brakes, black deep-rim carbon wheels with black Hutchinson tyres, a black water bottle in the frame.",
       "localizacion": "A narrow mountain road of grey asphalt with a white dashed centre line winding uphill behind the bike, a tall pine forest on the left and a grassy bank with fallen orange pine needles on the right.",
       "posicion": "in the middle of the road, on the white centre line",
-      "luz": "Soft, slightly hazy daylight filtered through the pine trees."
+      "luz": "Soft, slightly hazy daylight filtered through the pine trees.",
+      "centro": 0.75
     },
     {
       "id": "ultralight",
@@ -88,7 +90,8 @@
       "descripcion": "A full-suspension carbon cross-country mountain bike: satin dark-red / burgundy carbon frame with a subtle tonal 'BH' logo on the down tube and a white 'BH' logo on the head tube, gold Fox Factory fork with black lowers and orange Fox logos, small gold rear shock, black seatpost and saddle, Shimano XT 12-speed drivetrain with a silver cassette, black wheels with black Maxxis tyres.",
       "localizacion": "A quarry: dark grey gravel ground in front of a tall pale-grey rock face with layered stone texture, a dry-stone wall and green shrubs at the top right.",
       "posicion": "on the dark gravel, a few metres in front of the rock face",
-      "luz": "Low warm sunlight raking across the rock face, long soft shadows."
+      "luz": "Low warm sunlight raking across the rock face, long soft shadows.",
+      "centro": 0.65
     },
     {
       "id": "gravel-x-at",
@@ -102,7 +105,8 @@
       "descripcion": "A carbon gravel bike: glossy light silver-grey frame with a large dark-grey 'BH' logo on the down tube and a black 'BH' logo on the head tube, black rear stays, brown leather-look saddle and brown perforated bar tape, black FSA stem and drop handlebar, Shimano GRX 1x12 groupset, disc brakes, black wheels with tan-wall gravel tyres.",
       "localizacion": "A straight gravel path through a dense green forest tunnel of tall trees, grassy edges, scattered dry white leaves on the path, bright light at the end of the tunnel.",
       "posicion": "in the middle of the gravel path",
-      "luz": "Soft green-filtered summer light with dappled sun patches."
+      "luz": "Soft green-filtered summer light with dappled sun patches.",
+      "centro": 0.55
     },
     {
       "id": "atom-nx",
@@ -116,7 +120,8 @@
       "descripcion": "A step-through electric city bike: matte champagne-gold aluminium frame with the battery integrated in the down tube and a light-blue 'BH' logo, black suspension fork, black rear rack, black mudguards, side kickstand, black saddle, upright handlebar with a small display, black wheels with black reflective-stripe tyres.",
       "localizacion": "A historic cobbled lane: a whitewashed brick wall with a black-painted base and terracotta roof tiles on top, green rose bushes and black-framed windows behind it, an arched dark-green wooden door with an autumn wreath, cobblestones covered with fallen brown autumn leaves.",
       "posicion": "on its kickstand on the cobblestones, about one metre in front of the white wall, which stays behind the bike during the whole orbit",
-      "luz": "Soft overcast autumn daylight."
+      "luz": "Soft overcast autumn daylight.",
+      "centro": 0.55
     }
   ]
 }

@@ -246,7 +246,7 @@ def cmd_montar(a):
     W, H = (1080, 1920) if a.final else (540, 960)
     encuadre = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1"
     tareas = estado.get("tareas", {})
-    orden = a.orden or ([] if cfg.get("apertura", {}).get("omitir") else ["apertura"]) + [b["id"] for b in cfg["bicis"]]
+    orden = a.orden or cfg["comun"].get("orden_montaje") or ([] if cfg.get("apertura", {}).get("omitir") else ["apertura"]) + [b["id"] for b in cfg["bicis"]]
     tmp = tempfile.mkdtemp(prefix="montaje_", dir=SALIDA)
     piezas = []
     for clave in orden:
