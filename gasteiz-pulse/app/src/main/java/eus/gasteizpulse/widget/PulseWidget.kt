@@ -21,8 +21,13 @@ import eus.gasteizpulse.widget.ui.PulseWidgetContent
 import eus.gasteizpulse.widget.ui.WidgetModel
 import eus.gasteizpulse.widget.ui.WidgetPalette
 import eus.gasteizpulse.widget.weather.WeatherArt
+import eus.gasteizpulse.widget.tasks.TasksWidgetData
 import eus.gasteizpulse.widget.weather.WeatherWidgetData
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDateTime
@@ -42,6 +47,7 @@ class PulseWidget(
 
     override val stateDefinition: GlanceStateDefinition<*> = PreferencesGlanceStateDefinition
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val container = context.appContainer
         // Valores iniciales leídos antes de componer: el primer dibujo ya sale completo.
@@ -52,10 +58,22 @@ class PulseWidget(
         val actualSizes = runCatching { GlanceAppWidgetManager(context).getAppWidgetSizes(id) }.getOrDefault(emptyList())
         val art = WeatherArt(context)
 
+        // Tareas: pendientes y hechas hoy de la lista elegida en ajustes (o de todas).
+        val startOfDay = LocalDateTime.ofInstant(container.clock.instant(), container.zone)
+            .toLocalDate().atStartOfDay(container.zone).toInstant()
+        val tasksFlow = container.settingsRepository.settings
+            .map { it.tasksListId }
+            .distinctUntilChanged()
+            .flatMapLatest { container.taskRepository.widgetTasks(it, startOfDay) }
+        val initialTasks = tasksFlow.first()
+        val initialLists = container.taskRepository.lists.first()
+
         provideContent {
             val settings by container.settingsRepository.settings.collectAsState(initialSettings)
             val status by container.refreshStatusStore.status.collectAsState(initialStatus)
             val weather by container.weatherRepository.snapshot.collectAsState(initialWeather)
+            val tasks by tasksFlow.collectAsState(initialTasks)
+            val lists by container.taskRepository.lists.collectAsState(initialLists)
             val prefs = currentState<Preferences>()
             val size = LocalSize.current
 
@@ -81,6 +99,15 @@ class PulseWidget(
                     dateLabel = DATE.format(now.atZone(container.zone)).replace(".", ""),
                     palette = WidgetPalette.Fog,
                     weather = WeatherWidgetData(weatherUi, settings.sceneStyle, staleLabel),
+                    tasks = TasksWidgetData.build(
+                        tasks = tasks,
+                        striking = prefs[WidgetState.STRIKING].orEmpty().mapNotNull { it.toLongOrNull() }.toSet(),
+                        lists = lists,
+                        listId = settings.tasksListId,
+                        startOfDay = startOfDay,
+                        today = localNow.toLocalDate(),
+                        maxShown = settings.layout.tasksShown,
+                    ),
                 ),
                 art = art,
             )

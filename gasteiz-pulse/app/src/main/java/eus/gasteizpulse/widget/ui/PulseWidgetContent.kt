@@ -17,6 +17,8 @@ import androidx.glance.layout.padding
 import eus.gasteizpulse.data.settings.PulseModule
 import eus.gasteizpulse.widget.PulseView
 import eus.gasteizpulse.widget.SizeClass
+import eus.gasteizpulse.widget.tasks.TasksCard
+import eus.gasteizpulse.widget.tasks.TasksWidgetData
 import eus.gasteizpulse.widget.weather.FullBleedScene
 import eus.gasteizpulse.widget.weather.WeatherArt
 import eus.gasteizpulse.widget.weather.WeatherCard
@@ -38,6 +40,7 @@ data class WidgetModel(
     val dateLabel: String,
     val palette: WidgetPalette,
     val weather: WeatherWidgetData,
+    val tasks: TasksWidgetData,
 )
 
 /** Raíz del widget: fondo (o escena a sangre), cabecera y la vista actual. */
@@ -82,12 +85,11 @@ private fun Body(context: Context, model: WidgetModel, art: WeatherArt, body: Gl
 
         is PulseView.Single -> ModuleSlot(context, model, art, view.module, WeatherSlots.wideCard(size), body)
 
-        is PulseView.Focus ->
-            if (view.module == PulseModule.WEATHER) {
-                WeatherFocusView(context, model.weather, art, palette, size, body)
-            } else {
-                ModulePlaceholder(context, view.module, palette, body)
-            }
+        is PulseView.Focus -> when (view.module) {
+            PulseModule.WEATHER -> WeatherFocusView(context, model.weather, art, palette, size, body)
+            PulseModule.TASKS -> TasksCard(context, model.tasks, palette, WeatherSlots.wideCard(size), body)
+            else -> ModulePlaceholder(context, view.module, palette, body)
+        }
 
         is PulseView.Duo -> Row(modifier = body) {
             val card = WeatherSlots.duoCard(size)
@@ -111,6 +113,7 @@ private fun ModuleSlot(
 ) {
     when (module) {
         PulseModule.WEATHER -> WeatherCard(context, model.weather, art, cardSize, modifier)
+        PulseModule.TASKS -> TasksCard(context, model.tasks, model.palette, cardSize, modifier)
         else -> ModulePlaceholder(context, module, model.palette, modifier)
     }
 }

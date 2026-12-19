@@ -78,6 +78,8 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.reorderable)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    // Actividad vacía que necesitan los tests de pantallas Compose (solo en debug).
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     // Widget
     implementation(libs.androidx.glance.appwidget)
@@ -100,4 +102,6 @@ dependencies {
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.room.testing)
     testImplementation(libs.androidx.work.testing)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
 }

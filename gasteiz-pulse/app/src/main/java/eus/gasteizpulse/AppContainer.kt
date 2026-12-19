@@ -10,13 +10,16 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import eus.gasteizpulse.core.net.HttpClientFactory
 import eus.gasteizpulse.core.security.KeystoreCipher
 import eus.gasteizpulse.core.security.SecretStore
+import eus.gasteizpulse.data.PulseDatabase
 import eus.gasteizpulse.data.settings.PulseSettings
 import eus.gasteizpulse.data.settings.PulseSettingsSerializer
 import eus.gasteizpulse.data.settings.SettingsRepository
 import eus.gasteizpulse.data.sync.RefreshStatusStore
+import eus.gasteizpulse.data.tasks.TaskRepository
 import eus.gasteizpulse.data.weather.OpenMeteoApi
 import eus.gasteizpulse.data.weather.WeatherCache
 import eus.gasteizpulse.data.weather.WeatherRepository
+import eus.gasteizpulse.reminders.AlarmReminderScheduler
 import eus.gasteizpulse.widget.WidgetUpdater
 import io.ktor.client.HttpClient
 import java.io.File
@@ -61,6 +64,17 @@ class AppContainer(context: Context) {
     val secretStore = SecretStore(secretsPrefs, KeystoreCipher())
     val refreshStatusStore = RefreshStatusStore(refreshPrefs)
     val widgetUpdater = WidgetUpdater(appContext)
+
+    val database: PulseDatabase by lazy { PulseDatabase.create(appContext) }
+
+    val taskRepository: TaskRepository by lazy {
+        TaskRepository(
+            dao = database.taskDao(),
+            reminders = AlarmReminderScheduler(appContext),
+            now = { clock.instant() },
+            onChanged = widgetUpdater::updateAll,
+        )
+    }
 }
 
 /** Acceso cómodo al contenedor desde cualquier [Context]. */

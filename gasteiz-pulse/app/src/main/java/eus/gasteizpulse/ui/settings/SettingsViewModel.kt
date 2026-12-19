@@ -13,15 +13,20 @@ import eus.gasteizpulse.data.settings.PulseSettings
 import eus.gasteizpulse.data.settings.SettingsRepository
 import eus.gasteizpulse.data.settings.WidgetLayout
 import eus.gasteizpulse.render.SceneStyle
+import eus.gasteizpulse.domain.tasks.TaskList
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 data class SettingsUiState(
     val settings: PulseSettings = PulseSettings(),
     val configuredSecrets: Set<ApiSecret> = emptySet(),
+    /** Listas de tareas, para elegir cuál enseña el widget. */
+    val taskLists: List<TaskList> = emptyList(),
     val loaded: Boolean = false,
 )
 
@@ -34,12 +39,19 @@ class SettingsViewModel(
     private val settings: SettingsRepository,
     private val secrets: SecretStore,
     private val onChanged: suspend () -> Unit,
+    taskLists: Flow<List<TaskList>> = flowOf(emptyList()),
 ) : ViewModel() {
 
     val state: StateFlow<SettingsUiState> =
-        combine(settings.settings, secrets.configured) { s, configured ->
-            SettingsUiState(s, configured, loaded = true)
+        combine(settings.settings, secrets.configured, taskLists) { s, configured, lists ->
+            SettingsUiState(s, configured, lists, loaded = true)
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), SettingsUiState())
+
+    /** Lista que enseña el widget; null = todas. */
+    fun setTasksList(listId: Long?) = viewModelScope.launch {
+        settings.update { it.copy(tasksListId = listId) }
+        onChanged()
+    }
 
     fun move(module: PulseModule, delta: Int) = editLayout { it.moved(module, delta) }
 
@@ -73,7 +85,12 @@ class SettingsViewModel(
     companion object {
         fun factory(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
             initializer {
-                SettingsViewModel(container.settingsRepository, container.secretStore, container.widgetUpdater::updateAll)
+                SettingsViewModel(
+                    container.settingsRepository,
+                    container.secretStore,
+                    container.widgetUpdater::updateAll,
+                    container.taskRepository.lists,
+                )
             }
         }
     }

@@ -48,6 +48,7 @@ import eus.gasteizpulse.appContainer
 import eus.gasteizpulse.core.security.ApiSecret
 import eus.gasteizpulse.data.settings.PulseModule
 import eus.gasteizpulse.data.settings.WidgetLayout
+import eus.gasteizpulse.domain.tasks.TaskList
 import eus.gasteizpulse.render.SceneStyle
 import kotlin.math.roundToInt
 
@@ -81,7 +82,15 @@ fun SettingsScreen(onBack: () -> Unit) {
             item { ModulesCard(layout, onMove = vm::move, onToggle = vm::toggle) }
             item { MediumCard(layout, onSelect = vm::setMediumCompanion) }
             item { SceneStyleCard(state.settings.sceneStyle, onSelect = vm::setSceneStyle) }
-            item { TasksCountCard(layout.tasksShown, onChange = vm::setTasksShown) }
+            item {
+                TasksWidgetCard(
+                    count = layout.tasksShown,
+                    lists = state.taskLists,
+                    selectedListId = state.settings.tasksListId,
+                    onCountChange = vm::setTasksShown,
+                    onListChange = vm::setTasksList,
+                )
+            }
             item { IdeaProfileCard(state.settings.ideaProfile, onSave = vm::setIdeaProfile) }
             item {
                 SecretsCard(
@@ -183,16 +192,38 @@ private fun MediumCard(layout: WidgetLayout, onSelect: (PulseModule) -> Unit) {
 }
 
 @Composable
-private fun TasksCountCard(count: Int, onChange: (Int) -> Unit) {
+private fun TasksWidgetCard(
+    count: Int,
+    lists: List<TaskList>,
+    selectedListId: Long?,
+    onCountChange: (Int) -> Unit,
+    onListChange: (Long?) -> Unit,
+) {
     var value by remember(count) { mutableStateOf(count.toFloat()) }
+    // Si la lista elegida ya no existe, el widget enseña todas.
+    val effective = selectedListId?.takeIf { id -> lists.any { it.id == id } }
     SectionCard("Tareas en el widget", "Se muestran las ${value.roundToInt()} primeras pendientes.") {
         Slider(
             value = value,
             onValueChange = { value = it },
-            onValueChangeFinished = { onChange(value.roundToInt()) },
+            onValueChangeFinished = { onCountChange(value.roundToInt()) },
             valueRange = WidgetLayout.MIN_TASKS.toFloat()..WidgetLayout.MAX_TASKS.toFloat(),
             steps = WidgetLayout.MAX_TASKS - WidgetLayout.MIN_TASKS - 1,
         )
+        Text("Lista", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
+        val options: List<Pair<Long?, String>> = listOf<Pair<Long?, String>>(null to "Todas las listas") +
+            lists.map { it.id to it.title }
+        options.forEach { (id, label) ->
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .selectable(selected = effective == id, role = Role.RadioButton, onClick = { onListChange(id) }),
+            ) {
+                RadioButton(selected = effective == id, onClick = null)
+                Text(label, modifier = Modifier.padding(start = 8.dp))
+            }
+        }
     }
 }
 

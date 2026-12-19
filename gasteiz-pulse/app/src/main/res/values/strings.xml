@@ -3,4 +3,5 @@
     <string name="app_name">Gasteiz Pulse</string>
     <string name="widget_name">Gasteiz Pulse</string>
     <string name="widget_description">El tiempo de Vitoria-Gasteiz, tus tareas, una idea de negocio y la bolsa</string>
+    <string name="quick_add_label">Nueva tarea</string>
 </resources>

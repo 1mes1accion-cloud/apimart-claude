@@ -6,7 +6,9 @@ import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import eus.gasteizpulse.GasteizPulseApp
 import eus.gasteizpulse.appContainer
+import eus.gasteizpulse.data.settings.PulseModule
 import eus.gasteizpulse.testing.Fixtures
+import eus.gasteizpulse.testing.TaskFixtures
 import eus.gasteizpulse.widget.PulseWidget
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -62,6 +64,31 @@ class WidgetPreviewTest {
         render("widget_medium", medium)
         render("widget_large_panel", large, taps = 0)
         render("widget_large_focus", large, taps = 1)
+    }
+
+    @Test
+    fun `modulo de tareas`() = runTest {
+        at(LocalDateTime.of(2026, 12, 19, 12, 20))
+        container.weatherRepository.save(Fixtures.weatherSnapshot())
+        container.refreshStatusStore.markFinished(container.clock.instant(), success = true)
+        TaskFixtures.seed(container.taskRepository)
+
+        container.settingsRepository.updateLayout { it.copy(mediumCompanion = PulseModule.TASKS) }
+        render("widget_medium_tasks", medium)
+        render("widget_large_panel_tasks", large, taps = 0)
+        // Vistas grandes: panel, tiempo, tareas…
+        render("widget_large_focus_tasks", large, taps = 2)
+
+        // Sin el tiempo, el pequeño enseña las tareas.
+        container.settingsRepository.updateLayout { it.copy(hidden = setOf(PulseModule.WEATHER)) }
+        render("widget_small_tasks", small)
+    }
+
+    @Test
+    fun `tareas vacias`() = runTest {
+        at(LocalDateTime.of(2026, 12, 19, 12, 20))
+        container.settingsRepository.updateLayout { it.copy(hidden = setOf(PulseModule.WEATHER)) }
+        render("widget_small_tasks_empty", small)
     }
 
     @Test

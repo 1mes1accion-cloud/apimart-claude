@@ -65,6 +65,8 @@ data class PulseSettings(
     val ideaProfile: String = DEFAULT_IDEA_PROFILE,
     /** Estilo de la escena del tiempo. */
     val sceneStyle: SceneStyle = SceneStyle.ILLUSTRATED,
+    /** Lista de tareas que muestra el widget; null = todas. */
+    val tasksListId: Long? = null,
 ) {
     companion object {
         const val DEFAULT_IDEA_PROFILE = "contenido y apps con IA, ciclismo, marketing"

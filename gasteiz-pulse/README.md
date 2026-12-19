@@ -52,3 +52,28 @@ Si no usas `adb`, copia el APK al móvil y ábrelo; Android te pedirá permiso p
   Tres estilos (Ilustrado, Geométrico, Minimal) en *Ajustes* o en la pantalla Tiempo.
 - **Tipografías:** Space Grotesk, Fraunces, Bricolage Grotesque y JetBrains Mono, todas con
   licencia SIL OFL (textos en `app/src/main/assets/licenses`).
+
+## Módulo de tareas (fase 3)
+
+- **Datos:** base de datos local (Room, fichero `pulse.db`). No sale nada del móvil.
+  Empieza con dos listas, *Personal* y *Proyectos*; puedes crear, renombrar y borrar listas
+  (siempre queda una).
+- **En el widget:**
+  - El anillo y "X de Y hechas hoy" cuentan las hechas hoy frente a hechas hoy + pendientes.
+  - Toca la casilla (o el texto) para marcar una tarea. Primero se tacha y, un segundo y medio
+    después, sale de la lista y sube la siguiente. Si te equivocas, tócala otra vez mientras
+    sigue tachada.
+  - El **+** abre una ventana flotante para añadir una tarea sin abrir la app.
+  - Se ven las N primeras pendientes (N en *Ajustes → Tareas en el widget*, donde también eliges
+    qué lista enseña el widget o todas). En la vista ampliada (4x4) el hueco que sobra muestra
+    las hechas hoy, para poder desmarcarlas.
+  - Barra de color por prioridad (alta, media, baja) y fecha: *hoy*, *mañana*, día de la semana,
+    *ayer* o *vencida* en rojo.
+- **En la app (Tareas):** pestañas por lista, arrastrar ≡ para ordenar (con TalkBack: acciones
+  "Mover arriba/abajo"), tocar una tarea para editarla o borrarla (con *Deshacer*),
+  *Archivar hechas* y el archivo (icono de caja) para recuperarlas o borrarlas del todo.
+- **Recordatorios:** cada tarea puede tener una hora de aviso. Sin fecha, avisa hoy a esa hora
+  (o mañana si ya ha pasado); con fecha, ese día. La notificación trae el botón *Hecho*.
+  - En Android 13 o superior la app pide permiso de notificaciones al poner el primer aviso.
+  - Usa alarmas exactas si el sistema lo permite; si no, el aviso puede llegar unos minutos tarde.
+  - Tras reiniciar el móvil o actualizar la app, los avisos se vuelven a programar solos.
