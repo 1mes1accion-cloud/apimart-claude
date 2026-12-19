@@ -5,8 +5,6 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.content.pm.ServiceInfo
-import android.net.ConnectivityManager
-import android.net.NetworkCapabilities
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.work.CoroutineWorker
@@ -24,7 +22,7 @@ import androidx.glance.appwidget.updateAll
 
 /**
  * El único worker del widget. En cada pasada:
- * 1. Decide qué fuentes tocan (tiempo, bolsa, idea) según su política.
+ * 1. Decide qué fuentes tocan (tiempo, bolsa, idea del día) según su política.
  * 2. Las pide en paralelo.
  * 3. Guarda en caché y redibuja todos los widgets una sola vez.
  *
@@ -41,7 +39,13 @@ class PulseRefreshWorker(
         val status = container.refreshStatusStore
         val forced = inputData.getBoolean(KEY_FORCED, false)
         val now = container.clock.instant()
-        val online = isOnline()
+        val online = container.isOnline()
+
+        // "Otra idea" pedida desde el widget con Gemini: solo eso.
+        if (inputData.getBoolean(KEY_NEXT_IDEA, false)) {
+            container.ideaRepository.next(now, online)
+            return Result.success()
+        }
 
         // Tiempo: cada 30 min (o al pulsar ⟳). Sin red, cuenta como fallo solo si tocaba.
         val weather = when {
@@ -56,18 +60,15 @@ class PulseRefreshWorker(
                 .contains(ApiSecret.FINNHUB) -> SourceOutcome.Failed("sin conexión")
             else -> SourceOutcome.Skipped
         }
-        val outcomes = listOf(weather, stocks)
+        // Idea: a las 8:00 toca una nueva. Nunca falla: sin Gemini, sale del catálogo.
+        val idea = container.ideaRepository.refreshIfDue(now, online)
+        val outcomes = listOf(weather, stocks, idea)
+        RefreshScheduler.scheduleDailyIdea(applicationContext, now, container.zone)
 
         status.markFinished(container.clock.instant(), success = outcomes.none { it.isFailure })
         // Se redibuja siempre, aunque no haya datos nuevos: el cielo cambia con la hora.
         PulseWidget().updateAll(applicationContext)
         return Result.success()
-    }
-
-    private fun isOnline(): Boolean {
-        val manager = applicationContext.getSystemService(ConnectivityManager::class.java) ?: return true
-        val capabilities = manager.getNetworkCapabilities(manager.activeNetwork) ?: return false
-        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
     /** Necesario para el trabajo "expedited" en Android 11 o anterior. */
@@ -92,9 +93,12 @@ class PulseRefreshWorker(
 
     companion object {
         private const val KEY_FORCED = "forced"
+        private const val KEY_NEXT_IDEA = "next_idea"
         private const val CHANNEL = "refresh"
         private const val NOTIFICATION_ID = 4201
 
         fun forcedInput(): Data = workDataOf(KEY_FORCED to true)
+
+        fun nextIdeaInput(): Data = workDataOf(KEY_NEXT_IDEA to true)
     }
 }

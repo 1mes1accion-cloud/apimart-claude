@@ -1,0 +1,3487 @@
+{
+ "version": 1,
+ "ideas": [
+  {
+   "id": "planificador-de-rutas-con-viento-a-favor",
+   "etiquetas": [
+    "ciclismo",
+    "apps",
+    "datos"
+   ],
+   "nombre": "Planificador de rutas con viento a favor",
+   "problema": "Los ciclistas planean rutas sin saber si volverán con el viento de cara y acaban reventados en el último tramo.",
+   "solucion": "Web que, a partir de una ruta GPX y la previsión, calcula a qué hora salir y en qué sentido hacerla para tener el viento a favor en la vuelta.",
+   "cliente_ideal": "Ciclistas de carretera y gravel que salen el fin de semana.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un proyecto web que lea archivos GPX y los dibuje en un mapa con Leaflet.",
+    "Conecta la previsión horaria de viento de Open-Meteo y calcula el viento relativo en cada tramo.",
+    "Genera con Claude Code el algoritmo que compara horas de salida y sentidos y puntúa cada opción.",
+    "Añade cuentas de usuario y un botón para enviar el GPX elegido a Garmin o al móvil."
+   ],
+   "tiempo_estimado": "3 fines de semana",
+   "coste_inicial": "0–20 € (dominio; Open-Meteo es gratis para uso no comercial, revisa su licencia comercial)",
+   "como_monetizar": "Freemium: 3 rutas al mes gratis y 3 €/mes ilimitado.",
+   "dificultad": "media"
+  },
+  {
+   "id": "diario-de-entrenamiento-que-habla",
+   "etiquetas": [
+    "ciclismo",
+    "ia",
+    "apps",
+    "deporte"
+   ],
+   "nombre": "Diario de entrenamiento que habla",
+   "problema": "Muchos ciclistas aficionados registran todo en Strava pero no entienden si están mejorando o sobreentrenando.",
+   "solucion": "App que lee tus salidas y cada lunes te manda un resumen en lenguaje natural con tendencias, fatiga y un consejo para la semana.",
+   "cliente_ideal": "Ciclistas aficionados con potenciómetro o pulsómetro que no tienen entrenador.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un importador de archivos FIT exportados de Garmin, Wahoo o Strava y un modelo de datos para las actividades.",
+    "Calcula con Claude Code carga de entrenamiento, CTL/ATL y tendencias por semana.",
+    "Genera el resumen semanal con un modelo de IA a partir de las métricas, con un prompt que evite consejos médicos.",
+    "Envía el resumen por correo con un diseño cuidado y una página web con gráficos."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–40 € (hosting y créditos de IA)",
+   "como_monetizar": "Suscripción de 4 €/mes con 14 días de prueba.",
+   "dificultad": "media"
+  },
+  {
+   "id": "marketplace-de-bicis-de-segunda-mano-verificadas",
+   "etiquetas": [
+    "ciclismo",
+    "ecommerce",
+    "local",
+    "comunidad"
+   ],
+   "nombre": "Marketplace de bicis de segunda mano verificadas",
+   "problema": "Comprar una bici usada da miedo: tallas confusas, robos y estados que no coinciden con las fotos.",
+   "solucion": "Web local donde cada anuncio pasa una checklist con fotos guiadas, número de cuadro y una ficha de talla calculada.",
+   "cliente_ideal": "Ciclistas que compran o venden bicis de gama media en su provincia.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un marketplace sencillo con anuncios, fotos y mensajes entre usuarios.",
+    "Crea un asistente de publicación que pida fotos concretas (cuadro, transmisión, número de serie).",
+    "Añade una calculadora de talla según altura y tiro de pierna a partir de las geometrías del fabricante.",
+    "Prepara una landing local y un acuerdo con dos talleres para hacer revisiones presenciales."
+   ],
+   "tiempo_estimado": "5 semanas",
+   "coste_inicial": "30–80 € (hosting, dominio, almacenamiento de fotos)",
+   "como_monetizar": "9 € por anuncio destacado y comisión por revisión en taller.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "generador-de-cronicas-de-marcha-cicloturista",
+   "etiquetas": [
+    "ciclismo",
+    "ia",
+    "contenido",
+    "comunidad"
+   ],
+   "nombre": "Generador de crónicas de marcha cicloturista",
+   "problema": "Los clubes organizan marchas y quedadas pero nadie tiene tiempo de escribir la crónica ni de ordenar las fotos.",
+   "solucion": "Herramienta que toma el track, las fotos y unas notas de voz y genera una crónica lista para web y redes.",
+   "cliente_ideal": "Clubes ciclistas y organizadores de marchas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web donde subir el GPX, fotos y audios de una salida.",
+    "Transcribe los audios y extrae datos del track (desnivel, puertos, velocidad media).",
+    "Genera la crónica con IA en tres formatos: artículo, post de Instagram y mensaje de WhatsApp.",
+    "Exporta un mapa con las fotos situadas en el recorrido."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–30 € (créditos de IA)",
+   "como_monetizar": "15 €/mes por club o 5 € por crónica suelta.",
+   "dificultad": "media"
+  },
+  {
+   "id": "calculadora-de-presion-de-neumaticos",
+   "etiquetas": [
+    "ciclismo",
+    "apps",
+    "marketing"
+   ],
+   "nombre": "Calculadora de presión de neumáticos",
+   "problema": "Casi nadie sabe qué presión poner: depende del peso, el ancho de rueda, el terreno y si lleva tubeless.",
+   "solucion": "Web y app ligera que recomienda presión delantera y trasera con una explicación sencilla y guarda tus bicis.",
+   "cliente_ideal": "Ciclistas de carretera, gravel y MTB.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una PWA con un formulario de peso, bici, neumático y terreno.",
+    "Implementa el modelo de cálculo a partir de tablas públicas de fabricantes, con tests.",
+    "Añade perfiles de bici guardados en el móvil y modo sin conexión.",
+    "Crea páginas SEO para cada combinación popular (\"presión gravel 40 mm 75 kg\")."
+   ],
+   "tiempo_estimado": "2 fines de semana",
+   "coste_inicial": "0–15 €",
+   "como_monetizar": "Afiliación a neumáticos y bombas, y una versión sin anuncios de 2 €.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "alertas-de-puertos-cerrados-y-obras",
+   "etiquetas": [
+    "ciclismo",
+    "datos",
+    "local",
+    "automatizacion"
+   ],
+   "nombre": "Alertas de puertos cerrados y obras",
+   "problema": "Te enteras de que un puerto está cortado por obras cuando ya estás subiéndolo.",
+   "solucion": "Servicio que cruza avisos oficiales de tráfico y carreteras con tus rutas favoritas y te avisa el día antes.",
+   "cliente_ideal": "Ciclistas de carretera que repiten rutas por su zona.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un rastreador de los avisos de tráfico de tu comunidad autónoma.",
+    "Geolocaliza cada aviso y compáralo con los tracks guardados por el usuario.",
+    "Envía avisos por Telegram con el tramo afectado y una alternativa.",
+    "Añade un mapa público con las incidencias ciclistas de la semana."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Gratis con donaciones y patrocinio de tiendas locales; 2 €/mes para avisos personalizados.",
+   "dificultad": "media"
+  },
+  {
+   "id": "plan-de-entrenamiento-para-tu-primera-marcha",
+   "etiquetas": [
+    "ciclismo",
+    "deporte",
+    "ia",
+    "apps"
+   ],
+   "nombre": "Plan de entrenamiento para tu primera marcha",
+   "problema": "La gente se apunta a una marcha de 150 km sin saber cómo prepararse en las semanas que quedan.",
+   "solucion": "Generador de planes semanales adaptados a la fecha de la marcha, las horas disponibles y el nivel actual.",
+   "cliente_ideal": "Ciclistas que preparan su primera marcha cicloturista o gran fondo.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un cuestionario inicial y un motor de reglas para construir el plan semana a semana.",
+    "Exporta las sesiones a calendario (ICS) y a formatos de rodillo como ZWO.",
+    "Usa IA para reajustar el plan cuando el usuario marca una sesión como no hecha.",
+    "Prepara landings para las 20 marchas más populares de España."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "Plan de pago único de 19 € por marcha.",
+   "dificultad": "media"
+  },
+  {
+   "id": "mapa-de-fuentes-y-cafes-para-ciclistas",
+   "etiquetas": [
+    "ciclismo",
+    "local",
+    "comunidad",
+    "turismo"
+   ],
+   "nombre": "Mapa de fuentes y cafés para ciclistas",
+   "problema": "En rutas largas cuesta encontrar agua o un café abierto que admita bicis.",
+   "solucion": "Mapa colaborativo de fuentes, cafés y talleres con horarios, valoraciones y si hay sitio para dejar la bici.",
+   "cliente_ideal": "Cicloturistas y grupetas de fin de semana.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un mapa web con datos de OpenStreetMap filtrados por fuentes y cafeterías.",
+    "Añade aportaciones de usuarios con fotos y moderación sencilla.",
+    "Crea una vista de ruta que muestre los puntos a menos de 500 m del track.",
+    "Lanza en tu provincia con 100 puntos verificados por ti."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Fichas destacadas para cafeterías a 10 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "newsletter-de-ofertas-de-material-ciclista",
+   "etiquetas": [
+    "ciclismo",
+    "contenido",
+    "marketing",
+    "automatizacion",
+    "ecommerce"
+   ],
+   "nombre": "Newsletter de ofertas de material ciclista",
+   "problema": "Los precios del material bailan mucho y los ciclistas pierden horas buscando chollos.",
+   "solucion": "Boletín semanal automático con bajadas de precio reales de componentes y ropa, con histórico de precios.",
+   "cliente_ideal": "Ciclistas que compran material por internet.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un rastreador de precios para una lista de productos de tiendas con programa de afiliados.",
+    "Guarda el histórico y detecta bajadas significativas frente a la media de 90 días.",
+    "Genera el boletín con IA con un tono cercano y enlaces de afiliado.",
+    "Monta la suscripción con una plataforma de newsletters gratuita y una web de archivo."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Comisiones de afiliación y patrocinio de una tienda por número.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "bot-de-quedadas-de-grupeta",
+   "etiquetas": [
+    "ciclismo",
+    "comunidad",
+    "apps",
+    "automatizacion"
+   ],
+   "nombre": "Bot de quedadas de grupeta",
+   "problema": "Organizar la salida del domingo por WhatsApp es un caos de mensajes, rutas y horarios.",
+   "solucion": "Bot de Telegram que propone ruta según el tiempo, recoge quién viene, fija ritmo y punto de salida y avisa si se cancela.",
+   "cliente_ideal": "Grupetas y clubes de 10 a 60 personas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un bot de Telegram con comandos para crear salida, apuntarse y desapuntarse.",
+    "Conecta la previsión para sugerir hora y avisar de lluvia la noche anterior.",
+    "Guarda un banco de rutas del grupo con dificultad y enlaces.",
+    "Añade estadísticas de asistencia y un ranking simpático."
+   ],
+   "tiempo_estimado": "2 fines de semana",
+   "coste_inicial": "0–10 €",
+   "como_monetizar": "Gratis para grupos pequeños; 5 €/mes para clubes con varios grupos.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "ajuste-de-bici-bike-fit-por-video",
+   "etiquetas": [
+    "ciclismo",
+    "ia",
+    "salud",
+    "apps"
+   ],
+   "nombre": "Ajuste de bici (bike fit) por vídeo",
+   "problema": "Un bike fit profesional cuesta más de 150 € y mucha gente rueda con dolores de rodilla o espalda.",
+   "solucion": "App que analiza un vídeo lateral pedaleando en rodillo y sugiere ajustes de sillín y potencia con ángulos medidos.",
+   "cliente_ideal": "Ciclistas aficionados con molestias leves que no quieren pagar un estudio completo.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web que reciba un vídeo y detecte puntos del cuerpo con un modelo de pose de código abierto.",
+    "Calcula ángulos de rodilla, cadera y tronco en el punto muerto inferior y superior.",
+    "Traduce los ángulos a recomendaciones con márgenes conservadores y avisos de acudir a un profesional.",
+    "Genera un informe PDF con capturas y antes/después."
+   ],
+   "tiempo_estimado": "6 semanas",
+   "coste_inicial": "20–60 €",
+   "como_monetizar": "12 € por análisis y acuerdos con estudios de bike fit para derivar casos.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "tienda-de-recambios-por-referencias",
+   "etiquetas": [
+    "ciclismo",
+    "ecommerce",
+    "datos",
+    "ia",
+    "marketing"
+   ],
+   "nombre": "Tienda de recambios por referencias",
+   "problema": "Encontrar la cadena, pastillas o cubierta compatibles con tu bici es un laberinto de referencias.",
+   "solucion": "Buscador de compatibilidades: eliges tu bici y te dice qué recambios sirven, con enlaces a tiendas.",
+   "cliente_ideal": "Ciclistas que hacen su propio mantenimiento.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una base de datos de modelos de bici y componentes de serie a partir de fichas públicas.",
+    "Crea reglas de compatibilidad (velocidades, freno, eje, diámetro) con tests.",
+    "Usa IA para leer fichas técnicas y proponer nuevas entradas que tú revisas.",
+    "Monta páginas SEO por modelo de bici."
+   ],
+   "tiempo_estimado": "6 semanas",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "Afiliación con tiendas de recambios.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "contenido-corto-para-tiendas-de-bicis",
+   "etiquetas": [
+    "ciclismo",
+    "marketing",
+    "contenido",
+    "ia",
+    "b2b",
+    "local"
+   ],
+   "nombre": "Contenido corto para tiendas de bicis",
+   "problema": "Las tiendas de bicis saben mucho pero no tienen tiempo de publicar en redes.",
+   "solucion": "Servicio que convierte fichas de producto y fotos del taller en reels, carruseles y textos semanales.",
+   "cliente_ideal": "Tiendas y talleres de bicis independientes.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un panel donde la tienda sube fotos y elige productos destacados.",
+    "Genera guiones y textos con IA en el tono de la tienda.",
+    "Monta plantillas de vídeo vertical con subtítulos automáticos.",
+    "Programa las publicaciones y envía un informe mensual de resultados."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "20–50 €",
+   "como_monetizar": "49 €/mes por tienda.",
+   "dificultad": "media"
+  },
+  {
+   "id": "registro-antirrobo-de-bicis",
+   "etiquetas": [
+    "ciclismo",
+    "comunidad",
+    "local",
+    "apps"
+   ],
+   "nombre": "Registro antirrobo de bicis",
+   "problema": "Cuando roban una bici casi nunca aparece porque nadie tiene el número de cuadro ni fotos.",
+   "solucion": "Registro gratuito con número de cuadro, fotos y factura, y una página pública para denunciar y buscar bicis robadas.",
+   "cliente_ideal": "Ciclistas urbanos y de carretera, y tiendas que lo ofrecen al vender.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un registro de bicis con fotos y número de serie verificado por foto.",
+    "Crea la ficha pública de bici robada con mapa y contacto seguro.",
+    "Añade un buscador para que tiendas de segunda mano comprueben números de cuadro.",
+    "Acuerda con tiendas locales registrar las bicis nuevas en la entrega."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "Plan para tiendas a 15 €/mes y pegatinas QR a 5 €.",
+   "dificultad": "media"
+  },
+  {
+   "id": "asistente-de-mecanica-por-foto",
+   "etiquetas": [
+    "ciclismo",
+    "ia",
+    "apps",
+    "contenido"
+   ],
+   "nombre": "Asistente de mecánica por foto",
+   "problema": "Un ruido o un cambio que no entra bien arruina la salida y no siempre hay un taller cerca.",
+   "solucion": "App donde subes una foto o describes el síntoma y te guía paso a paso con vídeos y herramientas necesarias.",
+   "cliente_ideal": "Ciclistas que quieren arreglar averías sencillas en casa.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web con un chat que acepte fotos de la transmisión o los frenos.",
+    "Construye una base de guías de reparación revisadas por ti para las 40 averías más comunes.",
+    "Usa IA para clasificar el problema y elegir la guía, con aviso de cuándo ir al taller.",
+    "Enlaza herramientas y recambios con afiliación."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "20–50 €",
+   "como_monetizar": "Afiliación y versión premium de 2 €/mes con guías en vídeo.",
+   "dificultad": "media"
+  },
+  {
+   "id": "clasificaciones-para-carreras-populares",
+   "etiquetas": [
+    "ciclismo",
+    "deporte",
+    "b2b",
+    "apps"
+   ],
+   "nombre": "Clasificaciones para carreras populares",
+   "problema": "Las carreras populares de MTB y gravel publican las clasificaciones tarde y en PDFs ilegibles.",
+   "solucion": "Plataforma de resultados en directo con buscador, categorías, diplomas y comparativa entre años.",
+   "cliente_ideal": "Organizadores de pruebas populares pequeñas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un importador de tiempos desde hojas de cálculo y sistemas de cronometraje habituales.",
+    "Crea páginas de resultados rápidas, con buscador y categorías.",
+    "Genera diplomas en PDF y tarjetas para compartir en redes.",
+    "Añade un histórico por corredor entre ediciones."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "99 € por evento o 290 €/año por organizador.",
+   "dificultad": "media"
+  },
+  {
+   "id": "guias-de-rutas-gravel-por-comarcas",
+   "etiquetas": [
+    "ciclismo",
+    "contenido",
+    "turismo",
+    "local"
+   ],
+   "nombre": "Guías de rutas gravel por comarcas",
+   "problema": "Hay mucha información dispersa de rutas gravel, pero poca con tracks probados y detalles del firme.",
+   "solucion": "Guías digitales por comarca con tracks, fotos, tipo de firme, puntos de agua y versión imprimible.",
+   "cliente_ideal": "Ciclistas gravel que viajan los fines de semana.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un generador de guías a partir de tus tracks y notas.",
+    "Crea fichas con perfil, porcentaje de tierra y alternativas por mal tiempo.",
+    "Monta una tienda sencilla para vender cada guía en PDF y GPX.",
+    "Publica una ruta gratis por comarca para captar suscriptores."
+   ],
+   "tiempo_estimado": "3 semanas por comarca",
+   "coste_inicial": "0–30 €",
+   "como_monetizar": "7 € por guía o 25 € el pack de cuatro comarcas.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "comparador-de-seguros-para-ciclistas",
+   "etiquetas": [
+    "ciclismo",
+    "finanzas",
+    "marketing",
+    "ia"
+   ],
+   "nombre": "Comparador de seguros para ciclistas",
+   "problema": "Los seguros de bici y de responsabilidad civil son confusos y cada uno cubre cosas distintas.",
+   "solucion": "Comparador honesto con cuestionario que explica coberturas, exclusiones y precio por perfil.",
+   "cliente_ideal": "Ciclistas con bicis de más de 1.000 € y clubes.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un cuestionario y una tabla de pólizas normalizadas.",
+    "Usa IA para extraer coberturas de las condiciones generales y revísalas tú.",
+    "Crea comparativas claras con ejemplos de siniestro.",
+    "Publica artículos SEO sobre dudas frecuentes."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "Comisión por contratación a través de acuerdos con corredurías.",
+   "dificultad": "media"
+  },
+  {
+   "id": "simulador-de-rodillo-para-pueblos-reales",
+   "etiquetas": [
+    "ciclismo",
+    "apps",
+    "deporte",
+    "comunidad"
+   ],
+   "nombre": "Simulador de rodillo para pueblos reales",
+   "problema": "Entrenar en rodillo aburre y las plataformas grandes no tienen las subidas de tu zona.",
+   "solucion": "Web que convierte un track en un vídeo de ruta con perfil sincronizado para entrenar en rodillo inteligente.",
+   "cliente_ideal": "Ciclistas que entrenan en casa en invierno.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un reproductor web que sincronice vídeo y pendiente con la velocidad.",
+    "Añade control del rodillo por Bluetooth con la API Web Bluetooth (FTMS).",
+    "Crea una biblioteca de subidas locales grabadas por la comunidad.",
+    "Añade estadísticas de la sesión y exportación a FIT."
+   ],
+   "tiempo_estimado": "8 semanas",
+   "coste_inicial": "20–60 €",
+   "como_monetizar": "5 €/mes o 39 €/año.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "escuela-de-mecanica-online",
+   "etiquetas": [
+    "ciclismo",
+    "educacion",
+    "contenido"
+   ],
+   "nombre": "Escuela de mecánica online",
+   "problema": "Los cursos presenciales de mecánica son caros y en horarios imposibles.",
+   "solucion": "Curso en vídeo por niveles con fichas, tests y un certificado, más sesiones en directo mensuales.",
+   "cliente_ideal": "Ciclistas que quieren mantener su bici y futuros mecánicos.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una plataforma de cursos sencilla con vídeos, progreso y tests.",
+    "Genera con IA los guiones y las fichas de cada lección a partir de tus notas.",
+    "Monta pagos y certificados en PDF con código de verificación.",
+    "Graba una lección gratuita y lánzala en grupos ciclistas."
+   ],
+   "tiempo_estimado": "6 semanas",
+   "coste_inicial": "30–80 €",
+   "como_monetizar": "79 € por curso o 9 €/mes de suscripción.",
+   "dificultad": "media"
+  },
+  {
+   "id": "contador-de-vatios-por-euro",
+   "etiquetas": [
+    "ciclismo",
+    "datos",
+    "deporte",
+    "marketing"
+   ],
+   "nombre": "Contador de vatios por euro",
+   "problema": "Los ciclistas comparan componentes por precio sin saber cuánto rendimiento real ganan.",
+   "solucion": "Web que calcula segundos ganados en tus rutas por cada euro invertido (ruedas, casco, posición).",
+   "cliente_ideal": "Ciclistas competitivos y triatletas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un modelo físico de potencia, aerodinámica y rozamiento con tests.",
+    "Permite subir un track y calcular el tiempo con cada mejora.",
+    "Crea una base de datos de componentes con datos públicos de CdA y peso.",
+    "Publica rankings de \"mejor compra por segundo ganado\"."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Afiliación y versión pro de 3 €/mes para comparar configuraciones propias.",
+   "dificultad": "media"
+  },
+  {
+   "id": "generador-de-videos-resumen-de-salidas",
+   "etiquetas": [
+    "ciclismo",
+    "contenido",
+    "video",
+    "ia",
+    "apps"
+   ],
+   "nombre": "Generador de vídeos resumen de salidas",
+   "problema": "Los vídeos de las salidas quedan en el móvil porque editarlos lleva horas.",
+   "solucion": "App que monta automáticamente un vídeo con los mejores clips, el mapa animado y los datos de la ruta.",
+   "cliente_ideal": "Ciclistas que publican en Instagram, TikTok o YouTube.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un servicio que reciba clips y un GPX y los alinee por hora.",
+    "Elige clips con IA (movimiento, paisajes, caras) y genera un montaje de 30–60 s.",
+    "Superpone mapa animado, velocidad y desnivel.",
+    "Añade plantillas de marca para clubes."
+   ],
+   "tiempo_estimado": "6 semanas",
+   "coste_inicial": "20–60 €",
+   "como_monetizar": "3 vídeos gratis al mes y 6 €/mes ilimitado.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "retos-ciclistas-para-empresas",
+   "etiquetas": [
+    "ciclismo",
+    "b2b",
+    "deporte",
+    "comunidad"
+   ],
+   "nombre": "Retos ciclistas para empresas",
+   "problema": "Las empresas quieren fomentar el deporte entre empleados pero los retos genéricos no enganchan.",
+   "solucion": "Plataforma de retos ciclistas por equipos con clasificaciones, donaciones solidarias por kilómetro e informes de impacto.",
+   "cliente_ideal": "Departamentos de RR. HH. de empresas medianas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code la subida de actividades (archivos FIT o API de Strava, revisando sus condiciones) y equipos por empresa.",
+    "Crea retos configurables (kilómetros, desnivel, días activos) y clasificaciones.",
+    "Genera informes mensuales con IA para RR. HH.",
+    "Lanza un piloto gratis con una empresa conocida."
+   ],
+   "tiempo_estimado": "5 semanas",
+   "coste_inicial": "20–50 €",
+   "como_monetizar": "2 € por empleado al mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "calendario-de-marchas-cicloturistas",
+   "etiquetas": [
+    "ciclismo",
+    "datos",
+    "contenido",
+    "marketing",
+    "turismo"
+   ],
+   "nombre": "Calendario de marchas cicloturistas",
+   "problema": "Las marchas se anuncian en webs, carteles y redes, y es difícil saber qué hay cerca y cuándo abren inscripciones.",
+   "solucion": "Calendario con filtros por zona, distancia y desnivel, y avisos de apertura de inscripciones.",
+   "cliente_ideal": "Cicloturistas que hacen varias marchas al año.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un rastreador de webs de federaciones y organizadores.",
+    "Normaliza fechas, distancias y precios y elimina duplicados con IA.",
+    "Crea avisos por correo para inscripciones que abren.",
+    "Añade fichas SEO de cada marcha con su histórico."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Destacados para organizadores y afiliación con alojamientos.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "kit-de-prensa-para-ciclistas-patrocinados",
+   "etiquetas": [
+    "ciclismo",
+    "marketing",
+    "contenido",
+    "ia"
+   ],
+   "nombre": "Kit de prensa para ciclistas patrocinados",
+   "problema": "Los ciclistas amateur con pequeños patrocinios no saben presentar sus resultados a las marcas.",
+   "solucion": "Generador de dossier mensual con resultados, alcance en redes y fotos, en un PDF bonito y una web.",
+   "cliente_ideal": "Ciclistas amateur y de ultradistancia que buscan patrocinio.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web que recoja resultados, kilómetros y métricas de redes que el ciclista introduce o importa.",
+    "Genera con IA el texto del dossier y propuestas de colaboración.",
+    "Crea plantillas de PDF y página pública compartible.",
+    "Prepara una guía de \"cómo pedir patrocinio\" como gancho."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "6 €/mes o 15 € por dossier.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "alquiler-de-bicis-entre-particulares",
+   "etiquetas": [
+    "ciclismo",
+    "turismo",
+    "ecommerce",
+    "comunidad"
+   ],
+   "nombre": "Alquiler de bicis entre particulares",
+   "problema": "Viajar con tu bici es caro y alquilar una buena bici de carretera en destino es difícil.",
+   "solucion": "Plataforma para alquilar bicis de gama alta entre particulares con fianza, seguro y talla verificada.",
+   "cliente_ideal": "Ciclistas que viajan y propietarios con bicis paradas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un marketplace con calendario de disponibilidad y reservas.",
+    "Integra pagos con fianza retenida.",
+    "Añade fichas con geometría y calculadora de talla.",
+    "Lanza en una ciudad turística con 20 bicis."
+   ],
+   "tiempo_estimado": "8 semanas",
+   "coste_inicial": "50–150 € (pagos, seguro, legal)",
+   "como_monetizar": "Comisión del 15 % por alquiler.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "nutricion-para-salidas-largas",
+   "etiquetas": [
+    "ciclismo",
+    "salud",
+    "deporte",
+    "apps"
+   ],
+   "nombre": "Nutrición para salidas largas",
+   "problema": "Muchos ciclistas se quedan sin fuerzas a mitad de ruta porque no planifican qué comer ni cuándo.",
+   "solucion": "Calculadora que, según la ruta y la intensidad, dice cuántos carbohidratos y líquido tomar y cuándo, con lista de la compra.",
+   "cliente_ideal": "Ciclistas que preparan marchas y salidas de más de 3 horas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web que lea el GPX y estime duración e intensidad por tramos.",
+    "Implementa las recomendaciones de nutrición deportiva con referencias y márgenes prudentes.",
+    "Genera un plan imprimible para pegar en la potencia.",
+    "Añade afiliación a geles y barritas."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Afiliación y plan avanzado de 2 €.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "podcast-con-entrevistas-a-ciclistas-locales",
+   "etiquetas": [
+    "ciclismo",
+    "contenido",
+    "audio",
+    "local",
+    "marketing"
+   ],
+   "nombre": "Podcast con entrevistas a ciclistas locales",
+   "problema": "Las historias de los ciclistas de tu zona no las cuenta nadie y las marcas locales no tienen dónde anunciarse.",
+   "solucion": "Podcast quincenal con entrevistas, producido de forma casi automática: guion, edición, transcripción y clips.",
+   "cliente_ideal": "Ciclistas de tu comunidad y marcas locales que quieren llegar a ellos.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un flujo que transcriba la grabación y proponga cortes.",
+    "Genera notas del episodio, capítulos y artículo SEO con IA.",
+    "Crea clips verticales con subtítulos para redes.",
+    "Prepara un kit para patrocinadores con datos de audiencia."
+   ],
+   "tiempo_estimado": "2 semanas para montar el sistema",
+   "coste_inicial": "50–100 € (micrófono y hosting de podcast)",
+   "como_monetizar": "Patrocinio local de 100–300 € por episodio.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "reciclador-de-videos-largos-en-clips",
+   "etiquetas": [
+    "contenido",
+    "video",
+    "ia",
+    "apps"
+   ],
+   "nombre": "Reciclador de vídeos largos en clips",
+   "problema": "Los creadores graban vídeos o directos largos y no tienen tiempo de sacar clips para redes.",
+   "solucion": "Herramienta que detecta los mejores momentos de un vídeo largo y genera clips verticales con subtítulos y título.",
+   "cliente_ideal": "YouTubers y podcasters pequeños y medianos.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un servicio que transcriba el vídeo con marcas de tiempo.",
+    "Usa IA para puntuar fragmentos por gancho y elegir los cinco mejores.",
+    "Recorta y reencuadra en vertical con FFmpeg y subtítulos quemados.",
+    "Crea un panel para revisar, retocar y descargar los clips."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "20–60 €",
+   "como_monetizar": "15 €/mes con 10 vídeos procesados.",
+   "dificultad": "media"
+  },
+  {
+   "id": "newsletter-de-nicho-escrita-con-ia-y-revisada-por-ti",
+   "etiquetas": [
+    "contenido",
+    "ia",
+    "newsletter",
+    "automatizacion"
+   ],
+   "nombre": "Newsletter de nicho escrita con IA y revisada por ti",
+   "problema": "Mantener una newsletter semanal de calidad exige horas de lectura y redacción.",
+   "solucion": "Sistema que recopila noticias de tu nicho, las resume y te deja un borrador para revisar en 20 minutos.",
+   "cliente_ideal": "Profesionales que quieren crear audiencia en un nicho concreto.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un lector de fuentes RSS y webs del nicho con deduplicación.",
+    "Genera resúmenes y un borrador con IA en tu estilo a partir de números anteriores.",
+    "Crea un editor sencillo para aprobar y reordenar piezas.",
+    "Publica en una plataforma de newsletters con plan gratuito."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–30 €",
+   "como_monetizar": "Patrocinios por número y plan de pago con análisis extra.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "banco-de-ganchos-para-reels",
+   "etiquetas": [
+    "contenido",
+    "marketing",
+    "ia",
+    "video"
+   ],
+   "nombre": "Banco de ganchos para reels",
+   "problema": "Los primeros tres segundos deciden un reel y la mayoría de creadores empieza igual todos sus vídeos.",
+   "solucion": "App que genera y prueba ganchos para tu tema, guarda los que funcionan y aprende de tus métricas.",
+   "cliente_ideal": "Creadores de contenido corto y community managers.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web donde describas el vídeo y recibas diez ganchos clasificados por tipo.",
+    "Guarda cada gancho usado y sus resultados (retención, visualizaciones).",
+    "Ajusta las sugerencias con IA según lo que mejor funciona en tu cuenta.",
+    "Crea una biblioteca pública de ejemplos como captación."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "5 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "traductor-y-doblador-de-videos-para-creadores",
+   "etiquetas": [
+    "contenido",
+    "video",
+    "ia",
+    "audio"
+   ],
+   "nombre": "Traductor y doblador de vídeos para creadores",
+   "problema": "Los creadores en castellano dejan fuera a audiencias enormes en inglés y portugués.",
+   "solucion": "Servicio que traduce subtítulos y genera audio doblado con tu voz clonada (con tu permiso) para canales en otros idiomas.",
+   "cliente_ideal": "Creadores educativos y de divulgación.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un flujo de transcripción, traducción y revisión de subtítulos.",
+    "Integra una API de voz que permita clonar la voz propia con consentimiento explícito.",
+    "Sincroniza el audio con el vídeo y exporta pistas separadas.",
+    "Añade un panel de revisión de la traducción por frases."
+   ],
+   "tiempo_estimado": "5 semanas",
+   "coste_inicial": "30–100 € (APIs de voz)",
+   "como_monetizar": "Precio por minuto de vídeo con margen sobre el coste de API.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "calendario-editorial-que-se-rellena-solo",
+   "etiquetas": [
+    "contenido",
+    "marketing",
+    "ia",
+    "productividad"
+   ],
+   "nombre": "Calendario editorial que se rellena solo",
+   "problema": "Los creadores improvisan cada semana qué publicar y pierden constancia.",
+   "solucion": "Calendario que propone temas según tus pilares de contenido, fechas señaladas y lo que funcionó antes.",
+   "cliente_ideal": "Creadores, autónomos y pequeñas marcas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un calendario web con pilares, formatos y estados.",
+    "Genera ideas mensuales con IA a partir de tus pilares y efemérides.",
+    "Conecta las métricas básicas de tus redes para priorizar temas.",
+    "Envía cada lunes un resumen con lo que toca grabar."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "7 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "transcripciones-y-articulos-de-podcast",
+   "etiquetas": [
+    "contenido",
+    "audio",
+    "ia",
+    "marketing",
+    "automatizacion"
+   ],
+   "nombre": "Transcripciones y artículos de podcast",
+   "problema": "Los podcasts no aparecen en Google y sus episodios no se reaprovechan.",
+   "solucion": "Servicio que convierte cada episodio en un artículo SEO, citas destacadas y un hilo para redes.",
+   "cliente_ideal": "Podcasters independientes y empresas con podcast.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un servicio que descargue episodios del RSS y los transcriba.",
+    "Genera artículo, citas y capítulos con IA y revisión humana opcional.",
+    "Publica automáticamente en WordPress o Ghost.",
+    "Muestra el aumento de tráfico en un panel mensual."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "20–50 €",
+   "como_monetizar": "29 €/mes por podcast.",
+   "dificultad": "media"
+  },
+  {
+   "id": "miniaturas-a-b-para-youtube",
+   "etiquetas": [
+    "contenido",
+    "video",
+    "marketing",
+    "ia"
+   ],
+   "nombre": "Miniaturas A/B para YouTube",
+   "problema": "La miniatura decide el clic y la mayoría de creadores no prueba alternativas.",
+   "solucion": "Generador de variantes de miniatura con plantillas y un sistema para rotarlas y medir el CTR.",
+   "cliente_ideal": "YouTubers que publican cada semana.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un editor de miniaturas con plantillas y textos grandes.",
+    "Genera variantes de texto y composición con IA.",
+    "Usa la API de YouTube para rotar miniaturas y recoger estadísticas.",
+    "Muestra qué variante ganó con un informe claro."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "9 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "guionista-para-videos-de-divulgacion",
+   "etiquetas": [
+    "contenido",
+    "educacion",
+    "ia",
+    "video"
+   ],
+   "nombre": "Guionista para vídeos de divulgación",
+   "problema": "Escribir guiones claros y con ritmo es lo que más tiempo lleva en la divulgación.",
+   "solucion": "Asistente que, a partir de fuentes y un objetivo, crea un guion por escenas con ganchos, ejemplos y verificación de datos.",
+   "cliente_ideal": "Divulgadores, profesores y creadores educativos.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web para subir fuentes (PDF, enlaces) y definir el público.",
+    "Genera la estructura y el guion por escenas con IA, citando la fuente de cada dato.",
+    "Añade un modo teleprompter y estimación de duración.",
+    "Exporta a documento y a lista de planos."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "12 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "plantillas-de-notion-para-creadores",
+   "etiquetas": [
+    "contenido",
+    "productividad",
+    "marketing"
+   ],
+   "nombre": "Plantillas de Notion para creadores",
+   "problema": "Los creadores organizan ideas, patrocinios y publicaciones en mil sitios distintos.",
+   "solucion": "Pack de plantillas con base de contenido, CRM de marcas, facturas y métricas, con vídeo tutorial.",
+   "cliente_ideal": "Creadores que empiezan a monetizar.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un script que genere y documente la estructura de las plantillas.",
+    "Crea una landing con ejemplos y vídeos cortos.",
+    "Prepara versiones en castellano e inglés.",
+    "Vende en una plataforma de productos digitales."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "19–39 € por pack.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "kit-de-medios-automatico-para-creadores",
+   "etiquetas": [
+    "contenido",
+    "marketing",
+    "apps",
+    "ia"
+   ],
+   "nombre": "Kit de medios automático para creadores",
+   "problema": "Las marcas piden un media kit con datos actualizados y los creadores lo rehacen a mano cada vez.",
+   "solucion": "Web que mantiene un media kit vivo con estadísticas, públicos, tarifas y casos de éxito.",
+   "cliente_ideal": "Creadores con 5.000 a 200.000 seguidores.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una página pública editable con secciones de media kit.",
+    "Conecta estadísticas de las redes o permite subirlas con capturas leídas por IA.",
+    "Genera un PDF a demanda y un enlace para cada marca.",
+    "Añade un registro de qué marcas lo abrieron."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "6 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "resumenes-de-libros-en-audio-para-nichos",
+   "etiquetas": [
+    "contenido",
+    "audio",
+    "educacion",
+    "ia"
+   ],
+   "nombre": "Resúmenes de libros en audio para nichos",
+   "problema": "Mucha gente quiere aprender de libros de su sector pero no tiene tiempo de leerlos.",
+   "solucion": "Serie de resúmenes en audio y texto de libros de un nicho concreto, con ideas aplicables.",
+   "cliente_ideal": "Profesionales de un sector (marketing, ciclismo, finanzas personales).",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un flujo para escribir resúmenes originales a partir de tus notas de lectura.",
+    "Genera el audio con una voz sintética de calidad.",
+    "Publica en un podcast privado por suscripción.",
+    "Ofrece tres resúmenes gratis como captación."
+   ],
+   "tiempo_estimado": "2 semanas para el sistema",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "5 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "repurposing-de-posts-de-linkedin",
+   "etiquetas": [
+    "contenido",
+    "marketing",
+    "ia",
+    "b2b"
+   ],
+   "nombre": "Repurposing de posts de LinkedIn",
+   "problema": "Los profesionales escriben un buen post y lo dejan morir allí.",
+   "solucion": "Herramienta que convierte un post en carrusel, hilo, newsletter y guion de vídeo corto.",
+   "cliente_ideal": "Consultores y profesionales que construyen marca personal.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un editor donde pegar el post y elegir formatos de salida.",
+    "Genera cada formato con IA manteniendo tu voz.",
+    "Crea carruseles en PDF con plantillas de diseño.",
+    "Guarda una biblioteca de piezas reutilizables."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "9 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "subtitulos-animados-para-videos-cortos",
+   "etiquetas": [
+    "contenido",
+    "video",
+    "ia",
+    "apps"
+   ],
+   "nombre": "Subtítulos animados para vídeos cortos",
+   "problema": "Los subtítulos dinámicos aumentan la retención, pero hacerlos a mano es lento.",
+   "solucion": "App web que genera subtítulos con estilos animados, emojis y palabras resaltadas listos para exportar.",
+   "cliente_ideal": "Creadores de TikTok, Reels y Shorts.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un transcriptor con marcas de tiempo por palabra.",
+    "Crea estilos de subtítulo y un editor para corregir palabras.",
+    "Renderiza el vídeo final con FFmpeg en el servidor.",
+    "Ofrece plantillas gratuitas y estilos premium."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "20–50 €",
+   "como_monetizar": "5 vídeos gratis al mes y 8 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "biblioteca-de-prompts-para-creadores",
+   "etiquetas": [
+    "contenido",
+    "ia",
+    "productividad"
+   ],
+   "nombre": "Biblioteca de prompts para creadores",
+   "problema": "Los creadores usan la IA de forma improvisada y obtienen resultados mediocres.",
+   "solucion": "Biblioteca de prompts probados por tarea (guiones, títulos, respuestas a comentarios) con ejemplos y variables.",
+   "cliente_ideal": "Creadores y community managers.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web de prompts con buscador, etiquetas y variables rellenables.",
+    "Añade la opción de ejecutar el prompt con tu propia clave de IA.",
+    "Permite guardar favoritos y versiones propias.",
+    "Publica una selección gratuita para captar usuarios."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Acceso completo por 29 € de pago único.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "respuestas-a-comentarios-con-tu-voz",
+   "etiquetas": [
+    "contenido",
+    "comunidad",
+    "ia",
+    "marketing"
+   ],
+   "nombre": "Respuestas a comentarios con tu voz",
+   "problema": "Responder comentarios fideliza, pero con cientos al día es imposible.",
+   "solucion": "Bandeja que agrupa comentarios por tipo y propone respuestas en tu tono para aprobar con un toque.",
+   "cliente_ideal": "Creadores con mucha interacción y pequeñas marcas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una integración con la API de comentarios de YouTube.",
+    "Clasifica con IA preguntas, elogios, críticas y spam.",
+    "Genera respuestas sugeridas aprendiendo de tus respuestas anteriores.",
+    "Añade atajos para aprobar, editar o ignorar."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "12 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "estudio-de-fotos-de-producto-con-ia",
+   "etiquetas": [
+    "contenido",
+    "ecommerce",
+    "ia",
+    "marketing"
+   ],
+   "nombre": "Estudio de fotos de producto con IA",
+   "problema": "Los pequeños comercios online tienen fotos de producto pobres y no pueden pagar sesiones.",
+   "solucion": "Herramienta que quita el fondo, genera escenarios coherentes y crea variantes para cada canal.",
+   "cliente_ideal": "Tiendas online pequeñas y artesanos.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web para subir fotos y recortar el producto automáticamente.",
+    "Genera fondos con un modelo de imagen manteniendo el producto intacto.",
+    "Exporta tamaños para tienda, Instagram y marketplaces.",
+    "Ofrece lotes y plantillas por sector."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "20–60 € (créditos de imagen)",
+   "como_monetizar": "Packs de créditos desde 9 €.",
+   "dificultad": "media"
+  },
+  {
+   "id": "cursos-cortos-por-correo",
+   "etiquetas": [
+    "contenido",
+    "educacion",
+    "newsletter"
+   ],
+   "nombre": "Cursos cortos por correo",
+   "problema": "Los cursos largos tienen tasas de abandono altísimas.",
+   "solucion": "Cursos de 7 días por correo, una lección corta al día, con ejercicios y una comunidad pequeña.",
+   "cliente_ideal": "Profesionales que quieren aprender algo concreto rápido.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un sistema de secuencias de correo con inscripción y pago.",
+    "Redacta las lecciones a partir de tus notas con ayuda de IA.",
+    "Añade ejercicios con corrección automática sencilla.",
+    "Crea una landing por curso y un curso gratuito de entrada."
+   ],
+   "tiempo_estimado": "2 semanas por curso",
+   "coste_inicial": "0–30 €",
+   "como_monetizar": "19–49 € por curso.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "archivo-buscable-de-tus-videos",
+   "etiquetas": [
+    "contenido",
+    "ia",
+    "video",
+    "apps"
+   ],
+   "nombre": "Archivo buscable de tus vídeos",
+   "problema": "Los creadores con cientos de vídeos no encuentran lo que dijeron hace dos años y la audiencia tampoco.",
+   "solucion": "Buscador que indexa todas las transcripciones de un canal y responde con el minuto exacto.",
+   "cliente_ideal": "Canales educativos y podcasts con mucho archivo.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un importador de vídeos y transcripciones de un canal.",
+    "Crea un índice de búsqueda semántica con embeddings.",
+    "Monta una web pública donde cada resultado salta al minuto exacto.",
+    "Añade un chat que cita los vídeos de origen."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "19 €/mes por canal.",
+   "dificultad": "media"
+  },
+  {
+   "id": "generador-de-carruseles-educativos",
+   "etiquetas": [
+    "contenido",
+    "marketing",
+    "ia",
+    "apps"
+   ],
+   "nombre": "Generador de carruseles educativos",
+   "problema": "Los carruseles funcionan muy bien en Instagram y LinkedIn, pero diseñarlos cuesta horas.",
+   "solucion": "App que convierte un texto o enlace en un carrusel con tu marca, en varios estilos.",
+   "cliente_ideal": "Divulgadores y marcas personales.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un editor de diapositivas con plantillas y colores de marca.",
+    "Divide el texto en diapositivas con IA y propone titulares.",
+    "Exporta a PNG y PDF en los tamaños de cada red.",
+    "Añade una galería de ejemplos para atraer usuarios."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "7 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "analisis-de-la-competencia-en-youtube",
+   "etiquetas": [
+    "contenido",
+    "datos",
+    "marketing",
+    "ia"
+   ],
+   "nombre": "Análisis de la competencia en YouTube",
+   "problema": "Los creadores no saben qué temas funcionan en su nicho ni qué huecos quedan libres.",
+   "solucion": "Panel que analiza canales similares, detecta vídeos que superan su media y sugiere temas.",
+   "cliente_ideal": "YouTubers que quieren crecer en un nicho.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un recolector de datos públicos con la API de YouTube.",
+    "Calcula qué vídeos rinden por encima de la media de cada canal.",
+    "Agrupa temas con IA y propone ideas con su justificación.",
+    "Envía un informe semanal."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–30 €",
+   "como_monetizar": "12 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "voz-en-off-para-videos-de-producto",
+   "etiquetas": [
+    "contenido",
+    "audio",
+    "marketing",
+    "ia",
+    "ecommerce"
+   ],
+   "nombre": "Voz en off para vídeos de producto",
+   "problema": "Los vídeos de producto de pequeñas marcas no llevan locución porque grabarla es caro.",
+   "solucion": "Servicio que escribe el guion y genera locuciones naturales en varios idiomas para vídeos cortos.",
+   "cliente_ideal": "Tiendas online y startups.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un formulario para describir el producto y el tono.",
+    "Genera guiones de 15, 30 y 60 segundos con IA.",
+    "Produce las locuciones con una API de voz y permite elegir voces.",
+    "Entrega audio y vídeo con subtítulos."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "20–50 €",
+   "como_monetizar": "15 € por vídeo o 49 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "directorio-de-herramientas-de-ia-en-castellano",
+   "etiquetas": [
+    "contenido",
+    "ia",
+    "marketing",
+    "newsletter"
+   ],
+   "nombre": "Directorio de herramientas de IA en castellano",
+   "problema": "Hay miles de herramientas de IA y casi todas las reseñas están en inglés.",
+   "solucion": "Directorio curado en castellano con pruebas reales, precios y alternativas gratuitas.",
+   "cliente_ideal": "Profesionales y estudiantes hispanohablantes.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un directorio con fichas, filtros y comparativas.",
+    "Automatiza la recogida de precios y novedades con revisión manual.",
+    "Publica una newsletter semanal con las mejores novedades.",
+    "Cuida el SEO de cada ficha y de las comparativas."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Fichas destacadas, afiliación y patrocinio de la newsletter.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "diario-de-video-para-negocios-locales",
+   "etiquetas": [
+    "contenido",
+    "local",
+    "marketing",
+    "video",
+    "ia"
+   ],
+   "nombre": "Diario de vídeo para negocios locales",
+   "problema": "Los negocios locales saben que deberían publicar vídeos pero no saben qué grabar.",
+   "solucion": "App que cada mañana propone una idea de vídeo de 20 segundos con guion y luego monta el vídeo con subtítulos.",
+   "cliente_ideal": "Bares, tiendas y talleres de barrio.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una app web que envíe una idea diaria según el tipo de negocio.",
+    "Permite grabar desde el móvil y sube el clip.",
+    "Añade subtítulos y música libre automáticamente.",
+    "Publica en redes con un toque."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "20–50 €",
+   "como_monetizar": "19 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "generador-de-fichas-de-recetas-para-redes",
+   "etiquetas": [
+    "contenido",
+    "marketing",
+    "ia"
+   ],
+   "nombre": "Generador de fichas de recetas para redes",
+   "problema": "Los creadores de cocina repiten el mismo trabajo para web, Pinterest e Instagram.",
+   "solucion": "Herramienta que, a partir de una receta, genera ficha imprimible, pin, carrusel y datos estructurados para SEO.",
+   "cliente_ideal": "Blogs y creadores de cocina.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un editor de recetas con ingredientes y pasos.",
+    "Genera los formatos con plantillas y textos adaptados con IA.",
+    "Añade datos estructurados de receta para buscadores.",
+    "Crea un plugin sencillo para WordPress."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "8 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "cronista-de-partidos-de-futbol-base",
+   "etiquetas": [
+    "contenido",
+    "deporte",
+    "comunidad",
+    "local",
+    "ia"
+   ],
+   "nombre": "Cronista de partidos de fútbol base",
+   "problema": "Los clubes de fútbol base quieren contar sus partidos pero nadie tiene tiempo de escribirlo.",
+   "solucion": "App donde el entrenador mete resultado y momentos clave y recibe una crónica, imagen de resultado y post para redes.",
+   "cliente_ideal": "Clubes deportivos de base y sus familias.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un formulario móvil rápido para cada partido.",
+    "Genera la crónica con IA con un tono positivo y sin datos sensibles de menores.",
+    "Crea imágenes de resultado con el escudo del club.",
+    "Publica en la web del club y en un canal de WhatsApp."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "9 €/mes por club.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "sello-de-calidad-para-contenido-generado-con-ia",
+   "etiquetas": [
+    "contenido",
+    "marketing",
+    "ia",
+    "b2b"
+   ],
+   "nombre": "Sello de calidad para contenido generado con IA",
+   "problema": "Las marcas temen publicar contenido de IA con errores o plagios.",
+   "solucion": "Servicio de revisión que verifica datos, detecta frases copiadas y ajusta el tono antes de publicar.",
+   "cliente_ideal": "Agencias y departamentos de marketing.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una herramienta que divida el texto en afirmaciones verificables.",
+    "Busca fuentes para cada afirmación y marca las dudosas.",
+    "Detecta parecidos con textos publicados.",
+    "Genera un informe y una versión corregida."
+   ],
+   "tiempo_estimado": "5 semanas",
+   "coste_inicial": "20–60 €",
+   "como_monetizar": "0,02 € por palabra o planes mensuales.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "clips-de-directos-de-twitch",
+   "etiquetas": [
+    "contenido",
+    "video",
+    "comunidad",
+    "apps"
+   ],
+   "nombre": "Clips de directos de Twitch",
+   "problema": "Los streamers pequeños no tienen editor y sus mejores momentos se pierden.",
+   "solucion": "Bot que detecta picos de chat y reacciones en directos y prepara clips verticales al terminar.",
+   "cliente_ideal": "Streamers con 50–1.000 espectadores.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una integración con la API de Twitch para leer el chat y los VOD.",
+    "Detecta picos de actividad y emociones en el chat.",
+    "Corta y reencuadra los clips con subtítulos.",
+    "Envía los clips al streamer por Discord para aprobarlos."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "20–50 €",
+   "como_monetizar": "10 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "taller-de-escritura-con-correcciones-de-ia",
+   "etiquetas": [
+    "contenido",
+    "educacion",
+    "ia"
+   ],
+   "nombre": "Taller de escritura con correcciones de IA",
+   "problema": "Escribir mejor requiere práctica con feedback, y los talleres presenciales son caros.",
+   "solucion": "Programa de 30 días con un ejercicio diario de escritura y correcciones explicadas por IA, más una sesión semanal en grupo.",
+   "cliente_ideal": "Profesionales que escriben mucho (marketing, consultoría, creadores).",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web con ejercicios diarios y un editor.",
+    "Genera correcciones con IA que expliquen el porqué de cada cambio.",
+    "Muestra la evolución del alumno con métricas sencillas.",
+    "Organiza sesiones en grupo por videollamada."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "49 € por edición.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "auditoria-seo-local-en-5-minutos",
+   "etiquetas": [
+    "marketing",
+    "local",
+    "ia",
+    "b2b"
+   ],
+   "nombre": "Auditoría SEO local en 5 minutos",
+   "problema": "Los negocios locales no saben por qué no aparecen en Google Maps cuando alguien busca su servicio.",
+   "solucion": "Web que analiza la ficha de negocio, la web y las reseñas, y entrega un informe con diez mejoras ordenadas por impacto.",
+   "cliente_ideal": "Peluquerías, talleres, clínicas y comercios de barrio.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un analizador de webs (velocidad, títulos, datos estructurados, NAP).",
+    "Compara con los tres competidores mejor posicionados de la zona.",
+    "Redacta el informe con IA en lenguaje sencillo y prioridades claras.",
+    "Ofrece el informe gratis a cambio del correo y vende la implementación."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–30 €",
+   "como_monetizar": "Informe gratis y servicio de mejora de 149 €.",
+   "dificultad": "media"
+  },
+  {
+   "id": "respuestas-a-resenas-de-google",
+   "etiquetas": [
+    "marketing",
+    "local",
+    "ia",
+    "automatizacion",
+    "b2b"
+   ],
+   "nombre": "Respuestas a reseñas de Google",
+   "problema": "Responder reseñas mejora la reputación, pero los negocios no lo hacen o responden siempre igual.",
+   "solucion": "Servicio que detecta reseñas nuevas, propone respuestas personalizadas y avisa de las negativas al momento.",
+   "cliente_ideal": "Restaurantes, hoteles y clínicas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una integración con la API de Perfil de Empresa de Google.",
+    "Clasifica reseñas por tema y sentimiento con IA.",
+    "Propón respuestas en el tono del negocio y envíalas tras aprobación por WhatsApp o correo.",
+    "Genera un informe mensual de temas recurrentes."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "19 €/mes por local.",
+   "dificultad": "media"
+  },
+  {
+   "id": "generador-de-anuncios-para-meta-con-variantes",
+   "etiquetas": [
+    "marketing",
+    "ia",
+    "ecommerce"
+   ],
+   "nombre": "Generador de anuncios para Meta con variantes",
+   "problema": "Los pequeños anunciantes lanzan un solo anuncio y no prueban variantes.",
+   "solucion": "App que crea 10 variantes de texto e imagen a partir de tu web y te dice cuál probar primero.",
+   "cliente_ideal": "Tiendas online y autónomos que invierten menos de 1.000 €/mes en anuncios.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un lector de la web del cliente que extraiga propuesta de valor y productos.",
+    "Genera titulares, textos e ideas visuales con IA por ángulo de venta.",
+    "Monta las creatividades con plantillas.",
+    "Exporta en el formato del administrador de anuncios."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "15 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "landing-pages-que-se-escriben-solas",
+   "etiquetas": [
+    "marketing",
+    "apps",
+    "ia"
+   ],
+   "nombre": "Landing pages que se escriben solas",
+   "problema": "Crear una landing para cada campaña lleva días entre textos, diseño y pruebas.",
+   "solucion": "Generador de landings a partir de un briefing con textos persuasivos, estructura probada y test A/B integrado.",
+   "cliente_ideal": "Pequeños negocios y equipos de marketing.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un generador de páginas estáticas con bloques reutilizables.",
+    "Escribe los textos con IA siguiendo marcos como problema-solución-prueba.",
+    "Añade un sistema de variantes A/B y analítica sin cookies.",
+    "Publica en un hosting estático gratuito con dominio propio."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "12 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "informe-mensual-de-marketing-para-pymes",
+   "etiquetas": [
+    "marketing",
+    "datos",
+    "ia",
+    "b2b",
+    "automatizacion"
+   ],
+   "nombre": "Informe mensual de marketing para pymes",
+   "problema": "Las pymes pagan campañas pero nadie les explica qué funcionó y qué no.",
+   "solucion": "Informe automático que une datos de analítica, anuncios y redes y lo explica en una página clara con próximos pasos.",
+   "cliente_ideal": "Pymes y agencias pequeñas que quieren ahorrar horas de informes.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code conectores para analítica web, anuncios y redes sociales.",
+    "Calcula variaciones y detecta anomalías.",
+    "Redacta con IA el resumen y las recomendaciones.",
+    "Envía el informe en PDF y web cada mes."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "39 €/mes por cliente.",
+   "dificultad": "media"
+  },
+  {
+   "id": "herramienta-de-nombres-y-dominios",
+   "etiquetas": [
+    "marketing",
+    "ia",
+    "apps"
+   ],
+   "nombre": "Herramienta de nombres y dominios",
+   "problema": "Encontrar un nombre de marca con dominio libre y sin conflictos es frustrante.",
+   "solucion": "Generador de nombres que comprueba dominios, redes sociales y marcas registradas parecidas.",
+   "cliente_ideal": "Emprendedores que lanzan un proyecto.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un generador de nombres con IA según sector y tono.",
+    "Comprueba disponibilidad de dominios y usuarios en redes.",
+    "Busca marcas parecidas en bases de datos públicas.",
+    "Monetiza con afiliación de registradores de dominios."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Afiliación y informe detallado de 9 €.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "email-marketing-para-talleres-y-tiendas",
+   "etiquetas": [
+    "marketing",
+    "local",
+    "ia",
+    "automatizacion"
+   ],
+   "nombre": "Email marketing para talleres y tiendas",
+   "problema": "Las tiendas pequeñas tienen correos de clientes pero no envían nada porque no saben qué decir.",
+   "solucion": "Servicio que redacta y programa un correo mensual con novedades, consejos de temporada y una oferta.",
+   "cliente_ideal": "Talleres, tiendas de deporte y comercios locales.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un panel donde el negocio sube novedades y fotos.",
+    "Genera el correo con IA en el tono del negocio.",
+    "Envía con una plataforma de email gratuita hasta cierto volumen.",
+    "Mide aperturas y ventas con cupones."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–30 €",
+   "como_monetizar": "29 €/mes por negocio.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "detector-de-oportunidades-en-reddit-y-foros",
+   "etiquetas": [
+    "marketing",
+    "ia",
+    "automatizacion",
+    "b2b"
+   ],
+   "nombre": "Detector de oportunidades en Reddit y foros",
+   "problema": "Las marcas pierden conversaciones donde la gente pide exactamente lo que ellas venden.",
+   "solucion": "Alertas de hilos en foros y redes donde se pide una recomendación de tu categoría, con un borrador de respuesta útil.",
+   "cliente_ideal": "SaaS pequeños y marcas de nicho.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un rastreador de foros y subreddits por palabras clave.",
+    "Clasifica con IA la intención (pide recomendación, se queja de la competencia, etc.).",
+    "Propón respuestas útiles y transparentes, sin spam.",
+    "Envía un resumen diario."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "19 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "calculadora-de-precios-para-freelancers",
+   "etiquetas": [
+    "marketing",
+    "finanzas",
+    "apps"
+   ],
+   "nombre": "Calculadora de precios para freelancers",
+   "problema": "Los freelancers ponen precios a ojo y suelen cobrar de menos.",
+   "solucion": "Calculadora que, a partir de gastos, horas y objetivos, propone tarifas y genera presupuestos profesionales.",
+   "cliente_ideal": "Diseñadores, desarrolladores y creadores freelance.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una calculadora web con escenarios.",
+    "Genera presupuestos en PDF con plantillas.",
+    "Añade comparativas de precios por sector con datos públicos.",
+    "Publica contenido SEO sobre cuánto cobrar."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–15 €",
+   "como_monetizar": "Gratis la calculadora; 5 €/mes para presupuestos ilimitados.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "chat-de-ventas-para-webs-pequenas",
+   "etiquetas": [
+    "marketing",
+    "ia",
+    "apps",
+    "b2b",
+    "local"
+   ],
+   "nombre": "Chat de ventas para webs pequeñas",
+   "problema": "Las visitas preguntan fuera de horario y el negocio pierde ventas.",
+   "solucion": "Asistente que responde con la información de la web, recoge datos del cliente y avisa al dueño.",
+   "cliente_ideal": "Academias, clínicas y negocios de servicios.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un widget de chat embebible.",
+    "Indexa la web del negocio y responde solo con su información.",
+    "Captura nombre y teléfono y envía el lead por correo o WhatsApp.",
+    "Panel con conversaciones y preguntas frecuentes."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "29 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "optimizacion-de-fichas-de-amazon",
+   "etiquetas": [
+    "marketing",
+    "ecommerce",
+    "ia"
+   ],
+   "nombre": "Optimización de fichas de Amazon",
+   "problema": "Los vendedores pequeños tienen títulos y descripciones que no venden ni posicionan.",
+   "solucion": "Herramienta que analiza la ficha y las de la competencia y propone título, viñetas y palabras clave.",
+   "cliente_ideal": "Vendedores de Amazon y marketplaces.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un analizador de fichas públicas.",
+    "Extrae palabras clave frecuentes de los competidores.",
+    "Reescribe con IA respetando las normas de la plataforma.",
+    "Mide cambios en posición y ventas."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "19 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "encuestas-de-satisfaccion-por-whatsapp",
+   "etiquetas": [
+    "marketing",
+    "local",
+    "automatizacion",
+    "ia"
+   ],
+   "nombre": "Encuestas de satisfacción por WhatsApp",
+   "problema": "Las encuestas por correo no las contesta nadie.",
+   "solucion": "Encuesta de dos preguntas por WhatsApp tras la compra, con análisis automático de comentarios.",
+   "cliente_ideal": "Clínicas, autoescuelas y comercios.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una integración con la API de WhatsApp Business.",
+    "Envía la encuesta tras cada visita registrada.",
+    "Analiza los comentarios con IA y detecta problemas.",
+    "Pide reseña en Google a los clientes satisfechos."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "25 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "generador-de-campanas-para-fechas-senaladas",
+   "etiquetas": [
+    "marketing",
+    "local",
+    "ia",
+    "contenido"
+   ],
+   "nombre": "Generador de campañas para fechas señaladas",
+   "problema": "Black Friday, San Prudencio o la vuelta al cole pillan a los negocios sin campaña preparada.",
+   "solucion": "Calendario que avisa con antelación y entrega una campaña completa: textos, imágenes y calendario de publicación.",
+   "cliente_ideal": "Comercios locales y tiendas online pequeñas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un calendario de fechas comerciales y locales.",
+    "Genera campañas con IA según el sector.",
+    "Prepara piezas en los tamaños de cada red.",
+    "Envía la campaña dos semanas antes."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "12 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "analisis-de-precios-de-la-competencia",
+   "etiquetas": [
+    "marketing",
+    "ecommerce",
+    "datos",
+    "automatizacion"
+   ],
+   "nombre": "Análisis de precios de la competencia",
+   "problema": "Las tiendas online no saben cuándo la competencia baja precios.",
+   "solucion": "Monitor de precios que avisa de cambios y sugiere reacciones.",
+   "cliente_ideal": "Tiendas online con catálogos de 50 a 5.000 productos.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un rastreador de precios configurable por producto.",
+    "Empareja productos equivalentes con ayuda de IA.",
+    "Envía alertas y un informe semanal.",
+    "Muestra históricos y posición de precio."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "29 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "kit-de-marca-en-una-tarde",
+   "etiquetas": [
+    "marketing",
+    "ia",
+    "contenido"
+   ],
+   "nombre": "Kit de marca en una tarde",
+   "problema": "Los emprendedores lanzan sin logo, colores ni tono definidos.",
+   "solucion": "Asistente que, con un cuestionario, genera propuestas de logo, paleta, tipografías y guía de tono.",
+   "cliente_ideal": "Emprendedores y pequeños negocios que empiezan.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un cuestionario de marca interactivo.",
+    "Genera propuestas visuales con un modelo de imagen y paletas accesibles.",
+    "Redacta la guía de tono y ejemplos de textos con IA.",
+    "Exporta un PDF de marca."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "20–50 €",
+   "como_monetizar": "29 € por kit.",
+   "dificultad": "media"
+  },
+  {
+   "id": "seguimiento-de-menciones-de-marca",
+   "etiquetas": [
+    "marketing",
+    "datos",
+    "ia"
+   ],
+   "nombre": "Seguimiento de menciones de marca",
+   "problema": "Las marcas pequeñas no se enteran de lo que se dice de ellas fuera de sus redes.",
+   "solucion": "Alertas de menciones en webs, noticias, foros y redes con sentimiento y prioridad.",
+   "cliente_ideal": "Marcas y profesionales con reputación pública.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un rastreador de fuentes públicas por palabras clave.",
+    "Clasifica sentimiento y relevancia con IA.",
+    "Envía alertas inmediatas para menciones críticas.",
+    "Panel mensual de evolución."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "19 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "programa-de-referidos-para-negocios-locales",
+   "etiquetas": [
+    "marketing",
+    "local",
+    "apps"
+   ],
+   "nombre": "Programa de referidos para negocios locales",
+   "problema": "El boca a boca es el mejor canal de los negocios locales, pero no lo miden ni lo premian.",
+   "solucion": "Sistema sencillo de referidos con códigos, premios y seguimiento desde el móvil.",
+   "cliente_ideal": "Gimnasios, academias y talleres.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una app web con códigos de referido por cliente.",
+    "Registra canjes con un escaneo QR en el mostrador.",
+    "Automatiza premios y recordatorios.",
+    "Muestra qué clientes traen más gente."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "15 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "copy-para-webs-de-autonomos",
+   "etiquetas": [
+    "marketing",
+    "contenido",
+    "ia",
+    "b2b"
+   ],
+   "nombre": "Copy para webs de autónomos",
+   "problema": "Las webs de autónomos hablan de ellos mismos y no del problema del cliente.",
+   "solucion": "Servicio que reescribe la web con un enfoque en beneficios y la publica optimizada.",
+   "cliente_ideal": "Fisioterapeutas, abogados, entrenadores y consultores.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un lector de la web actual y un cuestionario al cliente.",
+    "Reescribe con IA siguiendo una estructura orientada a conversión.",
+    "Genera una nueva web estática rápida.",
+    "Mide conversiones antes y después."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "199 € por web.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "planificador-de-colaboraciones-con-influencers",
+   "etiquetas": [
+    "marketing",
+    "contenido",
+    "datos",
+    "ia"
+   ],
+   "nombre": "Planificador de colaboraciones con influencers",
+   "problema": "Las marcas pequeñas no saben a qué creadores contactar ni cómo medir el resultado.",
+   "solucion": "Herramienta que encuentra microcreadores por nicho y zona, gestiona contactos y mide ventas con códigos.",
+   "cliente_ideal": "Marcas de nicho (deporte, alimentación, cosmética).",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un buscador de creadores con datos públicos.",
+    "Puntúa la afinidad con IA según el contenido.",
+    "Gestiona el contacto y las condiciones en un CRM sencillo.",
+    "Mide ventas con códigos y enlaces únicos."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "49 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "test-de-mensajes-con-usuarios-sinteticos",
+   "etiquetas": [
+    "marketing",
+    "ia",
+    "datos"
+   ],
+   "nombre": "Test de mensajes con usuarios sintéticos",
+   "problema": "Antes de gastar en anuncios, las marcas no saben qué mensaje convencerá más.",
+   "solucion": "Herramienta que simula reacciones de perfiles de cliente con IA para descartar mensajes flojos antes de testear con dinero real.",
+   "cliente_ideal": "Startups y equipos de marketing.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un sistema de perfiles de cliente configurables.",
+    "Evalúa con IA cada mensaje desde cada perfil con justificación.",
+    "Compara resultados con tests reales para calibrar.",
+    "Advierte claramente de que no sustituye a los tests reales."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "29 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "marketing-para-clubes-deportivos",
+   "etiquetas": [
+    "marketing",
+    "deporte",
+    "comunidad",
+    "ciclismo"
+   ],
+   "nombre": "Marketing para clubes deportivos",
+   "problema": "Los clubes deportivos dependen de cuotas y patrocinios pero no saben venderse.",
+   "solucion": "Paquete de web, dossier de patrocinio y calendario de redes generado a partir de los datos del club.",
+   "cliente_ideal": "Clubes de ciclismo, atletismo y deportes minoritarios.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una plantilla de web de club con calendario y resultados.",
+    "Genera el dossier de patrocinio con IA y datos de audiencia.",
+    "Prepara un calendario de contenidos de temporada.",
+    "Ofrece una cuota mensual de mantenimiento."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–30 €",
+   "como_monetizar": "299 € de alta y 29 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "generador-de-faqs-que-venden",
+   "etiquetas": [
+    "marketing",
+    "ecommerce",
+    "ia",
+    "contenido"
+   ],
+   "nombre": "Generador de FAQs que venden",
+   "problema": "Las webs no responden las dudas que frenan la compra.",
+   "solucion": "Herramienta que extrae dudas reales de correos, reseñas y chats y genera una sección de preguntas frecuentes optimizada.",
+   "cliente_ideal": "Tiendas online y empresas de servicios.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un importador de correos y reseñas.",
+    "Agrupa dudas con IA y prioriza por frecuencia.",
+    "Redacta respuestas claras y datos estructurados de FAQ.",
+    "Mide el efecto en conversiones."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "99 € por proyecto.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "crm-ultrasencillo-para-autonomos",
+   "etiquetas": [
+    "marketing",
+    "productividad",
+    "apps",
+    "ia"
+   ],
+   "nombre": "CRM ultrasencillo para autónomos",
+   "problema": "Los autónomos pierden clientes porque olvidan hacer seguimiento.",
+   "solucion": "CRM en el móvil con recordatorios automáticos y mensajes sugeridos para cada contacto.",
+   "cliente_ideal": "Autónomos de servicios.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una PWA con contactos, estado y próximas acciones.",
+    "Envía recordatorios por notificación.",
+    "Sugiere con IA el siguiente mensaje según el historial.",
+    "Importa contactos desde una hoja de cálculo."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "6 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "webinars-evergreen-automatizados",
+   "etiquetas": [
+    "marketing",
+    "educacion",
+    "automatizacion",
+    "ia"
+   ],
+   "nombre": "Webinars evergreen automatizados",
+   "problema": "Hacer webinars en directo cada semana agota, y los grabados no convierten.",
+   "solucion": "Sistema de webinar grabado con horarios simulados, chat de preguntas respondido por IA y seguimiento por correo.",
+   "cliente_ideal": "Formadores y consultores.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una página de registro con horarios.",
+    "Emite la grabación con un chat que responde con la información del webinar.",
+    "Automatiza los correos antes y después.",
+    "Mide asistencia y ventas."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "39 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "analisis-de-anuncios-de-la-competencia",
+   "etiquetas": [
+    "marketing",
+    "datos",
+    "ia",
+    "ecommerce"
+   ],
+   "nombre": "Análisis de anuncios de la competencia",
+   "problema": "Las marcas no saben qué anuncios funcionan en su sector.",
+   "solucion": "Panel que recoge anuncios públicos de la biblioteca de anuncios, detecta los que llevan más tiempo activos y explica por qué funcionan.",
+   "cliente_ideal": "Tiendas online y agencias.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un recolector de la biblioteca pública de anuncios de Meta.",
+    "Ordena por tiempo activo como señal de rendimiento.",
+    "Analiza ángulos y ganchos con IA.",
+    "Envía un informe semanal por competidor."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–30 €",
+   "como_monetizar": "25 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "microtienda-para-vender-en-instagram",
+   "etiquetas": [
+    "marketing",
+    "ecommerce",
+    "local",
+    "apps"
+   ],
+   "nombre": "Microtienda para vender en Instagram",
+   "problema": "Muchos artesanos venden por mensajes de Instagram y pierden pedidos.",
+   "solucion": "Tienda mínima enlazada desde la bio, con pedidos por WhatsApp y pago con Bizum o tarjeta.",
+   "cliente_ideal": "Artesanos y pequeños productores.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una tienda estática con catálogo editable desde una hoja de cálculo.",
+    "Genera los mensajes de pedido para WhatsApp.",
+    "Integra un pago sencillo.",
+    "Crea fotos y textos de producto con IA."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "9 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "optimizacion-de-videos-para-google",
+   "etiquetas": [
+    "marketing",
+    "video",
+    "contenido",
+    "ia"
+   ],
+   "nombre": "Optimización de vídeos para Google",
+   "problema": "Los vídeos de las marcas no aparecen en las búsquedas de Google ni en sus resultados de vídeo.",
+   "solucion": "Servicio que añade capítulos, transcripción, datos estructurados y páginas de vídeo a la web.",
+   "cliente_ideal": "Empresas con canal de YouTube.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un importador de vídeos del canal.",
+    "Genera capítulos y transcripción revisada.",
+    "Crea páginas de vídeo con datos estructurados.",
+    "Mide clics desde Google."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "149 € por proyecto y mantenimiento mensual.",
+   "dificultad": "media"
+  },
+  {
+   "id": "lector-de-facturas-para-autonomos",
+   "etiquetas": [
+    "apps",
+    "ia",
+    "finanzas",
+    "productividad"
+   ],
+   "nombre": "Lector de facturas para autónomos",
+   "problema": "Los autónomos pierden horas copiando facturas de gastos a la hoja del gestor.",
+   "solucion": "App que lee fotos y PDF de facturas, extrae los datos y genera el libro de gastos trimestral.",
+   "cliente_ideal": "Autónomos y pequeñas empresas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una PWA para fotografiar facturas.",
+    "Extrae proveedor, NIF, base, IVA y total con IA y valida los cálculos.",
+    "Clasifica gastos por categoría y trimestre.",
+    "Exporta en el formato que pide la gestoría."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "5 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "actas-de-reuniones-automaticas",
+   "etiquetas": [
+    "apps",
+    "ia",
+    "productividad",
+    "audio"
+   ],
+   "nombre": "Actas de reuniones automáticas",
+   "problema": "Nadie quiere escribir el acta y los acuerdos se olvidan.",
+   "solucion": "Herramienta que transcribe la reunión, resume acuerdos y tareas y los envía a cada responsable.",
+   "cliente_ideal": "Asociaciones, comunidades de vecinos y equipos pequeños.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web para subir o grabar el audio.",
+    "Transcribe y separa intervenciones.",
+    "Extrae acuerdos y tareas con IA y genera el acta.",
+    "Envía tareas por correo con fecha límite."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "9 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "asistente-de-documentacion-para-pymes",
+   "etiquetas": [
+    "apps",
+    "ia",
+    "b2b",
+    "productividad"
+   ],
+   "nombre": "Asistente de documentación para PYMEs",
+   "problema": "En las pymes el conocimiento está en la cabeza de dos personas y en correos perdidos.",
+   "solucion": "Buscador interno que responde preguntas con los documentos de la empresa y cita la fuente.",
+   "cliente_ideal": "Pymes de 10 a 50 empleados.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un importador de documentos (PDF, Word, carpetas compartidas).",
+    "Indexa con embeddings y control de acceso por equipo.",
+    "Monta un chat que responda citando documentos.",
+    "Añade un informe de preguntas sin respuesta para completar la documentación."
+   ],
+   "tiempo_estimado": "5 semanas",
+   "coste_inicial": "20–60 €",
+   "como_monetizar": "99 €/mes por empresa.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "generador-de-contratos-sencillos",
+   "etiquetas": [
+    "apps",
+    "b2b",
+    "finanzas"
+   ],
+   "nombre": "Generador de contratos sencillos",
+   "problema": "Los autónomos trabajan sin contrato porque redactarlo da pereza o miedo.",
+   "solucion": "Asistente que hace preguntas y genera contratos de servicios claros con plantillas revisadas por un abogado.",
+   "cliente_ideal": "Freelancers y pequeños negocios.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un cuestionario dinámico por tipo de contrato.",
+    "Rellena plantillas revisadas por un profesional (no generadas libremente por IA).",
+    "Exporta a PDF y a firma electrónica.",
+    "Acuerda con un despacho la revisión de casos complejos."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "50–200 € (revisión legal de plantillas)",
+   "como_monetizar": "9 € por contrato o 12 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "bot-de-citas-para-peluquerias",
+   "etiquetas": [
+    "apps",
+    "ia",
+    "local",
+    "automatizacion"
+   ],
+   "nombre": "Bot de citas para peluquerías",
+   "problema": "Las peluquerías pasan el día contestando el teléfono para dar citas.",
+   "solucion": "Asistente de WhatsApp que da, cambia y recuerda citas conectado a la agenda del local.",
+   "cliente_ideal": "Peluquerías, barberías y centros de estética.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una agenda web con servicios y duraciones.",
+    "Conecta la API de WhatsApp Business con un flujo de reserva.",
+    "Usa IA para entender mensajes libres (\"¿tenéis hueco el jueves por la tarde?\").",
+    "Envía recordatorios y reduce ausencias."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "20–50 €",
+   "como_monetizar": "29 €/mes por local.",
+   "dificultad": "media"
+  },
+  {
+   "id": "traductor-de-jerga-tecnica-para-clientes",
+   "etiquetas": [
+    "apps",
+    "ia",
+    "b2b",
+    "marketing"
+   ],
+   "nombre": "Traductor de jerga técnica para clientes",
+   "problema": "Los técnicos (informáticos, mecánicos, instaladores) explican mal los presupuestos y pierden ventas.",
+   "solucion": "Herramienta que convierte un presupuesto técnico en una explicación clara con opciones y riesgos.",
+   "cliente_ideal": "Talleres, instaladores y empresas de informática.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un editor donde pegar el presupuesto.",
+    "Genera con IA una explicación para el cliente con tres opciones.",
+    "Crea un PDF bonito con la marca del taller.",
+    "Mide cuántos presupuestos se aceptan."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "15 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "clasificador-de-correos-para-equipos-pequenos",
+   "etiquetas": [
+    "apps",
+    "ia",
+    "automatizacion",
+    "b2b",
+    "productividad"
+   ],
+   "nombre": "Clasificador de correos para equipos pequeños",
+   "problema": "Los buzones compartidos (info@, pedidos@) se desbordan y los correos urgentes se pierden.",
+   "solucion": "Servicio que etiqueta, prioriza y propone respuesta a cada correo entrante.",
+   "cliente_ideal": "Tiendas online y despachos pequeños.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una integración IMAP o con la API de Gmail.",
+    "Clasifica con IA por tipo, urgencia y cliente.",
+    "Propón respuestas basadas en plantillas y en la información del negocio.",
+    "Panel con tiempos de respuesta."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "29 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "app-de-habitos-con-coach-de-ia",
+   "etiquetas": [
+    "apps",
+    "ia",
+    "salud",
+    "productividad"
+   ],
+   "nombre": "App de hábitos con coach de IA",
+   "problema": "Las apps de hábitos se abandonan en dos semanas porque no se adaptan a tu vida.",
+   "solucion": "App que ajusta los objetivos según lo que cumples y te escribe mensajes de ánimo útiles, sin culpabilizar.",
+   "cliente_ideal": "Personas que quieren crear hábitos de salud o estudio.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una app móvil sencilla de registro de hábitos.",
+    "Ajusta objetivos con reglas y sugerencias de IA.",
+    "Envía mensajes contextuales en momentos clave.",
+    "Añade retos con amigos."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "3 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "convertidor-de-hojas-de-calculo-en-apps",
+   "etiquetas": [
+    "apps",
+    "b2b",
+    "automatizacion",
+    "datos"
+   ],
+   "nombre": "Convertidor de hojas de cálculo en apps",
+   "problema": "Muchos negocios funcionan con hojas de cálculo frágiles que solo entiende una persona.",
+   "solucion": "Servicio que transforma una hoja de cálculo en una app web con formularios, permisos y copias de seguridad.",
+   "cliente_ideal": "Pymes y asociaciones.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un analizador de la estructura de la hoja.",
+    "Genera modelos de datos y formularios automáticamente.",
+    "Añade usuarios, permisos e histórico de cambios.",
+    "Ofrece migración asistida como servicio."
+   ],
+   "tiempo_estimado": "6 semanas",
+   "coste_inicial": "20–60 €",
+   "como_monetizar": "300–900 € por proyecto y mantenimiento.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "asistente-para-tramites-con-la-administracion",
+   "etiquetas": [
+    "apps",
+    "contenido",
+    "local",
+    "ia"
+   ],
+   "nombre": "Asistente para trámites con la administración",
+   "problema": "Los trámites públicos confunden: qué documento, qué formulario, qué plazo.",
+   "solucion": "Guías interactivas por trámite con checklist, enlaces oficiales y recordatorios de plazos.",
+   "cliente_ideal": "Autónomos, inmigrantes y familias.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un sistema de guías paso a paso con condiciones.",
+    "Redacta las guías con ayuda de IA a partir de fuentes oficiales y revísalas tú.",
+    "Añade recordatorios de plazos por correo.",
+    "Empieza por los 20 trámites más buscados de tu comunidad."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Gratis con anuncios; acompañamiento personal de pago.",
+   "dificultad": "media"
+  },
+  {
+   "id": "generador-de-tests-para-profesores",
+   "etiquetas": [
+    "apps",
+    "educacion",
+    "ia"
+   ],
+   "nombre": "Generador de tests para profesores",
+   "problema": "Los profesores dedican horas a preparar exámenes y ejercicios variados.",
+   "solucion": "Herramienta que crea tests y ejercicios por nivel a partir de un tema o del libro de texto, con soluciones.",
+   "cliente_ideal": "Profesores de secundaria y academias.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un generador de preguntas por tipo (test, verdadero/falso, desarrollo).",
+    "Usa IA con revisión del profesor antes de publicar.",
+    "Exporta a PDF y a plataformas como Moodle.",
+    "Crea un banco compartido por asignatura."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "5 €/mes por profesor y licencias para academias.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "monitor-de-webs-caidas-para-pymes",
+   "etiquetas": [
+    "apps",
+    "b2b",
+    "automatizacion"
+   ],
+   "nombre": "Monitor de webs caídas para pymes",
+   "problema": "Las pymes se enteran de que su web está caída porque se lo dice un cliente.",
+   "solucion": "Servicio de monitorización con alertas por WhatsApp y un informe mensual en lenguaje sencillo.",
+   "cliente_ideal": "Pymes y agencias web pequeñas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un comprobador de disponibilidad y certificados SSL.",
+    "Envía alertas por WhatsApp o Telegram.",
+    "Genera informes mensuales con IA.",
+    "Ofrece una página de estado pública."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "5 €/mes por web.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "inventario-por-foto-para-pequenos-comercios",
+   "etiquetas": [
+    "apps",
+    "ia",
+    "local",
+    "ecommerce"
+   ],
+   "nombre": "Inventario por foto para pequeños comercios",
+   "problema": "Hacer inventario a mano en una tienda pequeña es lento y propenso a errores.",
+   "solucion": "App que cuenta productos a partir de fotos de las estanterías y actualiza el stock.",
+   "cliente_ideal": "Tiendas pequeñas y almacenes de barrio.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una app que tome fotos por estantería.",
+    "Reconoce productos con un modelo de visión y los cuenta.",
+    "Permite corregir y aprender de las correcciones.",
+    "Exporta el stock a hoja de cálculo o al TPV."
+   ],
+   "tiempo_estimado": "6 semanas",
+   "coste_inicial": "20–60 €",
+   "como_monetizar": "19 €/mes.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "generador-de-documentacion-de-codigo",
+   "etiquetas": [
+    "apps",
+    "ia",
+    "b2b",
+    "productividad"
+   ],
+   "nombre": "Generador de documentación de código",
+   "problema": "Los equipos pequeños nunca documentan y cada nuevo desarrollador tarda semanas en arrancar.",
+   "solucion": "Herramienta que genera y mantiene la documentación del repositorio, con diagramas y guías de arranque.",
+   "cliente_ideal": "Startups y equipos de desarrollo pequeños.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un analizador de repositorios que extraiga módulos y dependencias.",
+    "Genera documentación y diagramas con IA.",
+    "Actualiza la documentación en cada pull request.",
+    "Publica una web de documentación interna."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "29 €/mes por repositorio.",
+   "dificultad": "media"
+  },
+  {
+   "id": "comparador-de-tarifas-de-luz",
+   "etiquetas": [
+    "apps",
+    "finanzas",
+    "datos",
+    "ia"
+   ],
+   "nombre": "Comparador de tarifas de luz",
+   "problema": "La gente no sabe si su tarifa eléctrica le conviene.",
+   "solucion": "Web que lee la factura o los datos de consumo horario y recomienda la mejor tarifa con el ahorro estimado.",
+   "cliente_ideal": "Hogares y pequeños negocios.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un lector de facturas en PDF con IA.",
+    "Importa el consumo horario desde la distribuidora.",
+    "Simula tarifas con datos públicos de precios.",
+    "Envía alertas cuando haya una tarifa mejor."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Comisión por cambio de comercializadora (con transparencia).",
+   "dificultad": "media"
+  },
+  {
+   "id": "asistente-de-solicitudes-de-subvenciones",
+   "etiquetas": [
+    "apps",
+    "ia",
+    "b2b",
+    "finanzas"
+   ],
+   "nombre": "Asistente de solicitudes de subvenciones",
+   "problema": "Las pequeñas asociaciones y autónomos no piden ayudas porque la convocatoria es un laberinto.",
+   "solucion": "Buscador de subvenciones por perfil con resumen claro y borrador de memoria.",
+   "cliente_ideal": "Asociaciones, autónomos y pymes.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un rastreador de boletines oficiales.",
+    "Resume cada convocatoria con IA: requisitos, plazos y cuantía.",
+    "Avisa por perfil de las que encajan.",
+    "Genera un borrador de memoria que el usuario completa."
+   ],
+   "tiempo_estimado": "5 semanas",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "19 €/mes o comisión de éxito acordada.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "app-de-listas-de-la-compra-con-precios",
+   "etiquetas": [
+    "apps",
+    "finanzas",
+    "datos",
+    "ia"
+   ],
+   "nombre": "App de listas de la compra con precios",
+   "problema": "Las familias no saben en qué supermercado les sale más barata su compra habitual.",
+   "solucion": "App de lista de la compra que compara el total en varios supermercados con precios públicos.",
+   "cliente_ideal": "Familias que quieren ahorrar.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una app de lista compartida.",
+    "Recoge precios públicos de supermercados online.",
+    "Empareja productos equivalentes con IA.",
+    "Muestra el total por supermercado."
+   ],
+   "tiempo_estimado": "5 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "Versión premium de 2 €/mes.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "asistente-de-voz-para-personas-mayores",
+   "etiquetas": [
+    "apps",
+    "ia",
+    "salud",
+    "audio"
+   ],
+   "nombre": "Asistente de voz para personas mayores",
+   "problema": "Muchas personas mayores no se manejan con apps y se quedan sin hacer cosas sencillas.",
+   "solucion": "Asistente por llamada o altavoz que recuerda medicación, citas y llama a familiares.",
+   "cliente_ideal": "Familias con mayores que viven solos.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un servicio de llamadas programadas con voz sintética clara.",
+    "Registra respuestas y avisa a la familia si algo va mal.",
+    "Añade un panel para la familia.",
+    "Prueba con cinco familias y ajusta el tono."
+   ],
+   "tiempo_estimado": "6 semanas",
+   "coste_inicial": "30–80 € (telefonía)",
+   "como_monetizar": "15 €/mes por familia.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "automatizaciones-para-gestorias",
+   "etiquetas": [
+    "apps",
+    "automatizacion",
+    "b2b",
+    "ia"
+   ],
+   "nombre": "Automatizaciones para gestorías",
+   "problema": "Las gestorías repiten tareas: pedir documentos, recordar plazos, clasificar archivos.",
+   "solucion": "Portal de clientes con petición automática de documentos, recordatorios y clasificación con IA.",
+   "cliente_ideal": "Gestorías y asesorías pequeñas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un portal de subida de documentos por cliente.",
+    "Clasifica y nombra documentos automáticamente.",
+    "Envía recordatorios de documentos que faltan.",
+    "Panel con el estado de cada cliente."
+   ],
+   "tiempo_estimado": "6 semanas",
+   "coste_inicial": "20–60 €",
+   "como_monetizar": "79 €/mes por gestoría.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "extension-para-resumir-hilos-largos",
+   "etiquetas": [
+    "apps",
+    "ia",
+    "productividad"
+   ],
+   "nombre": "Extensión para resumir hilos largos",
+   "problema": "Los hilos de correo y chats de trabajo largos hacen perder tiempo.",
+   "solucion": "Extensión de navegador que resume cualquier hilo y destaca decisiones y preguntas pendientes.",
+   "cliente_ideal": "Profesionales de oficina.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una extensión que lea el contenido de la página.",
+    "Resume con IA usando la clave del usuario.",
+    "Destaca tareas y preguntas.",
+    "Publica en la tienda de extensiones."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–10 €",
+   "como_monetizar": "3 €/mes o pago único de 15 €.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "gestor-de-suscripciones-personales",
+   "etiquetas": [
+    "apps",
+    "finanzas",
+    "ia"
+   ],
+   "nombre": "Gestor de suscripciones personales",
+   "problema": "La gente paga suscripciones que ya no usa.",
+   "solucion": "App que detecta suscripciones en los movimientos bancarios y avisa antes de cada renovación.",
+   "cliente_ideal": "Personas con varias suscripciones digitales.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un importador de extractos bancarios en CSV.",
+    "Detecta pagos recurrentes con reglas y IA.",
+    "Envía avisos antes de renovaciones.",
+    "Muestra el gasto anual por servicio."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "2 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "corrector-de-accesibilidad-web",
+   "etiquetas": [
+    "apps",
+    "b2b",
+    "ia"
+   ],
+   "nombre": "Corrector de accesibilidad web",
+   "problema": "Muchas webs no son accesibles y las empresas no saben por dónde empezar.",
+   "solucion": "Escáner que detecta problemas de accesibilidad y propone el arreglo concreto en el código.",
+   "cliente_ideal": "Agencias web y administraciones pequeñas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un escáner basado en reglas de accesibilidad conocidas.",
+    "Propone arreglos de código con IA para cada problema.",
+    "Genera un informe priorizado.",
+    "Ofrece revisiones periódicas."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "0–30 €",
+   "como_monetizar": "49 € por informe o 19 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "planificador-de-comidas-con-lo-que-hay-en-la-nevera",
+   "etiquetas": [
+    "apps",
+    "ia",
+    "salud"
+   ],
+   "nombre": "Planificador de comidas con lo que hay en la nevera",
+   "problema": "Se tira comida porque no se planifica qué cocinar con lo que ya hay.",
+   "solucion": "App que, con una foto de la nevera o una lista, propone menús de la semana y la lista de la compra.",
+   "cliente_ideal": "Familias y personas que viven solas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una app que reconozca alimentos en fotos.",
+    "Propón menús con IA según preferencias y caducidades.",
+    "Genera la lista de la compra.",
+    "Añade recetas rápidas paso a paso."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "3 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "generador-de-apps-internas-desde-un-prompt",
+   "etiquetas": [
+    "apps",
+    "b2b",
+    "automatizacion",
+    "ia"
+   ],
+   "nombre": "Generador de apps internas desde un prompt",
+   "problema": "Las pymes necesitan pequeñas herramientas internas pero no tienen programadores.",
+   "solucion": "Servicio de desarrollo rápido donde tú usas Claude Code para entregar herramientas internas en días.",
+   "cliente_ideal": "Pymes con procesos manuales.",
+   "pasos_con_claude_code": [
+    "Define con Claude Code una plantilla base con usuarios, permisos y despliegue.",
+    "Haz una sesión de 1 hora con el cliente para entender el proceso.",
+    "Construye la herramienta con Claude Code a partir de la plantilla.",
+    "Entrega con formación y mantenimiento."
+   ],
+   "tiempo_estimado": "1 semana por proyecto",
+   "coste_inicial": "0–30 €",
+   "como_monetizar": "500–1.500 € por herramienta y cuota de mantenimiento.",
+   "dificultad": "media"
+  },
+  {
+   "id": "bot-de-telegram-para-comunidades-de-estudio",
+   "etiquetas": [
+    "apps",
+    "educacion",
+    "comunidad",
+    "ia"
+   ],
+   "nombre": "Bot de Telegram para comunidades de estudio",
+   "problema": "Los grupos de estudio de oposiciones pierden constancia.",
+   "solucion": "Bot que plantea preguntas diarias, lleva clasificación y repasa los fallos de cada uno.",
+   "cliente_ideal": "Opositores y academias.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un bot de Telegram con preguntas programadas.",
+    "Genera preguntas con IA a partir del temario y revísalas.",
+    "Añade repetición espaciada de fallos.",
+    "Ofrece estadísticas al grupo."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "5 €/mes por alumno o licencias para academias.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "panel-de-metricas-para-tiendas-online-pequenas",
+   "etiquetas": [
+    "apps",
+    "ecommerce",
+    "datos",
+    "ia"
+   ],
+   "nombre": "Panel de métricas para tiendas online pequeñas",
+   "problema": "Las tiendas online pequeñas miran diez paneles y no ven lo importante.",
+   "solucion": "Panel único con ventas, márgenes, devoluciones y alertas explicadas en lenguaje sencillo.",
+   "cliente_ideal": "Tiendas en Shopify o WooCommerce.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code conectores con la API de la tienda.",
+    "Calcula márgenes por producto y canal.",
+    "Genera alertas con IA cuando algo cambia.",
+    "Envía un resumen semanal."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "19 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "diario-de-obra-para-reformas",
+   "etiquetas": [
+    "apps",
+    "b2b",
+    "ia",
+    "productividad"
+   ],
+   "nombre": "Diario de obra para reformas",
+   "problema": "En las reformas se pierde información y luego hay discusiones con el cliente.",
+   "solucion": "App donde el reformista registra fotos, avances y cambios, y el cliente recibe un resumen diario.",
+   "cliente_ideal": "Pequeñas empresas de reformas.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una app móvil con fotos por estancia y notas de voz.",
+    "Transcribe y ordena con IA el diario de cada día.",
+    "Envía resúmenes al cliente con aprobación de cambios.",
+    "Genera un informe final de la obra."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "19 €/mes por empresa.",
+   "dificultad": "media"
+  },
+  {
+   "id": "lector-de-etiquetas-nutricionales",
+   "etiquetas": [
+    "apps",
+    "salud",
+    "ia",
+    "datos"
+   ],
+   "nombre": "Lector de etiquetas nutricionales",
+   "problema": "Leer etiquetas en el súper es lento y confuso.",
+   "solucion": "App que escanea la etiqueta y resume azúcares, aditivos y alternativas mejores según tus objetivos.",
+   "cliente_ideal": "Personas que cuidan su alimentación.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una app que lea etiquetas con la cámara.",
+    "Usa bases de datos abiertas de alimentos.",
+    "Explica con IA el producto según el perfil del usuario.",
+    "Sugiere alternativas parecidas."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "2 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "asistente-para-preparar-entrevistas-de-trabajo",
+   "etiquetas": [
+    "apps",
+    "ia",
+    "educacion",
+    "audio"
+   ],
+   "nombre": "Asistente para preparar entrevistas de trabajo",
+   "problema": "Los candidatos llegan a las entrevistas sin practicar preguntas difíciles.",
+   "solucion": "Simulador de entrevistas por voz con preguntas del puesto, feedback y respuestas modelo.",
+   "cliente_ideal": "Personas que buscan empleo.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web que lea la oferta y el CV.",
+    "Genera preguntas con IA y una entrevista por voz.",
+    "Analiza las respuestas con feedback concreto.",
+    "Guarda el progreso entre sesiones."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "9 € por semana de preparación.",
+   "dificultad": "media"
+  },
+  {
+   "id": "guia-de-pintxos-de-vitoria-con-rutas",
+   "etiquetas": [
+    "local",
+    "turismo",
+    "contenido",
+    "apps"
+   ],
+   "nombre": "Guía de pintxos de Vitoria con rutas",
+   "problema": "Los visitantes no saben qué pintxo pedir en cada bar del Casco Viejo ni cómo encadenar una buena ruta.",
+   "solucion": "Web móvil con rutas de pintxos por zona, el pintxo estrella de cada bar, horarios y el pintxo-pote de los jueves.",
+   "cliente_ideal": "Turistas y visitantes de fin de semana en Vitoria-Gasteiz.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web móvil con mapa y rutas a pie.",
+    "Crea fichas de bares con fotos propias y el pintxo recomendado.",
+    "Traduce al inglés y al francés con IA y revisa.",
+    "Acuerda con bares un sello de recomendado."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Fichas destacadas para bares y afiliación con visitas guiadas.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "agenda-cultural-de-alava-en-un-mensaje",
+   "etiquetas": [
+    "local",
+    "contenido",
+    "newsletter",
+    "automatizacion"
+   ],
+   "nombre": "Agenda cultural de Álava en un mensaje",
+   "problema": "La agenda de conciertos, teatro y planes de Álava está repartida en decenas de webs.",
+   "solucion": "Boletín semanal y canal de WhatsApp con los mejores planes del fin de semana, filtrados por gustos.",
+   "cliente_ideal": "Vecinos de Vitoria y Álava.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un rastreador de agendas municipales y de salas.",
+    "Normaliza y elimina duplicados con IA.",
+    "Redacta la selección semanal con tono cercano.",
+    "Publica en newsletter y canal de WhatsApp."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Patrocinio local y entradas destacadas.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "rutas-por-el-anillo-verde-para-familias",
+   "etiquetas": [
+    "local",
+    "turismo",
+    "comunidad",
+    "contenido"
+   ],
+   "nombre": "Rutas por el Anillo Verde para familias",
+   "problema": "Las familias no saben qué tramo del Anillo Verde hacer con niños pequeños o carrito.",
+   "solucion": "Guía interactiva de tramos con accesibilidad, columpios, fuentes, baños y actividades para niños.",
+   "cliente_ideal": "Familias de Vitoria-Gasteiz.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un mapa con tramos y filtros de accesibilidad.",
+    "Añade fichas con fotos y actividades por edad.",
+    "Genera juegos de pistas para hacer por el camino.",
+    "Colabora con colegios y asociaciones de familias."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Juegos de pistas descargables de pago y patrocinio de comercios cercanos.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "plataforma-de-clases-de-euskera-conversacional",
+   "etiquetas": [
+    "local",
+    "educacion",
+    "ia",
+    "comunidad"
+   ],
+   "nombre": "Plataforma de clases de euskera conversacional",
+   "problema": "Mucha gente estudia euskera pero apenas lo practica hablando.",
+   "solucion": "App que empareja aprendices con hablantes para quedadas cortas y ofrece práctica con un tutor de IA por voz.",
+   "cliente_ideal": "Estudiantes de euskera adultos.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una app de emparejamiento por nivel e intereses.",
+    "Añade un tutor de conversación por voz con IA para practicar a diario.",
+    "Organiza quedadas presenciales por barrios.",
+    "Colabora con euskaltegis."
+   ],
+   "tiempo_estimado": "5 semanas",
+   "coste_inicial": "20–50 €",
+   "como_monetizar": "6 €/mes y licencias para euskaltegis.",
+   "dificultad": "media"
+  },
+  {
+   "id": "alquiler-de-material-de-montana-entre-vecinos",
+   "etiquetas": [
+    "local",
+    "comunidad",
+    "ecommerce",
+    "deporte"
+   ],
+   "nombre": "Alquiler de material de montaña entre vecinos",
+   "problema": "Mucha gente compra material de montaña que usa dos veces al año.",
+   "solucion": "Plataforma de préstamo y alquiler de material (raquetas, tiendas, crampones) entre vecinos de la zona.",
+   "cliente_ideal": "Aficionados a la montaña de Álava y alrededores.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un marketplace con calendario y fianza.",
+    "Añade fichas de estado del material con fotos.",
+    "Integra pagos y valoraciones.",
+    "Lanza con un club de montaña local."
+   ],
+   "tiempo_estimado": "5 semanas",
+   "coste_inicial": "30–80 €",
+   "como_monetizar": "Comisión del 12 % por alquiler.",
+   "dificultad": "media"
+  },
+  {
+   "id": "mercado-de-productores-alaveses-online",
+   "etiquetas": [
+    "local",
+    "ecommerce",
+    "comunidad"
+   ],
+   "nombre": "Mercado de productores alaveses online",
+   "problema": "Los productores locales de vino, queso o patata dependen de ferias y no venden online.",
+   "solucion": "Tienda colectiva de productores alaveses con recogida en puntos de la ciudad.",
+   "cliente_ideal": "Consumidores de Vitoria y productores de Álava.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una tienda multiproveedor sencilla.",
+    "Organiza pedidos semanales por productor y punto de recogida.",
+    "Genera fichas de producto y fotos con ayuda de IA.",
+    "Lanza con diez productores."
+   ],
+   "tiempo_estimado": "6 semanas",
+   "coste_inicial": "30–80 €",
+   "como_monetizar": "Comisión del 10–15 % por venta.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "guia-de-rutas-en-bici-por-la-llanada-alavesa",
+   "etiquetas": [
+    "local",
+    "ciclismo",
+    "turismo",
+    "contenido"
+   ],
+   "nombre": "Guía de rutas en bici por la Llanada Alavesa",
+   "problema": "La Llanada es ideal para la bici, pero no hay una guía clara de rutas tranquilas entre pueblos.",
+   "solucion": "Colección de rutas por carreteras secundarias y caminos con fotos, perfiles y paradas recomendadas.",
+   "cliente_ideal": "Ciclistas urbanos, familias y cicloturistas que visitan Álava.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un generador de fichas de ruta a partir de GPX.",
+    "Añade mapa interactivo y descarga de tracks.",
+    "Traduce al inglés y francés con IA.",
+    "Colabora con alojamientos rurales."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Patrocinio de alojamientos y guías en PDF de pago.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "avisos-de-calidad-del-aire-y-polen",
+   "etiquetas": [
+    "local",
+    "salud",
+    "datos",
+    "apps"
+   ],
+   "nombre": "Avisos de calidad del aire y polen",
+   "problema": "Las personas con alergia o asma no reciben avisos útiles para su barrio.",
+   "solucion": "App con avisos de polen y calidad del aire por zona y consejos para el día.",
+   "cliente_ideal": "Personas con alergias y familias con niños.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una integración con datos abiertos de calidad del aire y polen.",
+    "Calcula un índice por barrio.",
+    "Envía avisos personalizados por umbral.",
+    "Añade un diario de síntomas."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Versión premium de 2 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "reservas-para-pistas-deportivas-municipales",
+   "etiquetas": [
+    "local",
+    "deporte",
+    "comunidad",
+    "apps"
+   ],
+   "nombre": "Reservas para pistas deportivas municipales",
+   "problema": "Reservar frontón, pádel o tenis en instalaciones públicas es lento y hay que estar pendiente.",
+   "solucion": "App que avisa cuando se libera una pista y organiza partidos con gente de tu nivel.",
+   "cliente_ideal": "Jugadores habituales de pádel, frontón y tenis.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un monitor de disponibilidad (respetando las condiciones del sistema municipal).",
+    "Crea grupos de juego por nivel.",
+    "Envía avisos de pistas libres.",
+    "Añade estadísticas de partidos."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "2 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "visitas-guiadas-en-audio-por-el-casco-viejo",
+   "etiquetas": [
+    "local",
+    "turismo",
+    "audio",
+    "contenido"
+   ],
+   "nombre": "Visitas guiadas en audio por el Casco Viejo",
+   "problema": "Los turistas recorren el Casco Viejo sin conocer sus historias.",
+   "solucion": "Audioguías en varios idiomas con rutas temáticas (catedral, murallas, cantones) y mapa sin conexión.",
+   "cliente_ideal": "Turistas y escolares.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una PWA con mapa y reproducción por puntos.",
+    "Escribe los guiones a partir de fuentes históricas con ayuda de IA y revísalos.",
+    "Genera locuciones en varios idiomas.",
+    "Vende en alojamientos con un QR."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "20–50 €",
+   "como_monetizar": "4,99 € por ruta y acuerdos con hoteles.",
+   "dificultad": "media"
+  },
+  {
+   "id": "mercadillo-digital-de-material-escolar",
+   "etiquetas": [
+    "local",
+    "educacion",
+    "comunidad"
+   ],
+   "nombre": "Mercadillo digital de material escolar",
+   "problema": "Las familias compran libros y material nuevo cada curso mientras otras tiran el usado.",
+   "solucion": "Plataforma de intercambio de libros y material por colegio y curso.",
+   "cliente_ideal": "Familias y AMPAs.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web con listas de libros por centro y curso.",
+    "Añade anuncios de intercambio y venta.",
+    "Organiza puntos de entrega en el colegio.",
+    "Lanza con dos AMPAs."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Cuota simbólica por AMPA o donaciones.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "planificador-de-oposiciones",
+   "etiquetas": [
+    "educacion",
+    "productividad",
+    "ia",
+    "apps"
+   ],
+   "nombre": "Planificador de oposiciones",
+   "problema": "Los opositores no saben si llegan con el temario al examen.",
+   "solucion": "App que reparte el temario en el tiempo que queda, adapta el plan y mide el ritmo real.",
+   "cliente_ideal": "Opositores que estudian por su cuenta.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un planificador por temas y semanas.",
+    "Ajusta el plan según el avance real.",
+    "Genera tests de repaso con IA a partir de sus apuntes.",
+    "Añade estadísticas de horas y temas."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "4 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "tutor-de-matematicas-por-foto",
+   "etiquetas": [
+    "educacion",
+    "ia",
+    "apps"
+   ],
+   "nombre": "Tutor de matemáticas por foto",
+   "problema": "Los padres no pueden ayudar con los deberes de matemáticas y las clases particulares son caras.",
+   "solucion": "App que, a partir de la foto de un ejercicio, explica el método paso a paso sin dar solo la solución.",
+   "cliente_ideal": "Familias con hijos en primaria y ESO.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una app que lea ejercicios con la cámara.",
+    "Genera explicaciones paso a paso con IA y preguntas guiadas.",
+    "Añade ejercicios parecidos para practicar.",
+    "Panel para padres con temas difíciles."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "4 €/mes por familia.",
+   "dificultad": "media"
+  },
+  {
+   "id": "cursos-de-ia-para-pymes-locales",
+   "etiquetas": [
+    "educacion",
+    "ia",
+    "local",
+    "b2b"
+   ],
+   "nombre": "Cursos de IA para pymes locales",
+   "problema": "Los dueños de pymes oyen hablar de IA pero no saben aplicarla a su negocio.",
+   "solucion": "Talleres prácticos de 3 horas por sector con casos reales y plantillas listas para usar.",
+   "cliente_ideal": "Comercios, hostelería y despachos de tu ciudad.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web de inscripción y pago.",
+    "Prepara materiales y plantillas por sector con ayuda de IA.",
+    "Crea un pequeño kit de prompts y automatizaciones para llevarse.",
+    "Colabora con asociaciones de comerciantes."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–50 €",
+   "como_monetizar": "60–120 € por asistente o tarifa por grupo.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "reto-de-30-dias-de-running-para-principiantes",
+   "etiquetas": [
+    "deporte",
+    "salud",
+    "comunidad",
+    "audio"
+   ],
+   "nombre": "Reto de 30 días de running para principiantes",
+   "problema": "Empezar a correr da miedo y muchos lo dejan por lesiones o aburrimiento.",
+   "solucion": "Programa guiado de 30 días con audios de entrenamiento, comunidad y ajustes según sensaciones.",
+   "cliente_ideal": "Adultos que quieren empezar a correr.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una app con sesiones diarias en audio.",
+    "Ajusta el plan con las sensaciones del usuario.",
+    "Crea una comunidad con retos semanales.",
+    "Prepara contenidos de prevención de lesiones."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "19 € por reto.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "analizador-de-tecnica-de-carrera",
+   "etiquetas": [
+    "deporte",
+    "salud",
+    "ia",
+    "apps"
+   ],
+   "nombre": "Analizador de técnica de carrera",
+   "problema": "Los corredores populares no saben si su técnica les está causando lesiones.",
+   "solucion": "App que analiza un vídeo corriendo y detecta cadencia, zancada y apoyos, con ejercicios recomendados.",
+   "cliente_ideal": "Corredores populares.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un analizador de pose sobre vídeo.",
+    "Calcula métricas de técnica.",
+    "Recomienda ejercicios con avisos de consultar a un profesional.",
+    "Genera un informe compartible."
+   ],
+   "tiempo_estimado": "5 semanas",
+   "coste_inicial": "20–50 €",
+   "como_monetizar": "9 € por análisis.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "gestor-de-ligas-amateur",
+   "etiquetas": [
+    "deporte",
+    "comunidad",
+    "apps"
+   ],
+   "nombre": "Gestor de ligas amateur",
+   "problema": "Las ligas de fútbol sala o pádel amateur se gestionan con hojas de cálculo y grupos de WhatsApp.",
+   "solucion": "App para calendarios, resultados, clasificaciones y avisos.",
+   "cliente_ideal": "Organizadores de ligas amateur.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un generador de calendarios por grupos.",
+    "Añade introducción de resultados desde el móvil.",
+    "Publica clasificaciones automáticas.",
+    "Envía avisos y crónicas generadas con IA."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "49 € por temporada y liga.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "recordatorios-de-mantenimiento-del-hogar",
+   "etiquetas": [
+    "apps",
+    "local",
+    "productividad"
+   ],
+   "nombre": "Recordatorios de mantenimiento del hogar",
+   "problema": "Calderas, filtros y revisiones se olvidan hasta que algo se rompe.",
+   "solucion": "App que crea un calendario de mantenimiento según tu casa y te conecta con profesionales cuando toca.",
+   "cliente_ideal": "Propietarios de vivienda.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un cuestionario de la vivienda y sus equipos.",
+    "Genera el calendario de mantenimiento.",
+    "Envía recordatorios con instrucciones.",
+    "Conecta con profesionales locales."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Comisión por servicio contratado.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "finanzas-personales-para-jovenes",
+   "etiquetas": [
+    "finanzas",
+    "educacion",
+    "apps",
+    "ia"
+   ],
+   "nombre": "Finanzas personales para jóvenes",
+   "problema": "Los jóvenes empiezan a cobrar y no saben cómo organizar su dinero.",
+   "solucion": "App que reparte la nómina en categorías, explica conceptos básicos y propone retos de ahorro.",
+   "cliente_ideal": "Jóvenes con su primer empleo.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una app de presupuesto sencillo.",
+    "Importa movimientos desde CSV.",
+    "Explica conceptos con IA de forma neutral, sin recomendar productos concretos.",
+    "Añade retos de ahorro."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "2 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "comparador-de-hipotecas-explicado",
+   "etiquetas": [
+    "finanzas",
+    "apps",
+    "ia"
+   ],
+   "nombre": "Comparador de hipotecas explicado",
+   "problema": "Las ofertas de hipotecas son difíciles de comparar.",
+   "solucion": "Simulador que compara ofertas con todos los costes y explica en lenguaje claro las diferencias.",
+   "cliente_ideal": "Personas que compran su primera vivienda.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un simulador de cuotas y costes totales.",
+    "Lee ofertas en PDF con IA y extrae condiciones.",
+    "Compara escenarios de tipos.",
+    "Publica guías SEO."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Acuerdos con intermediarios con transparencia.",
+   "dificultad": "media"
+  },
+  {
+   "id": "diario-de-gastos-por-voz",
+   "etiquetas": [
+    "finanzas",
+    "apps",
+    "ia",
+    "audio"
+   ],
+   "nombre": "Diario de gastos por voz",
+   "problema": "Apuntar gastos a mano no dura más de una semana.",
+   "solucion": "App donde dices \"15 euros en la frutería\" y queda registrado y clasificado.",
+   "cliente_ideal": "Personas que quieren controlar sus gastos.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una app con botón de voz.",
+    "Transcribe y extrae importe y categoría con IA.",
+    "Muestra resúmenes semanales.",
+    "Exporta a hoja de cálculo."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "2 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "coach-de-sueno",
+   "etiquetas": [
+    "salud",
+    "apps",
+    "ia"
+   ],
+   "nombre": "Coach de sueño",
+   "problema": "Mucha gente duerme mal y no sabe qué hábitos le afectan.",
+   "solucion": "App que cruza tu diario de sueño con hábitos y propone pequeños cambios basados en evidencia.",
+   "cliente_ideal": "Adultos con problemas leves de sueño.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una app de diario de sueño rápida.",
+    "Importa datos del reloj si existen.",
+    "Detecta patrones y sugiere cambios con IA, con avisos de consultar a un médico.",
+    "Añade programas de dos semanas."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "3 €/mes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "viajes-de-fin-de-semana-en-tren",
+   "etiquetas": [
+    "turismo",
+    "apps",
+    "ia",
+    "contenido"
+   ],
+   "nombre": "Viajes de fin de semana en tren",
+   "problema": "Planificar escapadas en tren con horarios y alojamientos es pesado.",
+   "solucion": "Planificador que propone escapadas desde tu ciudad con horarios de tren, alojamiento y plan.",
+   "cliente_ideal": "Personas sin coche o que prefieren el tren.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un buscador de destinos con datos de horarios públicos.",
+    "Genera planes de fin de semana con IA.",
+    "Añade enlaces de afiliación de alojamiento.",
+    "Publica escapadas SEO por ciudad."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Afiliación con alojamientos.",
+   "dificultad": "media"
+  },
+  {
+   "id": "comunidad-de-nomadas-digitales-en-ciudades-pequenas",
+   "etiquetas": [
+    "turismo",
+    "comunidad",
+    "contenido",
+    "local"
+   ],
+   "nombre": "Comunidad de nómadas digitales en ciudades pequeñas",
+   "problema": "Los nómadas digitales no conocen ciudades pequeñas con buena calidad de vida.",
+   "solucion": "Guías por ciudad con coworkings, costes, internet, clima y comunidad local.",
+   "cliente_ideal": "Trabajadores remotos.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web de guías comparables.",
+    "Recoge datos públicos de costes y clima.",
+    "Añade aportaciones de la comunidad.",
+    "Organiza quedadas mensuales."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Afiliación de alojamientos y patrocinios de coworkings.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "organizador-de-cumpleanos-infantiles",
+   "etiquetas": [
+    "apps",
+    "comunidad",
+    "local"
+   ],
+   "nombre": "Organizador de cumpleaños infantiles",
+   "problema": "Organizar un cumpleaños infantil lleva semanas de mensajes.",
+   "solucion": "App que gestiona invitaciones, confirmaciones, alergias y regalos en grupo.",
+   "cliente_ideal": "Familias con niños en edad escolar.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code invitaciones digitales con confirmación.",
+    "Gestiona alergias y listas de regalos compartidas.",
+    "Propón actividades con IA según edad.",
+    "Conecta con locales de cumpleaños."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Comisión de locales y plantillas premium.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "tienda-de-plantillas-de-impresion-3d-locales",
+   "etiquetas": [
+    "ecommerce",
+    "apps",
+    "ciclismo"
+   ],
+   "nombre": "Tienda de plantillas de impresión 3D locales",
+   "problema": "Los aficionados a la impresión 3D buscan modelos útiles y personalizados.",
+   "solucion": "Tienda de modelos paramétricos que se personalizan en la web (nombres, medidas, encajes).",
+   "cliente_ideal": "Aficionados a la impresión 3D y regalos personalizados.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web con modelos paramétricos en OpenSCAD.",
+    "Genera la vista previa 3D en el navegador.",
+    "Vende descargas o impresión bajo pedido.",
+    "Crea modelos ciclistas (soportes, organizadores) como nicho."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "2–6 € por modelo o impresión bajo pedido.",
+   "dificultad": "media"
+  },
+  {
+   "id": "bolsa-de-voluntariado-local",
+   "etiquetas": [
+    "local",
+    "comunidad"
+   ],
+   "nombre": "Bolsa de voluntariado local",
+   "problema": "Las asociaciones necesitan voluntarios puntuales y la gente no sabe dónde ayudar.",
+   "solucion": "Web que publica necesidades concretas de voluntariado por barrio y horario.",
+   "cliente_ideal": "Asociaciones y vecinos.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un tablón de necesidades con filtros.",
+    "Añade inscripciones y recordatorios.",
+    "Genera descripciones claras con IA.",
+    "Colabora con el ayuntamiento y asociaciones."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Proyecto social financiado con subvenciones o patrocinio.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "inventario-de-bicicletas-para-clubes-escolares",
+   "etiquetas": [
+    "ciclismo",
+    "educacion",
+    "apps",
+    "comunidad"
+   ],
+   "nombre": "Inventario de bicicletas para clubes escolares",
+   "problema": "Las escuelas de ciclismo no controlan qué bicis y cascos prestan ni su estado.",
+   "solucion": "App de préstamo y mantenimiento de bicis con QR por bici y avisos de revisión.",
+   "cliente_ideal": "Escuelas de ciclismo y clubes.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una app con fichas de bici y QR.",
+    "Registra préstamos y devoluciones escaneando.",
+    "Programa revisiones y avisos.",
+    "Genera informes para la federación."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "9 €/mes por club.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "rutas-urbanas-seguras-en-bici",
+   "etiquetas": [
+    "ciclismo",
+    "local",
+    "apps",
+    "comunidad",
+    "datos"
+   ],
+   "nombre": "Rutas urbanas seguras en bici",
+   "problema": "Mucha gente no va en bici por la ciudad porque no sabe qué calles son seguras.",
+   "solucion": "Planificador que prioriza bidegorris y calles tranquilas y marca puntos peligrosos reportados.",
+   "cliente_ideal": "Personas que quieren empezar a moverse en bici por la ciudad.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un planificador de rutas sobre OpenStreetMap con pesos de seguridad.",
+    "Añade reportes de puntos peligrosos por la comunidad.",
+    "Muestra alternativas con tiempo y nivel de tráfico.",
+    "Colabora con asociaciones de ciclistas urbanos."
+   ],
+   "tiempo_estimado": "5 semanas",
+   "coste_inicial": "0–30 €",
+   "como_monetizar": "Patrocinio público o de empresas de movilidad.",
+   "dificultad": "alta"
+  },
+  {
+   "id": "reparto-de-cestas-de-fruta-a-oficinas",
+   "etiquetas": [
+    "local",
+    "ecommerce",
+    "b2b",
+    "salud"
+   ],
+   "nombre": "Reparto de cestas de fruta a oficinas",
+   "problema": "Las oficinas quieren ofrecer fruta fresca pero gestionarlo es un lío.",
+   "solucion": "Suscripción de cestas semanales de productores locales con pedidos y facturación automáticos.",
+   "cliente_ideal": "Oficinas y coworkings de la ciudad.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web de suscripción con tamaños y frecuencias.",
+    "Automatiza pedidos a productores y rutas de reparto.",
+    "Facturación mensual automática.",
+    "Lanza con cinco oficinas."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "20–60 €",
+   "como_monetizar": "Margen por cesta.",
+   "dificultad": "media"
+  },
+  {
+   "id": "asistente-de-recetas-para-celiacos",
+   "etiquetas": [
+    "salud",
+    "apps",
+    "comunidad",
+    "ia"
+   ],
+   "nombre": "Asistente de recetas para celíacos",
+   "problema": "Las personas celíacas pasan mucho tiempo comprobando ingredientes y sitios seguros.",
+   "solucion": "App que adapta recetas, lee etiquetas y muestra restaurantes con opciones sin gluten verificadas por la comunidad.",
+   "cliente_ideal": "Personas celíacas y sus familias.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una app con buscador de recetas adaptadas.",
+    "Lee etiquetas con IA y marca ingredientes dudosos.",
+    "Añade un mapa de restaurantes con valoraciones.",
+    "Colabora con asociaciones de celíacos."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "2 €/mes y fichas destacadas de restaurantes.",
+   "dificultad": "media"
+  },
+  {
+   "id": "fotos-de-producto-para-pequenos-comercios-del-barrio",
+   "etiquetas": [
+    "local",
+    "marketing",
+    "ecommerce",
+    "contenido"
+   ],
+   "nombre": "Fotos de producto para pequeños comercios del barrio",
+   "problema": "Los comercios del barrio no tienen fotos decentes para vender online o en redes.",
+   "solucion": "Servicio de fotos en una caja de luz portátil con edición automática y textos generados.",
+   "cliente_ideal": "Comercios locales.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un flujo de edición automática (recorte, luz, fondo).",
+    "Genera descripciones de producto con IA.",
+    "Entrega en carpetas listas para tienda y redes.",
+    "Ofrece una sesión trimestral."
+   ],
+   "tiempo_estimado": "1 semana",
+   "coste_inicial": "50–100 € (caja de luz)",
+   "como_monetizar": "99 € por sesión de 30 productos.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "asistente-de-ia-para-tiendas-de-bicis",
+   "etiquetas": [
+    "ciclismo",
+    "ia",
+    "b2b",
+    "marketing",
+    "local"
+   ],
+   "nombre": "Asistente de IA para tiendas de bicis",
+   "problema": "Los clientes preguntan por WhatsApp tallas, stock y reparaciones y la tienda no da abasto.",
+   "solucion": "Asistente que responde con el catálogo y la agenda del taller, reserva revisiones y pasa a una persona lo complicado.",
+   "cliente_ideal": "Tiendas de bicis con taller.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una integración con la API de WhatsApp Business.",
+    "Conecta el catálogo y la agenda del taller.",
+    "Responde con IA solo con la información de la tienda y deriva lo que no sepa.",
+    "Panel con conversaciones y reservas."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "20–50 €",
+   "como_monetizar": "39 €/mes por tienda.",
+   "dificultad": "media"
+  },
+  {
+   "id": "videos-de-rutas-para-alojamientos-rurales",
+   "etiquetas": [
+    "ciclismo",
+    "turismo",
+    "contenido",
+    "marketing",
+    "video"
+   ],
+   "nombre": "Vídeos de rutas para alojamientos rurales",
+   "problema": "Los alojamientos rurales no muestran las rutas en bici y a pie que tienen alrededor, que es lo que busca su cliente.",
+   "solucion": "Paquete de vídeos cortos y fichas de rutas desde cada alojamiento, listos para su web y redes.",
+   "cliente_ideal": "Casas rurales y hoteles pequeños de interior.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un generador de fichas de ruta con mapa desde el alojamiento.",
+    "Monta vídeos cortos con clips y mapa animado.",
+    "Escribe textos SEO con IA en varios idiomas.",
+    "Ofrece el paquete a diez alojamientos de tu comarca."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–30 €",
+   "como_monetizar": "249 € por alojamiento.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "comunidad-de-pago-para-creadores-ciclistas",
+   "etiquetas": [
+    "ciclismo",
+    "contenido",
+    "comunidad",
+    "apps"
+   ],
+   "nombre": "Comunidad de pago para creadores ciclistas",
+   "problema": "Los creadores ciclistas pequeños dependen de los algoritmos y no tienen ingresos estables.",
+   "solucion": "Plataforma sencilla de comunidad de pago con rutas exclusivas, quedadas y contenido detrás del muro.",
+   "cliente_ideal": "Creadores ciclistas con 2.000 a 50.000 seguidores.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web de membresía con pagos recurrentes.",
+    "Añade una biblioteca de rutas GPX y vídeos exclusivos.",
+    "Crea un calendario de quedadas con inscripción.",
+    "Genera con IA el boletín mensual para miembros."
+   ],
+   "tiempo_estimado": "4 semanas",
+   "coste_inicial": "10–40 €",
+   "como_monetizar": "Comisión del 5 % sobre las cuotas de la comunidad.",
+   "dificultad": "media"
+  },
+  {
+   "id": "generador-de-posts-a-partir-de-tus-salidas",
+   "etiquetas": [
+    "ciclismo",
+    "contenido",
+    "ia",
+    "marketing"
+   ],
+   "nombre": "Generador de posts a partir de tus salidas",
+   "problema": "Muchos ciclistas quieren publicar sus salidas con algo más que una foto y una distancia.",
+   "solucion": "App que toma la salida, las fotos y una frase y crea un post con mapa estilizado, datos y texto con gancho.",
+   "cliente_ideal": "Ciclistas que publican en Instagram.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un renderizador de mapas estilizados a partir de GPX.",
+    "Genera el texto con IA en tu tono.",
+    "Combina fotos, mapa y datos en plantillas cuadradas y verticales.",
+    "Añade estilos de pago."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "Plantillas gratis y estilos premium por 3 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "agencia-de-contenido-con-ia-para-marcas-deportivas",
+   "etiquetas": [
+    "contenido",
+    "marketing",
+    "ia",
+    "deporte",
+    "ciclismo",
+    "b2b"
+   ],
+   "nombre": "Agencia de contenido con IA para marcas deportivas",
+   "problema": "Las marcas deportivas pequeñas necesitan contenido constante pero no pueden pagar una agencia grande.",
+   "solucion": "Servicio mensual de contenido producido con IA y revisado por ti: guiones, posts, newsletter y fichas de producto.",
+   "cliente_ideal": "Marcas deportivas y de ciclismo pequeñas.",
+   "pasos_con_claude_code": [
+    "Monta con Claude Code un sistema de briefing y calendario por cliente.",
+    "Automatiza la producción de borradores con IA en el tono de cada marca.",
+    "Crea un flujo de revisión y aprobación con el cliente.",
+    "Mide resultados y prepara un informe mensual."
+   ],
+   "tiempo_estimado": "2 semanas para el sistema",
+   "coste_inicial": "0–50 €",
+   "como_monetizar": "490–990 €/mes por marca.",
+   "dificultad": "media"
+  },
+  {
+   "id": "probador-de-titulos-con-ia-para-youtube",
+   "etiquetas": [
+    "contenido",
+    "marketing",
+    "ia",
+    "video"
+   ],
+   "nombre": "Probador de títulos con IA para YouTube",
+   "problema": "Los creadores eligen títulos por intuición y no saben cuál atraerá más clics.",
+   "solucion": "Herramienta que puntúa títulos según curiosidad, claridad y palabras clave, comparando con títulos de éxito del nicho.",
+   "cliente_ideal": "YouTubers pequeños.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un recolector de títulos de éxito por nicho.",
+    "Entrena reglas de puntuación y explica cada nota con IA.",
+    "Sugiere variantes mejoradas.",
+    "Integra con la miniatura para ver la combinación."
+   ],
+   "tiempo_estimado": "2 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "5 €/mes.",
+   "dificultad": "baja"
+  },
+  {
+   "id": "app-de-pedidos-para-cafeterias-ciclistas",
+   "etiquetas": [
+    "ciclismo",
+    "local",
+    "apps",
+    "ecommerce"
+   ],
+   "nombre": "App de pedidos para cafeterías ciclistas",
+   "problema": "Las cafeterías de parada ciclista se saturan los domingos a media mañana.",
+   "solucion": "App para pedir y pagar desde la ruta, con hora estimada de llegada para tenerlo listo.",
+   "cliente_ideal": "Cafeterías en rutas ciclistas populares.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code una web de pedidos sencilla con pago.",
+    "Calcula la hora de llegada desde la ubicación del grupo.",
+    "Avisa a la cafetería con el pedido y la hora.",
+    "Lanza con tres cafeterías de rutas conocidas."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "10–30 €",
+   "como_monetizar": "Comisión pequeña por pedido o 19 €/mes por cafetería.",
+   "dificultad": "media"
+  },
+  {
+   "id": "analitica-de-redes-para-clubes-y-eventos",
+   "etiquetas": [
+    "marketing",
+    "datos",
+    "deporte",
+    "ia",
+    "ciclismo"
+   ],
+   "nombre": "Analítica de redes para clubes y eventos",
+   "problema": "Los clubes y eventos no saben qué publicaciones atraen inscripciones.",
+   "solucion": "Panel que cruza publicaciones con inscripciones y explica qué contenido funciona.",
+   "cliente_ideal": "Organizadores de eventos deportivos y clubes.",
+   "pasos_con_claude_code": [
+    "Pide a Claude Code un importador de métricas de redes y de inscripciones.",
+    "Relaciona picos de inscripción con publicaciones.",
+    "Explica con IA qué funcionó y por qué.",
+    "Propón el calendario de la próxima edición."
+   ],
+   "tiempo_estimado": "3 semanas",
+   "coste_inicial": "0–20 €",
+   "como_monetizar": "99 € por evento.",
+   "dificultad": "media"
+  }
+ ]
+}

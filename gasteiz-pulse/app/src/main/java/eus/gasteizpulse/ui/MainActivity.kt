@@ -16,7 +16,7 @@ import androidx.navigation.navDeepLink
 import androidx.navigation.toRoute
 import eus.gasteizpulse.data.settings.PulseModule
 import eus.gasteizpulse.ui.home.HomeScreen
-import eus.gasteizpulse.ui.placeholder.PlaceholderScreen
+import eus.gasteizpulse.ui.ideas.IdeasScreen
 import eus.gasteizpulse.ui.settings.SettingsScreen
 import eus.gasteizpulse.ui.stocks.StocksScreen
 import eus.gasteizpulse.ui.tasks.TasksScreen
@@ -79,7 +79,7 @@ private fun PulseNavHost() {
             )
         }
         composable<IdeasRoute>(deepLinks = listOf(navDeepLink<IdeasRoute>("$DEEP_LINK_BASE/idea"))) {
-            PlaceholderScreen(PulseModule.IDEA, onBack = back)
+            IdeasScreen(onBack = back, onOpenSettings = { navController.navigate(SettingsRoute) })
         }
         composable<SettingsRoute>(deepLinks = listOf(navDeepLink<SettingsRoute>("$DEEP_LINK_BASE/settings"))) {
             SettingsScreen(onBack = back)

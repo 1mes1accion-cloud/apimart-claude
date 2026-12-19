@@ -13,6 +13,7 @@ import eus.gasteizpulse.testing.Fixtures
 import eus.gasteizpulse.testing.StockFixtures
 import eus.gasteizpulse.testing.TaskFixtures
 import eus.gasteizpulse.widget.PulseWidget
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -121,6 +122,37 @@ class WidgetPreviewTest {
         container.clock = Clock.fixed(StockFixtures.OPEN_NOW, madrid)
         container.weatherRepository.save(Fixtures.weatherSnapshot())
         render("widget_medium_stocks_nokey", medium)
+    }
+
+    @Test
+    fun `modulo de ideas`() = runTest {
+        // Sábado 19-12-2026 a las 8:05: la idea del día acaba de llegar.
+        at(LocalDateTime.of(2026, 12, 19, 8, 5))
+        container.weatherRepository.save(Fixtures.weatherSnapshot())
+        container.refreshStatusStore.markFinished(container.clock.instant(), success = true)
+        TaskFixtures.seed(container.taskRepository)
+        container.secretCipher = AesGcmCipher { StockFixtures.testKey }
+        container.secretStore.set(ApiSecret.FINNHUB, "demo")
+        container.stocksRepository.save(StockFixtures.cache(StockFixtures.OPEN_NOW))
+        container.ideaRepository.ensureIdea(container.clock.instant())
+
+        container.settingsRepository.updateLayout { it.copy(mediumCompanion = PulseModule.IDEA) }
+        render("widget_medium_idea", medium)
+        // Los cuatro módulos reales en el panel grande.
+        render("widget_large_panel_all", large, taps = 0)
+        // Panel, tiempo, tareas, idea…
+        render("widget_large_focus_idea", large, taps = 3)
+
+        // Guardada y "pensando otra idea".
+        val current = container.ideaRepository.state.first().current!!
+        container.ideaRepository.toggleSaved(current, container.clock.instant())
+        container.ideaRepository.markPending(container.clock.instant())
+        render("widget_medium_idea_pending", medium)
+
+        container.settingsRepository.updateLayout {
+            it.copy(hidden = setOf(PulseModule.WEATHER, PulseModule.TASKS, PulseModule.STOCKS))
+        }
+        render("widget_small_idea", small)
     }
 
     @Test

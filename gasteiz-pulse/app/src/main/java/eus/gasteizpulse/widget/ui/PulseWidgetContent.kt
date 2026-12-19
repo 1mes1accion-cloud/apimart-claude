@@ -17,6 +17,8 @@ import androidx.glance.layout.padding
 import eus.gasteizpulse.data.settings.PulseModule
 import eus.gasteizpulse.widget.PulseView
 import eus.gasteizpulse.widget.SizeClass
+import eus.gasteizpulse.widget.ideas.IdeaCard
+import eus.gasteizpulse.widget.ideas.IdeaWidgetData
 import eus.gasteizpulse.widget.tasks.TasksCard
 import eus.gasteizpulse.widget.tasks.TasksWidgetData
 import eus.gasteizpulse.widget.weather.FullBleedScene
@@ -44,6 +46,7 @@ data class WidgetModel(
     val weather: WeatherWidgetData,
     val tasks: TasksWidgetData,
     val stocks: StocksWidgetData,
+    val idea: IdeaWidgetData,
 )
 
 /** Raíz del widget: fondo (o escena a sangre), cabecera y la vista actual. */
@@ -92,7 +95,7 @@ private fun Body(context: Context, model: WidgetModel, art: WeatherArt, body: Gl
             PulseModule.WEATHER -> WeatherFocusView(context, model.weather, art, palette, size, body)
             PulseModule.TASKS -> TasksCard(context, model.tasks, palette, WeatherSlots.wideCard(size), body)
             PulseModule.STOCKS -> StocksCard(context, model.stocks, palette, WeatherSlots.wideCard(size), body)
-            else -> ModulePlaceholder(context, view.module, palette, body)
+            PulseModule.IDEA -> IdeaCard(context, model.idea, palette, WeatherSlots.wideCard(size), body)
         }
 
         is PulseView.Duo -> Row(modifier = body) {
@@ -105,7 +108,7 @@ private fun Body(context: Context, model: WidgetModel, art: WeatherArt, body: Gl
     }
 }
 
-/** Un módulo dentro de un hueco: el tiempo ya es real; el resto, marcador hasta su fase. */
+/** Un módulo dentro de un hueco, con el tamaño de su tarjeta. */
 @Composable
 private fun ModuleSlot(
     context: Context,
@@ -119,7 +122,7 @@ private fun ModuleSlot(
         PulseModule.WEATHER -> WeatherCard(context, model.weather, art, cardSize, modifier)
         PulseModule.TASKS -> TasksCard(context, model.tasks, model.palette, cardSize, modifier)
         PulseModule.STOCKS -> StocksCard(context, model.stocks, model.palette, cardSize, modifier)
-        else -> ModulePlaceholder(context, module, model.palette, modifier)
+        PulseModule.IDEA -> IdeaCard(context, model.idea, model.palette, cardSize, modifier)
     }
 }
 

@@ -1,11 +1,9 @@
 package eus.gasteizpulse.data.stocks
 
-import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.DataStoreFactory
-import androidx.datastore.core.Serializer
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
-import eus.gasteizpulse.core.net.HttpClientFactory
+import eus.gasteizpulse.data.JsonSerializer
 import eus.gasteizpulse.data.sync.SourceOutcome
 import eus.gasteizpulse.domain.stocks.ChartRange
 import eus.gasteizpulse.domain.stocks.NyseCalendar
@@ -23,12 +21,8 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
-import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
-import kotlinx.serialization.SerializationException
 import java.io.File
-import java.io.InputStream
-import java.io.OutputStream
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
@@ -247,20 +241,5 @@ class StocksRepository(
             scope = scope,
             produceFile = file,
         )
-    }
-}
-
-/** Serializador JSON genérico para DataStore. */
-class JsonSerializer<T>(private val serializer: KSerializer<T>, override val defaultValue: T) : Serializer<T> {
-    override suspend fun readFrom(input: InputStream): T = try {
-        HttpClientFactory.json.decodeFromString(serializer, input.readBytes().decodeToString())
-    } catch (e: SerializationException) {
-        throw CorruptionException("Caché ilegible", e)
-    } catch (e: IllegalArgumentException) {
-        throw CorruptionException("Caché ilegible", e)
-    }
-
-    override suspend fun writeTo(t: T, output: OutputStream) {
-        output.write(HttpClientFactory.json.encodeToString(serializer, t).encodeToByteArray())
     }
 }

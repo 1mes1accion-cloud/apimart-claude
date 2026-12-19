@@ -1,6 +1,8 @@
 package eus.gasteizpulse
 
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.DataStoreFactory
 import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
@@ -13,6 +15,10 @@ import eus.gasteizpulse.core.security.KeystoreCipher
 import eus.gasteizpulse.core.security.SecretCipher
 import eus.gasteizpulse.core.security.SecretStore
 import eus.gasteizpulse.data.PulseDatabase
+import eus.gasteizpulse.data.ideas.GeminiApi
+import eus.gasteizpulse.data.ideas.IdeaCatalog
+import eus.gasteizpulse.data.ideas.IdeaRepository
+import eus.gasteizpulse.data.ideas.IdeaState
 import eus.gasteizpulse.data.settings.PulseSettings
 import eus.gasteizpulse.data.settings.PulseSettingsSerializer
 import eus.gasteizpulse.data.settings.SettingsRepository
@@ -100,6 +106,32 @@ class AppContainer(context: Context) {
             hasQuoteKey = { ApiSecret.FINNHUB in secretStore.configured.first() },
             hasChartKey = { ApiSecret.ALPHA_VANTAGE in secretStore.configured.first() },
         )
+    }
+
+    private val ideaStore: DataStore<IdeaState> =
+        IdeaRepository.createStore { File(appContext.filesDir, "datastore/idea_state.json") }
+
+    val ideaCatalog: IdeaCatalog by lazy { IdeaCatalog.fromAssets(appContext) }
+
+    /** Ideas: catálogo local y, si hay clave, Gemini. Cambiar la idea redibuja los widgets. */
+    val ideaRepository: IdeaRepository by lazy {
+        IdeaRepository(
+            catalog = ideaCatalog,
+            generator = GeminiApi(httpClient, apiKey = { secretStore.get(ApiSecret.GEMINI) }),
+            store = ideaStore,
+            dao = database.savedIdeaDao(),
+            profile = { settingsRepository.settings.first().ideaProfile },
+            hasGeminiKey = { ApiSecret.GEMINI in secretStore.configured.first() },
+            zone = zone,
+            onChanged = widgetUpdater::updateAll,
+        )
+    }
+
+    /** ¿Hay conexión a internet ahora? (Sin servicio de red, se supone que sí.) */
+    fun isOnline(): Boolean {
+        val manager = appContext.getSystemService(ConnectivityManager::class.java) ?: return true
+        val capabilities = manager.getNetworkCapabilities(manager.activeNetwork) ?: return false
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
     /** Refresco inmediato de todas las fuentes (botón ⟳, nueva clave guardada…). */

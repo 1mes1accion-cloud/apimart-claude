@@ -122,3 +122,51 @@ Si no usas `adb`, copia el APK al móvil y ábrelo; Android te pedirá permiso p
   - Los límites de arriba salen de fuentes de terceros.
   - Si algún servicio cambia sus condiciones, la app muestra el motivo del error (clave incorrecta,
     límite, función de pago) en lugar de quedarse en blanco.
+
+## Módulo de ideas (fase 5)
+
+Cada día a las 8:00 (hora de Madrid) aparece una idea de negocio para construir con Claude Code.
+Cada idea trae nombre, problema, solución, cliente ideal, pasos con Claude Code, tiempo estimado,
+coste inicial, cómo monetizar y dificultad.
+
+- **Catálogo incluido (sin red, sin claves):** más de 150 ideas en
+  `app/src/main/assets/ideas/catalogo.json`.
+  - Se eligen según tu perfil: por defecto *contenido y apps con IA, ciclismo, marketing*. Se edita en
+    *Ideas → Tu perfil o sector* o en *Ajustes → Mi perfil o sector*.
+  - El perfil se traduce a etiquetas (`ia`, `ciclismo`, `marketing`…) y palabras. Las ideas que
+    más encajan salen más a menudo, pero no siempre las mismas.
+  - No se repite ninguna de las últimas 60 ideas mostradas.
+- **Gemini (opcional y gratis):** con una clave de Google AI Studio, las ideas se inventan cada vez
+  a partir de tu perfil.
+  - Consigue la clave en <https://aistudio.google.com/apikey> y pégala en
+    *Ajustes → Claves de API → Gemini*. Se guarda cifrada con Android Keystore.
+  - **No actives la facturación** en Google Cloud: así solo se usa el nivel gratuito y nunca hay
+    cargos.
+  - Usa los alias `gemini-flash-latest` y, si falla, `gemini-flash-lite-latest`. Pide la respuesta
+    en JSON con un esquema fijo, que la app valida.
+  - En el nivel gratuito, Google puede usar lo que envías para mejorar sus productos. Aquí solo se
+    envía tu perfil y los nombres de las últimas ideas, para no repetirlas.
+  - Si Gemini falla (clave incorrecta, cupo gastado, región no disponible, sin conexión), sale una
+    idea del catálogo con una nota que explica el motivo. El widget nunca se queda vacío.
+  - Hay foros que dicen que el nivel gratuito no está disponible en la UE, mientras que la lista
+    oficial de regiones incluye España. Si en tu cuenta no funciona, verás la nota "región no
+    disponible" y seguirás teniendo el catálogo.
+- **En el widget:**
+  - En el mediano se elige como módulo acompañante (*Ajustes → Widget mediano (4x2)*). En el grande aparece en el
+    panel y en su vista ampliada.
+  - Enseña tantas secciones como quepan, teniendo en cuenta el tamaño de letra del sistema.
+  - **↻ Otra idea:** con Gemini se pide en segundo plano y se ve "Pensando otra idea…". Sin Gemini,
+    la siguiente del catálogo sale al momento.
+  - **☆ Guardar / ★ Guardada:** guarda la idea o la quita de guardadas.
+  - Tocar la idea abre la pantalla completa en la app.
+- **En la app (Ideas):**
+  - Pestaña *Hoy*: la idea completa con Otra idea, Guardar, Compartir y **Copiar prompt para
+    Claude Code**. Este último copia un encargo listo para pegar en Claude Code.
+  - Pestaña *Guardadas*: lista con fecha, que se despliega para ver la idea entera. Se puede
+    copiar, compartir o borrar (con opción de deshacer).
+- **Datos:** las ideas guardadas van en Room (tabla `saved_ideas`). La base de datos pasa a la
+  versión 2 con una migración automática que conserva tus tareas. La idea del día y el historial
+  van en DataStore.
+- Nota: la documentación de Gemini no se pudo abrir desde el entorno de compilación. Los límites
+  del nivel gratuito (consultas por minuto y por día) cambian a menudo y aquí no se dan por
+  seguros. La app solo pide una idea al día más las que pidas con "Otra idea".

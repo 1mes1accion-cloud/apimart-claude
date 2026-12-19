@@ -18,6 +18,7 @@ import androidx.glance.state.PreferencesGlanceStateDefinition
 import eus.gasteizpulse.appContainer
 import eus.gasteizpulse.core.security.ApiSecret
 import eus.gasteizpulse.domain.weather.WeatherPresenter
+import eus.gasteizpulse.widget.ideas.IdeaWidgetData
 import eus.gasteizpulse.widget.stocks.StocksWidgetData
 import eus.gasteizpulse.widget.tasks.TasksWidgetData
 import eus.gasteizpulse.widget.ui.PulseWidgetContent
@@ -71,6 +72,10 @@ class PulseWidget(
         val initialLists = container.taskRepository.lists.first()
         val initialStocks = container.stocksRepository.cache.first()
         val initialSecrets = container.secretStore.configured.first()
+        // Ideas: si aún no hay ninguna, una del catálogo al momento (sin red).
+        container.ideaRepository.ensureIdea(container.clock.instant())
+        val initialIdea = container.ideaRepository.state.first()
+        val initialSavedKeys = container.ideaRepository.savedKeys.first()
 
         provideContent {
             val settings by container.settingsRepository.settings.collectAsState(initialSettings)
@@ -80,6 +85,8 @@ class PulseWidget(
             val lists by container.taskRepository.lists.collectAsState(initialLists)
             val stocks by container.stocksRepository.cache.collectAsState(initialStocks)
             val secrets by container.secretStore.configured.collectAsState(initialSecrets)
+            val idea by container.ideaRepository.state.collectAsState(initialIdea)
+            val savedKeys by container.ideaRepository.savedKeys.collectAsState(initialSavedKeys)
             val prefs = currentState<Preferences>()
             val size = LocalSize.current
 
@@ -115,6 +122,7 @@ class PulseWidget(
                         maxShown = settings.layout.tasksShown,
                     ),
                     stocks = StocksWidgetData.build(stocks, ApiSecret.FINNHUB in secrets, now, container.zone),
+                    idea = IdeaWidgetData.build(idea, savedKeys, now),
                 ),
                 art = art,
             )
