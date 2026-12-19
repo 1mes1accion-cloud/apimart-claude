@@ -11,6 +11,7 @@ import android.graphics.Typeface
 import eus.gasteizpulse.domain.weather.HourPoint
 import eus.gasteizpulse.domain.weather.TemperatureColor
 import eus.gasteizpulse.domain.weather.TemperatureFormat
+import eus.gasteizpulse.domain.theme.Contrast
 import eus.gasteizpulse.render.ColorMath.alpha
 import kotlin.math.max
 
@@ -24,7 +25,15 @@ data class RibbonStyle(
     val density: Float,
     /** Factor de escala del texto (ajustes de accesibilidad del sistema). */
     val fontScale: Float = 1f,
-)
+    /** Color del fondo sobre el que se dibuja; si se indica, los colores de temperatura se ajustan para leerse. */
+    val background: Int? = null,
+) {
+    /** Color de una temperatura, con el contraste justo sobre el fondo (el azul glaciar se pierde en papel claro). */
+    fun temperatureColor(celsius: Double): Int {
+        val raw = TemperatureColor.argb(celsius)
+        return background?.let { Contrast.ensure(raw, it, Contrast.UI) } ?: raw
+    }
+}
 
 /**
  * Cinta de 12 horas: curva suave de temperatura coloreada (azul glaciar → naranja),
@@ -72,7 +81,7 @@ object RibbonRenderer {
             lineTo(points.first().x, curveBottom + 2f * dp)
             close()
         }
-        val avgColor = TemperatureColor.argb(temps.average())
+        val avgColor = style.temperatureColor(temps.average())
         paint.shader = LinearGradient(0f, curveTop, 0f, curveBottom + 2f * dp, alpha(avgColor, 0.32f), alpha(avgColor, 0f), Shader.TileMode.CLAMP)
         canvas.drawPath(fill, paint)
 
@@ -81,7 +90,7 @@ object RibbonRenderer {
         val x1 = points.last().x
         paint.shader = LinearGradient(
             x0, 0f, x1, 0f,
-            temps.map { TemperatureColor.argb(it) }.toIntArray(),
+            temps.map { style.temperatureColor(it) }.toIntArray(),
             points.map { (it.x - x0) / (x1 - x0) }.toFloatArray(),
             Shader.TileMode.CLAMP,
         )
@@ -108,7 +117,7 @@ object RibbonRenderer {
             val marked = i % 3 == 0
             // Punto y temperatura cada 3 horas.
             if (marked) {
-                paint.color = TemperatureColor.argb(hour.temperature)
+                paint.color = style.temperatureColor(hour.temperature)
                 canvas.drawCircle(x, points[i].y, 3f * dp, paint)
                 text.color = style.text
                 label(TemperatureFormat.degrees(hour.temperature), x, points[i].y - 6f * dp)

@@ -4,7 +4,8 @@ Widget de pantalla de inicio para Android con cuatro módulos: el tiempo en Vito
 una idea de negocio para construir con Claude Code, tus tareas y la bolsa (BABA, GOOGL, ORCL, NVDA).
 Todo gratis: APIs con plan gratuito y sin Play Store.
 
-> Proyecto en construcción por fases. Este README se completa en la fase final.
+> Proyecto en construcción por fases (hecha hasta la 6: personalización). El pulido visual y la
+> accesibilidad llegan en la fase 7, y con ella la versión final de este README.
 
 ## Requisitos
 
@@ -170,3 +171,96 @@ coste inicial, cómo monetizar y dificultad.
 - Nota: la documentación de Gemini no se pudo abrir desde el entorno de compilación. Los límites
   del nivel gratuito (consultas por minuto y por día) cambian a menudo y aquí no se dan por
   seguros. La app solo pide una idea al día más las que pidas con "Otra idea".
+
+## Personalización (fase 6)
+
+*Inicio → Apariencia.* Arriba hay **una vista previa del widget real** (S, M o L) que se redibuja
+mientras cambias los ajustes, sobre un fondo de colores para que se note la transparencia.
+No es una maqueta: usa el mismo código que dibuja el widget de la pantalla de inicio, así que lo que ves es
+lo que sale. Los toques sobre la vista previa no hacen nada. Cada cambio se guarda al momento y
+redibuja también los widgets colocados.
+
+- **Cinco temas**, cada uno con sus esquinas, tipografía y transparencia de partida:
+  - *Niebla de Gasteiz*: grises azulados y tarjetas de vidrio esmerilado. Es el tema por defecto.
+  - *Neón nocturno*: fondo negro, acentos eléctricos y brillo hecho con cuatro aros concéntricos
+    cada vez más intensos.
+  - *Risograph*: tintas planas (amarillo, rosa, verde azulado), papel con grano, trazo azul marino y sombra dura
+    desplazada, como una impresión a dos tintas.
+  - *Pastel suave*: tonos tiza, aro blanco y esquinas muy redondeadas.
+  - *Material You*: colores del fondo de pantalla. Necesita Android 12 o superior; en un móvil más antiguo la
+    opción aparece desactivada y, si se importa un tema que lo pide, se ve como Niebla.
+- **Ajustes finos**, sobre cualquier tema:
+  - *Color de acento*: diez muestras o un color propio en `#RRGGBB`. Se aclara u oscurece lo justo para
+    que se lea (contraste mínimo 3:1) sobre el fondo y sobre cada tarjeta del tema. El texto principal de
+    cada tema ya supera 4,5:1.
+  - *Opacidad del fondo*: del 20 % al 100 %. Solo afecta al fondo; las tarjetas y el texto no se vuelven
+    transparentes.
+  - *Radio de las esquinas*: de 0 a 32 dp. Botones, etiquetas y el borde del widget se derivan de él.
+  - *Tipografía*: Space Grotesk, Fraunces, Bricolage Grotesque o JetBrains Mono (licencia OFL, incluidas en la app).
+  - *Densidad*: compacta, normal o espaciosa. Cambia los márgenes y la altura de las filas, y con ello
+    cuántas tareas o secciones caben.
+  - *Escena del tiempo*: ilustrado, geométrico o minimal. Antes estaba en *Ajustes*; ahora vive aquí.
+- Elegir un tema pone sus valores y **conserva la densidad**; el acento propio se descarta. *Restablecer*
+  vuelve a los valores del tema elegido y no toca la escena.
+
+### Exportar e importar el tema
+
+Al final de la pantalla Apariencia hay un cuadro con el JSON del tema y tres botones: **Compartir**,
+**Copiar** y **Guardar archivo**. Para importar, pega el texto (o **Abrir archivo**) y pulsa
+*Importar*; sustituye al aspecto actual, escena incluida.
+
+```json
+{
+    "formato": "gasteiz-pulse-tema",
+    "version": 1,
+    "tema": "neon",
+    "acento": "#FF4FA3",
+    "opacidad_fondo": 0.92,
+    "radio_esquinas": 12,
+    "tipografia": "jetbrains_mono",
+    "densidad": "normal",
+    "escena": "geometrico"
+}
+```
+
+| Campo | Valores |
+|---|---|
+| `tema` | `niebla`, `neon`, `riso`, `pastel`, `material_you` |
+| `acento` | `"#RRGGBB"` o `null` (el del tema) |
+| `opacidad_fondo` | 0,2 a 1 |
+| `radio_esquinas` | 0 a 32 |
+| `tipografia` | `space_grotesk`, `fraunces`, `bricolage`, `jetbrains_mono` |
+| `densidad` | `compacta`, `normal`, `espaciosa` |
+| `escena` | `ilustrado`, `geometrico`, `minimal` |
+
+- Es **estricto con la forma**: exige `"formato"`, rechaza una `"version"` más nueva que la que entiende, un
+  valor desconocido o un JSON roto, y dice por qué (en español). Si el archivo falla, no se cambia nada.
+- Es **tolerante con lo que falta**: un campo ausente toma el valor del tema elegido. Los números se llevan
+  a sus límites, así que un archivo manipulado no puede dejar el widget inservible.
+- Se rechaza lo que pase de 4.000 caracteres (un tema real ocupa unos 250).
+
+### Limitaciones conocidas
+
+- **Fuentes:** Android no deja a un widget cargar fuentes propias. La temperatura grande, el gráfico del tiempo
+  y los titulares de cartel se dibujan como imagen con la fuente elegida; el resto del texto usa la
+  familia del sistema más parecida (sans-serif, serif, sans-serif-condensed o monospace).
+- **Material You** toma los colores del fondo de pantalla al dibujar el widget, y Android no avisa al widget
+  cuando cambias de fondo. Se actualiza en el siguiente refresco periódico y cada vez que abres la app.
+- **Esquinas:** el radio de las tarjetas lo recorta el sistema (Android 12 o superior); en versiones
+  anteriores se ven rectas. Las capturas de las pruebas (Robolectric) tampoco las muestran, así que
+  allí solo se ve bien el redondeo del conjunto.
+- **Aros y sombras:** Glance no admite bordes, así que se hacen con rectángulos redondeados anidados. Por eso
+  los aros de Neón, Risograph y Pastel necesitan una tarjeta opaca debajo.
+- La vista previa se compone fuera del hilo de la interfaz y espera 150 ms tras el último cambio, para que
+  arrastrar un deslizador vaya fluido.
+- Los widgets ya colocados no se animan: Glance no admite animaciones.
+
+### Pruebas de esta fase
+
+- `ThemeJsonTest`, `ContrastTest` y `WidgetThemeTest`: formato JSON, contraste de todos los temas y de acentos
+  difíciles (amarillo sobre papel, negro sobre negro…), opacidad, radios, huecos de los aros, densidad,
+  grano determinista.
+- `AppearanceViewModelTest`: qué se guarda con cada ajuste, importación correcta y fallida, Material You sin color dinámico.
+- `AppearanceScreenTest`: la pantalla con el widget real dentro; elegir tema, acento, color propio, importar,
+  y que la vista previa se vuelve a componer al cambiar de tema y no deja pasar los toques.
+- `ThemePreviewTest`: genera `app/build/previews/theme_*.png` con cada tema en S, M y L y las variantes finas.

@@ -3,6 +3,7 @@ package eus.gasteizpulse.widget
 import android.content.Context
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.datastore.preferences.core.Preferences
@@ -17,13 +18,14 @@ import androidx.glance.state.GlanceStateDefinition
 import androidx.glance.state.PreferencesGlanceStateDefinition
 import eus.gasteizpulse.appContainer
 import eus.gasteizpulse.core.security.ApiSecret
+import eus.gasteizpulse.domain.theme.ThemeSettings
 import eus.gasteizpulse.domain.weather.WeatherPresenter
 import eus.gasteizpulse.widget.ideas.IdeaWidgetData
 import eus.gasteizpulse.widget.stocks.StocksWidgetData
 import eus.gasteizpulse.widget.tasks.TasksWidgetData
 import eus.gasteizpulse.widget.ui.PulseWidgetContent
 import eus.gasteizpulse.widget.ui.WidgetModel
-import eus.gasteizpulse.widget.ui.WidgetPalette
+import eus.gasteizpulse.widget.ui.WidgetThemes
 import eus.gasteizpulse.widget.weather.WeatherArt
 import eus.gasteizpulse.widget.weather.WeatherWidgetData
 import java.time.Duration
@@ -44,6 +46,8 @@ import kotlinx.coroutines.flow.map
 class PulseWidget(
     /** Solo para vistas previas: fuerza la vista (como si se hubiera tocado la cabecera N veces). */
     private val previewTaps: Int? = null,
+    /** Solo para la vista previa de la app: tema sin guardar, para ver los cambios al momento. */
+    private val themeOverride: ThemeSettings? = null,
 ) : GlanceAppWidget() {
 
     override val sizeMode: SizeMode = SizeMode.Responsive(setOf(SMALL, MEDIUM, LARGE))
@@ -59,7 +63,6 @@ class PulseWidget(
         val initialWeather = container.weatherRepository.snapshot.first()
         // Tamaños reales del widget (vertical y apaisado) para pintar los bitmaps a su medida.
         val actualSizes = runCatching { GlanceAppWidgetManager(context).getAppWidgetSizes(id) }.getOrDefault(emptyList())
-        val art = WeatherArt(context)
 
         // Tareas: pendientes y hechas hoy de la lista elegida en ajustes (o de todas).
         val startOfDay = LocalDateTime.ofInstant(container.clock.instant(), container.zone)
@@ -87,6 +90,10 @@ class PulseWidget(
             val secrets by container.secretStore.configured.collectAsState(initialSecrets)
             val idea by container.ideaRepository.state.collectAsState(initialIdea)
             val savedKeys by container.ideaRepository.savedKeys.collectAsState(initialSavedKeys)
+            val theme = remember(settings.theme, themeOverride) {
+                WidgetThemes.resolve(themeOverride ?: settings.theme, context)
+            }
+            val art = remember(theme.font) { WeatherArt(context, theme.displayFont) }
             val prefs = currentState<Preferences>()
             val size = LocalSize.current
 
@@ -110,7 +117,7 @@ class PulseWidget(
                     viewCount = views.size,
                     refreshLabel = RefreshLabel.format(status, now, container.zone),
                     dateLabel = DATE.format(now.atZone(container.zone)).replace(".", ""),
-                    palette = WidgetPalette.Fog,
+                    theme = theme,
                     weather = WeatherWidgetData(weatherUi, settings.sceneStyle, staleLabel),
                     tasks = TasksWidgetData.build(
                         tasks = tasks,

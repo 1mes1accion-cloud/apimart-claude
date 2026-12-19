@@ -22,6 +22,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
@@ -49,13 +50,12 @@ import eus.gasteizpulse.core.security.ApiSecret
 import eus.gasteizpulse.data.settings.PulseModule
 import eus.gasteizpulse.data.settings.WidgetLayout
 import eus.gasteizpulse.domain.tasks.TaskList
-import eus.gasteizpulse.render.SceneStyle
 import kotlin.math.roundToInt
 
 /** Ajustes del widget: módulos, vista mediana, número de tareas, perfil de ideas y claves. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(onBack: () -> Unit) {
+fun SettingsScreen(onBack: () -> Unit, onOpenAppearance: () -> Unit) {
     val context = LocalContext.current
     val vm: SettingsViewModel = viewModel(factory = SettingsViewModel.factory(context.appContainer))
     val state by vm.state.collectAsStateWithLifecycle()
@@ -81,7 +81,7 @@ fun SettingsScreen(onBack: () -> Unit) {
         ) {
             item { ModulesCard(layout, onMove = vm::move, onToggle = vm::toggle) }
             item { MediumCard(layout, onSelect = vm::setMediumCompanion) }
-            item { SceneStyleCard(state.settings.sceneStyle, onSelect = vm::setSceneStyle) }
+            item { AppearanceLinkCard(onOpenAppearance) }
             item {
                 TasksWidgetCard(
                     count = layout.tasksShown,
@@ -148,19 +148,9 @@ private fun ModulesCard(
 }
 
 @Composable
-private fun SceneStyleCard(current: SceneStyle, onSelect: (SceneStyle) -> Unit) {
-    SectionCard("Escena del tiempo", "Cómo se dibuja Vitoria-Gasteiz. Puedes verla en grande en la pantalla Tiempo.") {
-        SceneStyle.entries.forEach { style ->
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .selectable(selected = style == current, onClick = { onSelect(style) }, role = Role.RadioButton),
-            ) {
-                RadioButton(selected = style == current, onClick = null)
-                Text(style.label, modifier = Modifier.padding(start = 8.dp))
-            }
-        }
+private fun AppearanceLinkCard(onOpen: () -> Unit) {
+    SectionCard("Apariencia", "Temas, colores, esquinas, tipografía y el estilo de la escena del tiempo.") {
+        OutlinedButton(onClick = onOpen) { Text("Abrir apariencia") }
     }
 }
 

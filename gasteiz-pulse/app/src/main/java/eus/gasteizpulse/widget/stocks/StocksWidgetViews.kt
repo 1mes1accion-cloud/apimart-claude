@@ -32,7 +32,6 @@ import androidx.glance.layout.width
 import androidx.glance.semantics.contentDescription
 import androidx.glance.semantics.semantics
 import androidx.glance.text.FontWeight
-import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
@@ -40,7 +39,9 @@ import eus.gasteizpulse.data.settings.PulseModule
 import eus.gasteizpulse.domain.stocks.StockFormat
 import eus.gasteizpulse.render.Sparkline
 import eus.gasteizpulse.ui.MainActivity
-import eus.gasteizpulse.widget.ui.WidgetPalette
+import eus.gasteizpulse.widget.ui.Text
+import eus.gasteizpulse.widget.ui.ThemedCard
+import eus.gasteizpulse.widget.ui.WidgetTheme
 import eus.gasteizpulse.widget.ui.openIntent
 import kotlin.math.floor
 import kotlin.math.roundToInt
@@ -51,9 +52,6 @@ const val STOCKS_DISCLAIMER = "Datos con posible retraso · no es asesoramiento 
 /** Medidas del módulo (dp), compartidas con el cálculo de cuántas filas caben. */
 private object StockSlots {
     /** Margen exterior de la tarjeta (el [Box] que la envuelve; cardSize ya lo descuenta). */
-    const val OUTER = 4f
-    const val PAD_H = 10f
-    const val PAD_V = 8f
     const val HEADER = 22f
     const val HEADER_NARROW = 18f
     const val ROW_COMPACT = 17f
@@ -94,11 +92,11 @@ private data class StockMetrics(
     val innerWidth: Float,
 )
 
-private fun metrics(cardSize: DpSize, rows: Int, wide: Boolean): StockMetrics {
+private fun metrics(cardSize: DpSize, rows: Int, wide: Boolean, theme: WidgetTheme): StockMetrics {
     val header = if (wide) StockSlots.HEADER else StockSlots.HEADER_NARROW
     val footer = if (wide) StockSlots.FOOTER else StockSlots.FOOTER_NARROW
-    val width = cardSize.width.value - StockSlots.PAD_H * 2
-    val height = cardSize.height.value - StockSlots.PAD_V * 2 - header - footer
+    val width = cardSize.width.value - theme.insetH * 2
+    val height = cardSize.height.value - theme.insetV * 2 - header - footer
     val gridRows = (rows + 1) / 2
     return when {
         wide && height >= StockSlots.ROW_ROOMY * rows ->
@@ -121,10 +119,10 @@ fun stockIntent(context: Context, symbol: String): Intent =
         .setClass(context, MainActivity::class.java)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
 
-private fun changeColor(change: Double?, palette: WidgetPalette): Color = when {
-    change == null || change == 0.0 -> palette.muted
-    change > 0 -> palette.positive
-    else -> palette.negative
+private fun changeColor(change: Double?, theme: WidgetTheme): Color = when {
+    change == null || change == 0.0 -> theme.muted
+    change > 0 -> theme.positive
+    else -> theme.negative
 }
 
 /**
@@ -135,65 +133,57 @@ private fun changeColor(change: Double?, palette: WidgetPalette): Color = when {
 fun StocksCard(
     context: Context,
     data: StocksWidgetData,
-    palette: WidgetPalette,
+    theme: WidgetTheme,
     cardSize: DpSize,
     modifier: GlanceModifier = GlanceModifier,
 ) {
     val wide = cardSize.width.value >= StockSlots.WIDE
-    val m = metrics(cardSize, data.rows.size, wide)
+    val m = metrics(cardSize, data.rows.size, wide, theme)
     val openStocks = actionStartActivity(openIntent(context, PulseModule.STOCKS))
 
-    Box(modifier = modifier.padding(StockSlots.OUTER.dp)) {
-        Column(
-            modifier = GlanceModifier
-                .fillMaxSize()
-                .cornerRadius(16.dp)
-                .background(palette.surface)
-                .padding(horizontal = StockSlots.PAD_H.dp, vertical = StockSlots.PAD_V.dp),
-        ) {
-            Header(data, palette, wide, GlanceModifier.clickable(openStocks))
-            Column(modifier = GlanceModifier.fillMaxWidth().defaultWeight()) {
-                when {
-                    !data.hasKey -> Message(
-                        title = "Conecta la bolsa",
-                        body = "Añade tu clave gratuita de Finnhub en Ajustes.",
-                        palette = palette,
-                        modifier = GlanceModifier.clickable(actionStartActivity(openIntent(context, PulseModule.STOCKS))),
-                    )
-                    !data.hasData -> Message(
-                        title = if (data.error != null) "No se pudo cargar" else "Sin datos aún",
-                        body = data.error ?: "Toca ⟳ para cargar las cotizaciones.",
-                        palette = palette,
-                    )
-                    m.layout == StockLayout.GRID -> data.rows.chunked(2).forEach { pair ->
-                        Row(modifier = GlanceModifier.fillMaxWidth()) {
-                            pair.forEachIndexed { i, row ->
-                                if (i > 0) Spacer(GlanceModifier.width((StockSlots.GAP * 2).dp))
-                                val cell = (m.innerWidth - StockSlots.GAP * 2) / 2
-                                CompactRow(context, row, palette, m.rowHeight, cell, GlanceModifier.defaultWeight())
-                            }
+    ThemedCard(theme, PulseModule.STOCKS, modifier) {
+        Header(data, theme, wide, GlanceModifier.clickable(openStocks))
+        Column(modifier = GlanceModifier.fillMaxWidth().defaultWeight()) {
+            when {
+                !data.hasKey -> Message(
+                    title = "Conecta la bolsa",
+                    body = "Añade tu clave gratuita de Finnhub en Ajustes.",
+                    theme = theme,
+                    modifier = GlanceModifier.clickable(actionStartActivity(openIntent(context, PulseModule.STOCKS))),
+                )
+                !data.hasData -> Message(
+                    title = if (data.error != null) "No se pudo cargar" else "Sin datos aún",
+                    body = data.error ?: "Toca ⟳ para cargar las cotizaciones.",
+                    theme = theme,
+                )
+                m.layout == StockLayout.GRID -> data.rows.chunked(2).forEach { pair ->
+                    Row(modifier = GlanceModifier.fillMaxWidth()) {
+                        pair.forEachIndexed { i, row ->
+                            if (i > 0) Spacer(GlanceModifier.width((StockSlots.GAP * 2).dp))
+                            val cell = (m.innerWidth - StockSlots.GAP * 2) / 2
+                            CompactRow(context, row, theme, m.rowHeight, cell, GlanceModifier.defaultWeight())
                         }
                     }
-                    m.layout == StockLayout.COMPACT -> data.rows.take(m.visible).forEach { row ->
-                        CompactRow(context, row, palette, m.rowHeight, m.innerWidth, GlanceModifier.fillMaxWidth())
-                    }
-                    else -> data.rows.forEach { row ->
-                        StockRow(context, row, palette, m)
-                    }
+                }
+                m.layout == StockLayout.COMPACT -> data.rows.take(m.visible).forEach { row ->
+                    CompactRow(context, row, theme, m.rowHeight, m.innerWidth, GlanceModifier.fillMaxWidth())
+                }
+                else -> data.rows.forEach { row ->
+                    StockRow(context, row, theme, m)
                 }
             }
-            Text(
-                text = STOCKS_DISCLAIMER,
-                maxLines = 2,
-                modifier = GlanceModifier.fillMaxWidth(),
-                style = TextStyle(color = ColorProvider(palette.muted.copy(alpha = 0.85f)), fontSize = 8.sp),
-            )
         }
+        Text(
+            text = STOCKS_DISCLAIMER,
+            maxLines = 2,
+            modifier = GlanceModifier.fillMaxWidth(),
+            style = TextStyle(color = ColorProvider(theme.muted.copy(alpha = 0.85f)), fontSize = 8.sp),
+        )
     }
 }
 
 @Composable
-private fun Header(data: StocksWidgetData, palette: WidgetPalette, wide: Boolean, modifier: GlanceModifier) {
+private fun Header(data: StocksWidgetData, theme: WidgetTheme, wide: Boolean, modifier: GlanceModifier) {
     Row(
         modifier = modifier.fillMaxWidth().height((if (wide) StockSlots.HEADER else StockSlots.HEADER_NARROW).dp)
             .semantics { contentDescription = "Bolsa. ${data.statusLabel}. Abrir bolsa" },
@@ -201,7 +191,7 @@ private fun Header(data: StocksWidgetData, palette: WidgetPalette, wide: Boolean
     ) {
         Text(
             text = "Bolsa",
-            style = TextStyle(color = ColorProvider(palette.onBackground), fontSize = 12.sp, fontWeight = FontWeight.Bold),
+            style = TextStyle(color = ColorProvider(theme.onBackground), fontSize = 12.sp, fontWeight = FontWeight.Bold),
         )
         Spacer(GlanceModifier.width(8.dp))
         // Punto verde (abierto) o gris (cerrado).
@@ -209,29 +199,29 @@ private fun Header(data: StocksWidgetData, palette: WidgetPalette, wide: Boolean
             modifier = GlanceModifier
                 .size(6.dp)
                 .cornerRadius(3.dp)
-                .background(if (data.isOpen) palette.positive else palette.muted),
+                .background(if (data.isOpen) theme.positive else theme.muted),
         ) {}
         Spacer(GlanceModifier.width(4.dp))
         Text(
             text = if (wide) data.statusLabel else data.statusShort,
             maxLines = 1,
             modifier = GlanceModifier.defaultWeight(),
-            style = TextStyle(color = ColorProvider(palette.muted), fontSize = 10.sp),
+            style = TextStyle(color = ColorProvider(theme.muted), fontSize = 10.sp),
         )
         data.staleLabel?.let {
             Text(
                 text = it,
                 maxLines = 1,
-                style = TextStyle(color = ColorProvider(palette.muted), fontSize = 10.sp, fontWeight = FontWeight.Bold),
+                style = TextStyle(color = ColorProvider(theme.muted), fontSize = 10.sp, fontWeight = FontWeight.Bold),
             )
         }
     }
 }
 
 @Composable
-private fun StockRow(context: Context, row: StockRowData, palette: WidgetPalette, m: StockMetrics) {
+private fun StockRow(context: Context, row: StockRowData, theme: WidgetTheme, m: StockMetrics) {
     val quote = row.quote
-    val color = changeColor(quote?.change, palette)
+    val color = changeColor(quote?.change, theme)
     val roomy = m.layout == StockLayout.ROOMY
     val big = m.rowHeight >= StockSlots.ROW_BIG
     val rowHeight = m.rowHeight
@@ -248,7 +238,7 @@ private fun StockRow(context: Context, row: StockRowData, palette: WidgetPalette
                 text = row.ticker.symbol,
                 maxLines = 1,
                 style = TextStyle(
-                    color = ColorProvider(palette.onBackground),
+                    color = ColorProvider(theme.onBackground),
                     fontSize = (if (big) 13 else 12).sp,
                     fontWeight = FontWeight.Bold,
                 ),
@@ -257,20 +247,20 @@ private fun StockRow(context: Context, row: StockRowData, palette: WidgetPalette
                 Text(
                     text = row.ticker.company,
                     maxLines = 1,
-                    style = TextStyle(color = ColorProvider(palette.muted), fontSize = (if (big) 10 else 9).sp),
+                    style = TextStyle(color = ColorProvider(theme.muted), fontSize = (if (big) 10 else 9).sp),
                 )
             }
         }
         // La sparkline se queda con lo que sobra: símbolo, precio, hueco y píldora tienen ancho fijo.
         val sparkWidth = m.innerWidth - StockSlots.SYMBOL - StockSlots.PRICE - StockSlots.PERCENT - StockSlots.GAP * 2
         val sparkHeight = rowHeight - if (big) 14f else 8f
-        SparklineImage(context, row, color, palette, sparkWidth, sparkHeight, GlanceModifier.defaultWeight())
+        SparklineImage(context, row, color, theme, sparkWidth, sparkHeight, GlanceModifier.defaultWeight())
         Column(modifier = GlanceModifier.width(StockSlots.PRICE.dp).padding(start = StockSlots.GAP.dp), horizontalAlignment = Alignment.End) {
             Text(
                 text = quote?.let { StockFormat.price(it.price) } ?: "—",
                 maxLines = 1,
                 style = TextStyle(
-                    color = ColorProvider(palette.onBackground),
+                    color = ColorProvider(theme.onBackground),
                     fontSize = (if (big) 14 else 12).sp,
                     fontWeight = FontWeight.Medium,
                     textAlign = TextAlign.End,
@@ -289,7 +279,7 @@ private fun StockRow(context: Context, row: StockRowData, palette: WidgetPalette
             modifier = GlanceModifier
                 .width((StockSlots.PERCENT - StockSlots.GAP).dp)
                 .height((if (big) 22 else 18).dp)
-                .cornerRadius(6.dp)
+                .cornerRadius(theme.chipRadius.coerceAtMost(9f).dp)
                 .background(color.copy(alpha = 0.18f)),
             contentAlignment = Alignment.Center,
         ) {
@@ -313,13 +303,13 @@ private fun describe(row: StockRowData): String {
 private fun CompactRow(
     context: Context,
     row: StockRowData,
-    palette: WidgetPalette,
+    theme: WidgetTheme,
     height: Float,
     width: Float,
     modifier: GlanceModifier,
 ) {
     val quote = row.quote
-    val color = changeColor(quote?.change, palette)
+    val color = changeColor(quote?.change, theme)
     val price = quote?.let { if (width >= StockSlots.CURRENCY) StockFormat.price(it.price) else StockFormat.amount(it.price) }
     Row(
         modifier = modifier
@@ -332,12 +322,12 @@ private fun CompactRow(
             text = row.ticker.symbol,
             maxLines = 1,
             modifier = GlanceModifier.defaultWeight(),
-            style = TextStyle(color = ColorProvider(palette.onBackground), fontSize = 11.sp, fontWeight = FontWeight.Bold),
+            style = TextStyle(color = ColorProvider(theme.onBackground), fontSize = 11.sp, fontWeight = FontWeight.Bold),
         )
         Text(
             text = price ?: "—",
             maxLines = 1,
-            style = TextStyle(color = ColorProvider(palette.onBackground), fontSize = 11.sp, fontWeight = FontWeight.Medium),
+            style = TextStyle(color = ColorProvider(theme.onBackground), fontSize = 11.sp, fontWeight = FontWeight.Medium),
         )
         Text(
             text = quote?.let { StockFormat.percent(it.changePercent) } ?: "",
@@ -358,7 +348,7 @@ private fun SparklineImage(
     context: Context,
     row: StockRowData,
     color: Color,
-    palette: WidgetPalette,
+    theme: WidgetTheme,
     widthDp: Float,
     heightDp: Float,
     modifier: GlanceModifier,
@@ -375,7 +365,7 @@ private fun SparklineImage(
             heightPx = (heightDp * density).roundToInt(),
             lineColor = color.toArgb(),
             baseline = row.quote?.previousClose,
-            baselineColor = palette.muted.copy(alpha = 0.55f).toArgb(),
+            baselineColor = theme.muted.copy(alpha = 0.55f).toArgb(),
             fromMillis = row.fromMillis,
             toMillis = row.toMillis,
             strokePx = 1.6f * density,
@@ -390,16 +380,16 @@ private fun SparklineImage(
 }
 
 @Composable
-private fun Message(title: String, body: String, palette: WidgetPalette, modifier: GlanceModifier = GlanceModifier) {
+private fun Message(title: String, body: String, theme: WidgetTheme, modifier: GlanceModifier = GlanceModifier) {
     Column(modifier = modifier.fillMaxWidth().padding(top = 6.dp)) {
         Text(
             text = title,
-            style = TextStyle(color = ColorProvider(palette.onBackground), fontSize = 12.sp, fontWeight = FontWeight.Bold),
+            style = TextStyle(color = ColorProvider(theme.onBackground), fontSize = 12.sp, fontWeight = FontWeight.Bold),
         )
         Text(
             text = body,
             maxLines = 3,
-            style = TextStyle(color = ColorProvider(palette.muted), fontSize = 11.sp),
+            style = TextStyle(color = ColorProvider(theme.muted), fontSize = 11.sp),
         )
     }
 }

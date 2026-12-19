@@ -8,6 +8,11 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.lifecycle.lifecycleScope
+import eus.gasteizpulse.appContainer
+import eus.gasteizpulse.domain.theme.ThemePreset
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import androidx.core.util.Consumer
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -15,6 +20,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navDeepLink
 import androidx.navigation.toRoute
 import eus.gasteizpulse.data.settings.PulseModule
+import eus.gasteizpulse.ui.appearance.AppearanceScreen
 import eus.gasteizpulse.ui.home.HomeScreen
 import eus.gasteizpulse.ui.ideas.IdeasScreen
 import eus.gasteizpulse.ui.settings.SettingsScreen
@@ -30,6 +36,18 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             PulseAppTheme { PulseNavHost() }
+        }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        // Material You toma los colores del fondo de pantalla, y Android no avisa al widget cuando
+        // cambia: se aprovecha cada vez que se abre la app para redibujarlo con los colores de hoy.
+        val container = appContainer
+        lifecycleScope.launch {
+            if (container.settingsRepository.settings.first().theme.preset == ThemePreset.MATERIAL_YOU) {
+                container.widgetUpdater.updateAll()
+            }
         }
     }
 }
@@ -62,6 +80,7 @@ private fun PulseNavHost() {
                     )
                 },
                 onOpenSettings = { navController.navigate(SettingsRoute) },
+                onOpenAppearance = { navController.navigate(AppearanceRoute) },
             )
         }
         composable<WeatherRoute>(deepLinks = listOf(navDeepLink<WeatherRoute>("$DEEP_LINK_BASE/weather"))) {
@@ -82,7 +101,10 @@ private fun PulseNavHost() {
             IdeasScreen(onBack = back, onOpenSettings = { navController.navigate(SettingsRoute) })
         }
         composable<SettingsRoute>(deepLinks = listOf(navDeepLink<SettingsRoute>("$DEEP_LINK_BASE/settings"))) {
-            SettingsScreen(onBack = back)
+            SettingsScreen(onBack = back, onOpenAppearance = { navController.navigate(AppearanceRoute) })
+        }
+        composable<AppearanceRoute>(deepLinks = listOf(navDeepLink<AppearanceRoute>("$DEEP_LINK_BASE/appearance"))) {
+            AppearanceScreen(onBack = back)
         }
     }
 }

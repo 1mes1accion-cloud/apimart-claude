@@ -18,6 +18,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.AddToHomeScreen
 import androidx.compose.material.icons.filled.Checklist
 import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.ShowChart
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.WbCloudy
@@ -42,7 +43,7 @@ import eus.gasteizpulse.widget.PulseWidgetReceiver
 /** Pantalla de inicio de la app: acceso a cada módulo, a los ajustes y a fijar el widget. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun HomeScreen(onOpenModule: (PulseModule) -> Unit, onOpenSettings: () -> Unit) {
+fun HomeScreen(onOpenModule: (PulseModule) -> Unit, onOpenSettings: () -> Unit, onOpenAppearance: () -> Unit) {
     val context = LocalContext.current
     Scaffold(topBar = { TopAppBar(title = { Text("Gasteiz Pulse") }) }) { padding ->
         LazyColumn(
@@ -57,6 +58,14 @@ fun HomeScreen(onOpenModule: (PulseModule) -> Unit, onOpenSettings: () -> Unit) 
                     title = module.title,
                     subtitle = module.subtitle(),
                     onClick = { onOpenModule(module) },
+                )
+            }
+            item {
+                EntryCard(
+                    icon = Icons.Filled.Palette,
+                    title = "Apariencia",
+                    subtitle = "Temas, colores, esquinas, tipografía y vista previa",
+                    onClick = onOpenAppearance,
                 )
             }
             item {

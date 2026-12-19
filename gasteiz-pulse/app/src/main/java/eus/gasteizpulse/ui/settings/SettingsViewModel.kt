@@ -12,7 +12,6 @@ import eus.gasteizpulse.data.settings.PulseModule
 import eus.gasteizpulse.data.settings.PulseSettings
 import eus.gasteizpulse.data.settings.SettingsRepository
 import eus.gasteizpulse.data.settings.WidgetLayout
-import eus.gasteizpulse.render.SceneStyle
 import eus.gasteizpulse.domain.tasks.TaskList
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
@@ -67,11 +66,6 @@ class SettingsViewModel(
 
     fun setIdeaProfile(profile: String) = viewModelScope.launch {
         settings.update { it.copy(ideaProfile = profile.take(200)) }
-        onChanged()
-    }
-
-    fun setSceneStyle(style: SceneStyle) = viewModelScope.launch {
-        settings.update { it.copy(sceneStyle = style) }
         onChanged()
     }
 

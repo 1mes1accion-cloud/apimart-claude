@@ -4,6 +4,7 @@ import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.Serializer
 import eus.gasteizpulse.core.net.HttpClientFactory
+import eus.gasteizpulse.domain.theme.ThemeSettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.serialization.SerializationException
@@ -32,6 +33,10 @@ class SettingsRepository(private val dataStore: DataStore<PulseSettings>) {
 
     suspend fun update(transform: (PulseSettings) -> PulseSettings) {
         dataStore.updateData(transform)
+    }
+
+    suspend fun updateTheme(transform: (ThemeSettings) -> ThemeSettings) {
+        update { it.copy(theme = transform(it.theme).sanitized()) }
     }
 
     suspend fun updateLayout(transform: (WidgetLayout) -> WidgetLayout) {

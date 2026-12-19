@@ -16,7 +16,6 @@ import androidx.glance.layout.width
 import androidx.glance.semantics.contentDescription
 import androidx.glance.semantics.semantics
 import androidx.glance.text.FontWeight
-import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import eus.gasteizpulse.widget.actions.CycleViewAction
@@ -36,7 +35,7 @@ fun PulseHeader(
     viewIndex: Int,
     viewCount: Int,
     refreshLabel: String,
-    palette: WidgetPalette,
+    theme: WidgetTheme,
     compact: Boolean = false,
 ) {
     Row(
@@ -54,7 +53,7 @@ fun PulseHeader(
                 text = title,
                 maxLines = 1,
                 style = TextStyle(
-                    color = ColorProvider(palette.onBackground),
+                    color = ColorProvider(theme.onBackground),
                     fontSize = if (compact) 11.sp else 12.sp,
                     fontWeight = FontWeight.Bold,
                 ),
@@ -63,7 +62,7 @@ fun PulseHeader(
                 Spacer(GlanceModifier.width(8.dp))
                 Text(
                     text = (0 until viewCount).joinToString("") { if (it == viewIndex) "●" else "○" },
-                    style = TextStyle(color = ColorProvider(palette.muted), fontSize = 9.sp),
+                    style = TextStyle(color = ColorProvider(theme.muted), fontSize = 9.sp),
                 )
             }
         }
@@ -76,7 +75,7 @@ fun PulseHeader(
             Text(
                 text = "⟳ $refreshLabel",
                 maxLines = 1,
-                style = TextStyle(color = ColorProvider(palette.muted), fontSize = 11.sp),
+                style = TextStyle(color = ColorProvider(theme.muted), fontSize = 11.sp),
             )
         }
     }

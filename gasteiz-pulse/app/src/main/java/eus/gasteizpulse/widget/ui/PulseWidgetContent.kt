@@ -2,12 +2,16 @@ package eus.gasteizpulse.widget.ui
 
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.glance.GlanceModifier
+import androidx.glance.ImageProvider
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.background
 import androidx.glance.layout.Box
+import androidx.glance.layout.ContentScale
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.fillMaxHeight
@@ -42,64 +46,70 @@ data class WidgetModel(
     val viewCount: Int,
     val refreshLabel: String,
     val dateLabel: String,
-    val palette: WidgetPalette,
+    val theme: WidgetTheme,
     val weather: WeatherWidgetData,
     val tasks: TasksWidgetData,
     val stocks: StocksWidgetData,
     val idea: IdeaWidgetData,
 )
 
-/** Raíz del widget: fondo (o escena a sangre), cabecera y la vista actual. */
+/** Raíz del widget: fondo del tema (o escena a sangre), cabecera y la vista actual. */
 @Composable
 fun PulseWidgetContent(context: Context, model: WidgetModel, art: WeatherArt) {
-    val palette = model.palette
+    val theme = model.theme
     val fullBleed = model.view == PulseView.WeatherScene
-    Box(
-        modifier = GlanceModifier
-            .fillMaxSize()
-            .cornerRadius(24.dp)
-            .background(palette.background),
-    ) {
-        if (fullBleed) FullBleedScene(model.weather, art, model.widgetSize)
-        Column(modifier = GlanceModifier.fillMaxSize()) {
-            val title = when (model.size) {
-                SizeClass.SMALL -> "GASTEIZ"
-                else -> "GASTEIZ PULSE · ${model.dateLabel}"
+    // El papel con grano (Risograph) es una imagen del tamaño del widget; se rehace solo si cambia.
+    val paper = remember(theme.background, theme.grain, model.widgetSize) {
+        if (theme.grain) art.paper(theme.background, model.widgetSize) else null
+    }
+    CompositionLocalProvider(LocalWidgetTheme provides theme) {
+        val root = GlanceModifier.fillMaxSize().cornerRadius(theme.rootRadius.dp)
+        Box(
+            modifier = if (paper != null) root.background(ImageProvider(paper), ContentScale.FillBounds) else root.background(theme.background),
+        ) {
+            if (fullBleed) FullBleedScene(model.weather, art, model.widgetSize)
+            Column(modifier = GlanceModifier.fillMaxSize()) {
+                val title = when (model.size) {
+                    SizeClass.SMALL -> "GASTEIZ"
+                    else -> "GASTEIZ PULSE · ${model.dateLabel}"
+                }
+                PulseHeader(
+                    title = title,
+                    viewIndex = model.viewIndex,
+                    viewCount = model.viewCount,
+                    refreshLabel = model.refreshLabel,
+                    // Con la escena a sangre, la cabecera va sobre el cielo: siempre en claro.
+                    theme = if (fullBleed) theme.onScene() else theme,
+                    compact = model.size == SizeClass.SMALL,
+                )
+                val body = GlanceModifier.fillMaxWidth().defaultWeight()
+                    .padding(start = theme.metrics.bodyPad.dp, end = theme.metrics.bodyPad.dp, bottom = theme.metrics.bodyPad.dp)
+                Body(context, model, art, body)
             }
-            PulseHeader(
-                title = title,
-                viewIndex = model.viewIndex,
-                viewCount = model.viewCount,
-                refreshLabel = model.refreshLabel,
-                palette = palette,
-                compact = model.size == SizeClass.SMALL,
-            )
-            val body = GlanceModifier.fillMaxWidth().defaultWeight()
-                .padding(start = WeatherSlots.BODY_PAD.dp, end = WeatherSlots.BODY_PAD.dp, bottom = WeatherSlots.BODY_PAD.dp)
-            Body(context, model, art, body)
         }
     }
 }
 
 @Composable
 private fun Body(context: Context, model: WidgetModel, art: WeatherArt, body: GlanceModifier) {
-    val palette = model.palette
+    val theme = model.theme
+    val m = theme.metrics
     val size = model.widgetSize
     when (val view = model.view) {
         PulseView.WeatherScene -> WeatherSceneOverlay(context, model.weather, art, size, body)
-        PulseView.WeatherRibbon -> WeatherRibbonView(context, model.weather, art, palette, size, body)
+        PulseView.WeatherRibbon -> WeatherRibbonView(context, model.weather, art, theme, size, body)
 
-        is PulseView.Single -> ModuleSlot(context, model, art, view.module, WeatherSlots.wideCard(size), body)
+        is PulseView.Single -> ModuleSlot(context, model, art, view.module, WeatherSlots.wideCard(size, m), body)
 
         is PulseView.Focus -> when (view.module) {
-            PulseModule.WEATHER -> WeatherFocusView(context, model.weather, art, palette, size, body)
-            PulseModule.TASKS -> TasksCard(context, model.tasks, palette, WeatherSlots.wideCard(size), body)
-            PulseModule.STOCKS -> StocksCard(context, model.stocks, palette, WeatherSlots.wideCard(size), body)
-            PulseModule.IDEA -> IdeaCard(context, model.idea, palette, WeatherSlots.wideCard(size), body)
+            PulseModule.WEATHER -> WeatherFocusView(context, model.weather, art, theme, size, body)
+            PulseModule.TASKS -> TasksCard(context, model.tasks, theme, WeatherSlots.wideCard(size, m), body)
+            PulseModule.STOCKS -> StocksCard(context, model.stocks, theme, WeatherSlots.wideCard(size, m), body)
+            PulseModule.IDEA -> IdeaCard(context, model.idea, theme, WeatherSlots.wideCard(size, m), body)
         }
 
         is PulseView.Duo -> Row(modifier = body) {
-            val card = WeatherSlots.duoCard(size)
+            val card = WeatherSlots.duoCard(size, m)
             ModuleSlot(context, model, art, view.primary, card, GlanceModifier.defaultWeight().fillMaxHeight())
             ModuleSlot(context, model, art, view.secondary, card, GlanceModifier.defaultWeight().fillMaxHeight())
         }
@@ -119,10 +129,10 @@ private fun ModuleSlot(
     modifier: GlanceModifier,
 ) {
     when (module) {
-        PulseModule.WEATHER -> WeatherCard(context, model.weather, art, cardSize, modifier)
-        PulseModule.TASKS -> TasksCard(context, model.tasks, model.palette, cardSize, modifier)
-        PulseModule.STOCKS -> StocksCard(context, model.stocks, model.palette, cardSize, modifier)
-        PulseModule.IDEA -> IdeaCard(context, model.idea, model.palette, cardSize, modifier)
+        PulseModule.WEATHER -> WeatherCard(context, model.weather, art, model.theme, cardSize, modifier)
+        PulseModule.TASKS -> TasksCard(context, model.tasks, model.theme, cardSize, modifier)
+        PulseModule.STOCKS -> StocksCard(context, model.stocks, model.theme, cardSize, modifier)
+        PulseModule.IDEA -> IdeaCard(context, model.idea, model.theme, cardSize, modifier)
     }
 }
 
@@ -143,7 +153,7 @@ private fun PanelLayout(
         val rest = modules.drop(1)
         ModuleSlot(
             context, model, art, hero,
-            WeatherSlots.panelCard(model.widgetSize, modules.size, hero = true),
+            WeatherSlots.panelCard(model.widgetSize, modules.size, hero = true, m = model.theme.metrics),
             GlanceModifier.fillMaxWidth().defaultWeight(),
         )
         rest.chunked(2).forEach { pair ->
@@ -151,7 +161,7 @@ private fun PanelLayout(
                 pair.forEach { module ->
                     ModuleSlot(
                         context, model, art, module,
-                        WeatherSlots.panelCard(model.widgetSize, modules.size, hero = pair.size == 1),
+                        WeatherSlots.panelCard(model.widgetSize, modules.size, hero = pair.size == 1, m = model.theme.metrics),
                         GlanceModifier.defaultWeight().fillMaxHeight(),
                     )
                 }

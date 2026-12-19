@@ -1,5 +1,6 @@
 package eus.gasteizpulse.data.settings
 
+import eus.gasteizpulse.domain.theme.ThemeSettings
 import eus.gasteizpulse.render.SceneStyle
 import kotlinx.serialization.Serializable
 
@@ -65,6 +66,8 @@ data class PulseSettings(
     val ideaProfile: String = DEFAULT_IDEA_PROFILE,
     /** Estilo de la escena del tiempo. */
     val sceneStyle: SceneStyle = SceneStyle.ILLUSTRATED,
+    /** Tema y ajustes finos de apariencia del widget. */
+    val theme: ThemeSettings = ThemeSettings(),
     /** Lista de tareas que muestra el widget; null = todas. */
     val tasksListId: Long? = null,
 ) {

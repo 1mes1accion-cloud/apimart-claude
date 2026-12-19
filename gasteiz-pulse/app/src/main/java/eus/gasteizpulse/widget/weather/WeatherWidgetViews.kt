@@ -28,18 +28,19 @@ import androidx.glance.layout.width
 import androidx.glance.semantics.contentDescription
 import androidx.glance.semantics.semantics
 import androidx.glance.text.FontWeight
-import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import eus.gasteizpulse.data.settings.PulseModule
 import eus.gasteizpulse.domain.weather.WeatherUi
 import eus.gasteizpulse.render.SceneStyle
-import eus.gasteizpulse.widget.ui.WidgetPalette
+import eus.gasteizpulse.widget.ui.CardFrame
+import eus.gasteizpulse.widget.ui.OnScene
+import eus.gasteizpulse.widget.ui.OnSceneMuted
+import eus.gasteizpulse.widget.ui.Text
+import eus.gasteizpulse.widget.ui.WidgetTheme
 import eus.gasteizpulse.widget.ui.openIntent
 
 /** Sobre la escena el texto siempre es claro: la escena lleva degradados oscuros. */
-private val OnScene = Color(0xFFF5F7FA)
-private val OnSceneMuted = Color(0xD9E3E9F0)
 
 /** Datos del tiempo que necesitan las vistas del widget. */
 data class WeatherWidgetData(
@@ -58,6 +59,7 @@ fun WeatherCard(
     context: Context,
     data: WeatherWidgetData,
     art: WeatherArt,
+    theme: WidgetTheme,
     cardSize: DpSize,
     modifier: GlanceModifier = GlanceModifier,
     maxTemperatureDp: Float = 50f,
@@ -66,11 +68,11 @@ fun WeatherCard(
     val scene = remember(ui.scene, cardSize, data.style) { art.scene(ui, cardSize, data.style) }
     val tempHeight = WeatherSlots.temperatureHeight(cardSize, maxTemperatureDp)
     val compact = cardSize.height.value < 96f
-    Box(modifier = modifier.padding(WeatherSlots.CARD_GAP.dp)) {
+    CardFrame(theme, modifier) { innerRadius ->
         Box(
             modifier = GlanceModifier
                 .fillMaxSize()
-                .cornerRadius(16.dp)
+                .cornerRadius(innerRadius.dp)
                 .clickable(actionStartActivity(openIntent(context, PulseModule.WEATHER)))
                 .semantics { contentDescription = ui.description },
         ) {
@@ -134,13 +136,13 @@ fun WeatherRibbonView(
     context: Context,
     data: WeatherWidgetData,
     art: WeatherArt,
-    palette: WidgetPalette,
+    theme: WidgetTheme,
     widgetSize: DpSize,
     modifier: GlanceModifier,
 ) {
     val ui = data.ui
-    val ribbonSize = WeatherSlots.smallRibbon(widgetSize)
-    val ribbon = remember(ui.ribbon, ribbonSize, palette) { art.ribbon(ui, ribbonSize, palette) }
+    val ribbonSize = WeatherSlots.smallRibbon(widgetSize, theme.metrics)
+    val ribbon = remember(ui.ribbon, ribbonSize, theme) { art.ribbon(ui, ribbonSize, theme) }
     Column(
         modifier = modifier
             .clickable(actionStartActivity(openIntent(context, PulseModule.WEATHER)))
@@ -151,7 +153,9 @@ fun WeatherRibbonView(
             modifier = GlanceModifier.fillMaxWidth().height(WeatherSlots.SMALL_TOP_ROW.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            val temp = remember(ui.temperatureText, ui.temperatureArgb) { art.temperature(ui, 30f) }
+            val temp = remember(ui.temperatureText, ui.temperatureArgb, theme.background) {
+                art.temperature(ui, 30f, background = theme.background.copy(alpha = 1f))
+            }
             Image(
                 provider = ImageProvider(temp.bitmap),
                 contentDescription = null,
@@ -159,8 +163,8 @@ fun WeatherRibbonView(
             )
             Spacer(GlanceModifier.width(6.dp))
             Column {
-                SmallText(ui.conditionLabel, palette.onBackground, bold = true)
-                SmallText(ui.feelsLikeText, palette.muted)
+                SmallText(ui.conditionLabel, theme.onBackground, bold = true)
+                SmallText(ui.feelsLikeText, theme.muted)
             }
         }
         if (ui.ribbon.size >= 2) {
@@ -172,10 +176,10 @@ fun WeatherRibbonView(
             )
         } else {
             Box(GlanceModifier.fillMaxWidth().defaultWeight(), contentAlignment = Alignment.Center) {
-                SmallText("Sin previsión todavía", palette.muted)
+                SmallText("Sin previsión todavía", theme.muted)
             }
         }
-        PhraseText(ui.phrase, palette.onBackground, maxLines = 1, size = 11f)
+        PhraseText(ui.phrase, theme.onBackground, maxLines = 1, size = 11f)
     }
 }
 
@@ -185,31 +189,32 @@ fun WeatherFocusView(
     context: Context,
     data: WeatherWidgetData,
     art: WeatherArt,
-    palette: WidgetPalette,
+    theme: WidgetTheme,
     widgetSize: DpSize,
     modifier: GlanceModifier,
 ) {
     val ui = data.ui
-    val cardSize = WeatherSlots.focusCard(widgetSize)
-    val ribbonSize = WeatherSlots.focusRibbon(widgetSize)
-    val ribbon = remember(ui.ribbon, ribbonSize, palette) { art.ribbon(ui, ribbonSize, palette) }
+    val cardSize = WeatherSlots.focusCard(widgetSize, theme.metrics)
+    val ribbonSize = WeatherSlots.focusRibbon(widgetSize, theme.metrics)
+    val ribbon = remember(ui.ribbon, ribbonSize, theme) { art.ribbon(ui, ribbonSize, theme) }
     Column(modifier = modifier) {
         WeatherCard(
             context = context,
             data = data,
             art = art,
+            theme = theme,
             cardSize = cardSize,
-            modifier = GlanceModifier.fillMaxWidth().height((cardSize.height.value + WeatherSlots.CARD_GAP * 2).dp),
+            modifier = GlanceModifier.fillMaxWidth().height((cardSize.height.value + theme.metrics.cardGap * 2).dp),
             maxTemperatureDp = 64f,
         )
         Row(
             modifier = GlanceModifier.fillMaxWidth().height(WeatherSlots.DETAILS_ROW.dp).padding(horizontal = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Stat("Sensación", ui.feelsLikeText.removePrefix("Sensación "), palette, GlanceModifier.defaultWeight())
-            Stat("Humedad", ui.humidityText, palette, GlanceModifier.defaultWeight())
-            Stat("Viento", ui.windText, palette, GlanceModifier.defaultWeight())
-            Stat("Sol", "${ui.sunriseText}–${ui.sunsetText}", palette, GlanceModifier.defaultWeight())
+            Stat("Sensación", ui.feelsLikeText.removePrefix("Sensación "), theme, GlanceModifier.defaultWeight())
+            Stat("Humedad", ui.humidityText, theme, GlanceModifier.defaultWeight())
+            Stat("Viento", ui.windText, theme, GlanceModifier.defaultWeight())
+            Stat("Sol", "${ui.sunriseText}–${ui.sunsetText}", theme, GlanceModifier.defaultWeight())
         }
         if (ui.ribbon.size >= 2) {
             Image(
@@ -246,17 +251,17 @@ private fun TemperatureRow(ui: WeatherUi, art: WeatherArt, heightDp: Float, stal
 }
 
 @Composable
-private fun Stat(label: String, value: String, palette: WidgetPalette, modifier: GlanceModifier) {
+private fun Stat(label: String, value: String, theme: WidgetTheme, modifier: GlanceModifier) {
     Column(modifier = modifier) {
         Text(
             text = label,
             maxLines = 1,
-            style = TextStyle(color = ColorProvider(palette.muted), fontSize = 10.sp),
+            style = TextStyle(color = ColorProvider(theme.muted), fontSize = 10.sp),
         )
         Text(
             text = value,
             maxLines = 1,
-            style = TextStyle(color = ColorProvider(palette.onBackground), fontSize = 12.sp, fontWeight = FontWeight.Bold),
+            style = TextStyle(color = ColorProvider(theme.onBackground), fontSize = 12.sp, fontWeight = FontWeight.Bold),
         )
     }
 }

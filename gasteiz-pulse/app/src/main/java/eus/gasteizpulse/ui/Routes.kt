@@ -10,6 +10,7 @@ import kotlinx.serialization.Serializable
 @Serializable data class StocksRoute(val symbol: String? = null)
 @Serializable object IdeasRoute
 @Serializable object SettingsRoute
+@Serializable object AppearanceRoute
 
 /** Prefijo de los deep links que abre el widget: gasteizpulse://open/<módulo>. */
 const val DEEP_LINK_BASE = "gasteizpulse://open"
