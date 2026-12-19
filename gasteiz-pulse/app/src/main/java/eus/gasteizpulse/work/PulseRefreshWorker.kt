@@ -1,0 +1,74 @@
+package eus.gasteizpulse.work
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.content.Context
+import android.content.pm.ServiceInfo
+import android.os.Build
+import androidx.core.app.NotificationCompat
+import androidx.work.CoroutineWorker
+import androidx.work.Data
+import androidx.work.ForegroundInfo
+import androidx.work.WorkerParameters
+import androidx.work.workDataOf
+import eus.gasteizpulse.R
+import eus.gasteizpulse.appContainer
+import eus.gasteizpulse.widget.PulseWidget
+import androidx.glance.appwidget.updateAll
+
+/**
+ * El único worker del widget. En cada pasada:
+ * 1. Decide qué fuentes tocan (tiempo, bolsa, idea) según su política.
+ * 2. Las pide en paralelo.
+ * 3. Guarda en caché y redibuja todos los widgets una sola vez.
+ *
+ * Si algo falla, el widget sigue mostrando la caché: el worker nunca deja el widget vacío.
+ * Las fuentes se irán conectando fase a fase.
+ */
+class PulseRefreshWorker(
+    context: Context,
+    params: WorkerParameters,
+) : CoroutineWorker(context, params) {
+
+    override suspend fun doWork(): Result {
+        val container = applicationContext.appContainer
+        val status = container.refreshStatusStore
+        status.markRefreshing()
+
+        // Fase 1: aún no hay fuentes de datos; solo se registra la pasada.
+        val success = true
+
+        status.markFinished(container.clock.instant(), success)
+        PulseWidget().updateAll(applicationContext)
+        return Result.success()
+    }
+
+    /** Necesario para el trabajo "expedited" en Android 11 o anterior. */
+    override suspend fun getForegroundInfo(): ForegroundInfo {
+        val manager = applicationContext.getSystemService(NotificationManager::class.java)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            manager.createNotificationChannel(
+                NotificationChannel(CHANNEL, "Actualización del widget", NotificationManager.IMPORTANCE_MIN)
+            )
+        }
+        val notification: Notification = NotificationCompat.Builder(applicationContext, CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat_pulse)
+            .setContentTitle("Actualizando Gasteiz Pulse")
+            .setPriority(NotificationCompat.PRIORITY_MIN)
+            .build()
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            ForegroundInfo(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+        } else {
+            ForegroundInfo(NOTIFICATION_ID, notification)
+        }
+    }
+
+    companion object {
+        private const val KEY_FORCED = "forced"
+        private const val CHANNEL = "refresh"
+        private const val NOTIFICATION_ID = 4201
+
+        fun forcedInput(): Data = workDataOf(KEY_FORCED to true)
+    }
+}

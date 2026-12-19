@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vista previa en el selector de widgets (4x2). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="250dp"
+    android:height="110dp"
+    android:viewportWidth="250"
+    android:viewportHeight="110">
+    <path android:pathData="M20,0h210a20,20 0,0 1,20 20v70a20,20 0,0 1,-20 20h-210a20,20 0,0 1,-20 -20v-70a20,20 0,0 1,20 -20z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="0" android:endY="110">
+                <item android:offset="0" android:color="#FF0E1A2B" />
+                <item android:offset="0.7" android:color="#FF2F5F8A" />
+                <item android:offset="1" android:color="#FFE08A55" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#B3182634" android:pathData="M0,82 Q40,66 80,76 T160,70 T250,76 L250,90 A20,20 0 0 1 230,110 L20,110 A20,20 0 0 1 0,90 Z" />
+    <path android:fillColor="#FF0B131D" android:pathData="M60,110 L60,62 L64,40 L68,62 L68,110 Z M84,110 L84,70 Q89,60 94,70 L94,110 Z M30,110 L30,90 L44,90 L44,110 Z M110,110 L110,86 L130,86 L130,110 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M160,28h60v6h-60z M160,46h48v5h-48z M160,60h54v5h-54z M160,74h40v5h-40z" />
+    <path android:fillColor="#FFFFE2B8" android:pathData="M120,24a6,6 0,1 0,0.01 0z" />
+</vector>

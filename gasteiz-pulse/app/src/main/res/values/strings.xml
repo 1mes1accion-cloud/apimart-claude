@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gasteiz Pulse</string>
+    <string name="widget_name">Gasteiz Pulse</string>
+    <string name="widget_description">El tiempo de Vitoria-Gasteiz, tus tareas, una idea de negocio y la bolsa</string>
+</resources>

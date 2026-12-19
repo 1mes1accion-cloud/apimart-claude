@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Silueta de Vitoria-Gasteiz: montes, torre de Santa María (aguja) y San Miguel (cúpula). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Luna -->
+    <path android:fillColor="#FFFFE2B8" android:pathData="M68,30a7,7 0,1 0,0.01 0z" />
+    <path android:fillColor="#FF2F5F8A" android:pathData="M71,28a7,7 0,1 0,0.01 0z" />
+    <!-- Montes de Vitoria -->
+    <path android:fillColor="#B3182634" android:pathData="M18,72 Q32,60 46,67 T74,62 T92,67 L92,92 L18,92 Z" />
+    <!-- Santa María -->
+    <path android:fillColor="#FF0B131D" android:pathData="M40,92 L40,53 L43,36 L46,53 L46,92 Z" />
+    <!-- San Miguel -->
+    <path android:fillColor="#FF0B131D" android:pathData="M55,92 L55,59 Q58.5,50 62,59 L62,92 Z M58,52 L59,52 L59,47.5 L58,47.5 Z" />
+    <!-- Tejados -->
+    <path android:fillColor="#FF0B131D" android:pathData="M18,92 L18,79 L27,79 L27,75 L36,75 L36,82 L40,82 L40,92 Z M46,92 L46,77 L55,77 L55,92 Z M62,92 L62,76 L71,76 L71,80 L80,80 L80,74 L92,74 L92,92 Z" />
+</vector>
