@@ -77,3 +77,48 @@ Si no usas `adb`, copia el APK al móvil y ábrelo; Android te pedirá permiso p
   - En Android 13 o superior la app pide permiso de notificaciones al poner el primer aviso.
   - Usa alarmas exactas si el sistema lo permite; si no, el aviso puede llegar unos minutos tarde.
   - Tras reiniciar el móvil o actualizar la app, los avisos se vuelven a programar solos.
+
+## Módulo de bolsa (fase 4)
+
+- **Valores:** BABA (Alibaba), GOOGL (Alphabet), ORCL (Oracle) y NVDA (NVIDIA).
+- **Cotizaciones:** [Finnhub](https://finnhub.io), endpoint `/quote`, con su plan gratuito.
+  - Hace falta una clave gratuita: crea la cuenta en <https://finnhub.io/register>, copia la clave y
+    pégala en *Ajustes → Claves de API → Finnhub*.
+  - La clave se guarda cifrada con Android Keystore y viaja en la cabecera `X-Finnhub-Token`,
+    nunca en la URL.
+  - Gasto: 4 llamadas cada 15 min con el mercado abierto, muy por debajo del límite gratuito.
+- **Gráficos 5D y 1M (opcional):** [Alpha Vantage](https://www.alphavantage.co), también gratis
+  (*Ajustes → Claves de API → Alpha Vantage*).
+  - Su plan gratuito permite unas 25 consultas al día, así que cada gráfico se guarda: 1 h el de
+    5 días y 6 h el de un mes.
+  - Si se acaba el cupo, se ve el último gráfico guardado con una nota.
+  - Sin esta clave, todo lo demás funciona igual.
+- **Gráfico del día (1D) y sparklines:** el plan gratuito de Finnhub no da el histórico del día,
+  así que el widget guarda él mismo un precio cada 15 min.
+  - Cada sesión empieza en el precio de apertura.
+  - El primer día la línea va recta desde la apertura hasta la primera actualización.
+- **Horario:** NYSE de 9:30 a 16:00 de Nueva York.
+  - En Madrid es de 15:30 a 22:00, o de 14:30 a 21:00 en las semanas en que EE. UU. ya ha
+    cambiado de hora y España todavía no.
+  - Lleva incluidos los festivos de EE. UU. y los cierres a las 13:00 (19:00 en Madrid), calculados
+    para cualquier año.
+- **Refresco:**
+  - Cada 15 min con el mercado abierto, más una vez justo después del cierre para tener el precio
+    final.
+  - Fines de semana y festivos no se consulta nada. ⟳ fuerza una actualización.
+  - Si los datos llevan más de 30 min sin renovarse cuando deberían, la cabecera lo indica
+    ("hace 2 h").
+- **En el widget:** el módulo se adapta al hueco.
+  - *Mediano o pequeño:* lista compacta (símbolo, precio y % en color).
+  - *Panel grande:* rejilla de 2×2.
+  - *Vista ampliada:* sparkline del día, empresa y cambio en $.
+  - Tocar un valor abre su gráfico en la app.
+- **En la app (Bolsa):**
+  - Las cuatro tarjetas.
+  - El gráfico 1D/5D/1M; arrastra el dedo para leer precio y hora.
+  - Apertura, máximo, mínimo y cierre anterior.
+- *Datos con posible retraso · no es asesoramiento financiero.*
+- Nota: las páginas de Finnhub y Alpha Vantage no se pudieron abrir desde el entorno de compilación.
+  - Los límites de arriba salen de fuentes de terceros.
+  - Si algún servicio cambia sus condiciones, la app muestra el motivo del error (clave incorrecta,
+    límite, función de pago) en lugar de quedarse en blanco.

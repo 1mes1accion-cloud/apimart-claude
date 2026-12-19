@@ -40,6 +40,8 @@ class SettingsViewModel(
     private val secrets: SecretStore,
     private val onChanged: suspend () -> Unit,
     taskLists: Flow<List<TaskList>> = flowOf(emptyList()),
+    /** Tras guardar una clave se refresca todo para que el widget la estrene. */
+    private val onSecretSaved: (ApiSecret) -> Unit = {},
 ) : ViewModel() {
 
     val state: StateFlow<SettingsUiState> =
@@ -75,6 +77,8 @@ class SettingsViewModel(
 
     fun saveSecret(secret: ApiSecret, value: String) = viewModelScope.launch {
         secrets.set(secret, value)
+        onSecretSaved(secret)
+        onChanged()
     }
 
     private fun editLayout(transform: (WidgetLayout) -> WidgetLayout) = viewModelScope.launch {
@@ -90,6 +94,7 @@ class SettingsViewModel(
                     container.secretStore,
                     container.widgetUpdater::updateAll,
                     container.taskRepository.lists,
+                    onSecretSaved = { container.refreshNow() },
                 )
             }
         }

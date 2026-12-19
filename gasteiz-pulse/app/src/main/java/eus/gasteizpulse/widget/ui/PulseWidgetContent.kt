@@ -22,6 +22,8 @@ import eus.gasteizpulse.widget.tasks.TasksWidgetData
 import eus.gasteizpulse.widget.weather.FullBleedScene
 import eus.gasteizpulse.widget.weather.WeatherArt
 import eus.gasteizpulse.widget.weather.WeatherCard
+import eus.gasteizpulse.widget.stocks.StocksCard
+import eus.gasteizpulse.widget.stocks.StocksWidgetData
 import eus.gasteizpulse.widget.weather.WeatherFocusView
 import eus.gasteizpulse.widget.weather.WeatherRibbonView
 import eus.gasteizpulse.widget.weather.WeatherSceneOverlay
@@ -41,6 +43,7 @@ data class WidgetModel(
     val palette: WidgetPalette,
     val weather: WeatherWidgetData,
     val tasks: TasksWidgetData,
+    val stocks: StocksWidgetData,
 )
 
 /** Raíz del widget: fondo (o escena a sangre), cabecera y la vista actual. */
@@ -88,6 +91,7 @@ private fun Body(context: Context, model: WidgetModel, art: WeatherArt, body: Gl
         is PulseView.Focus -> when (view.module) {
             PulseModule.WEATHER -> WeatherFocusView(context, model.weather, art, palette, size, body)
             PulseModule.TASKS -> TasksCard(context, model.tasks, palette, WeatherSlots.wideCard(size), body)
+            PulseModule.STOCKS -> StocksCard(context, model.stocks, palette, WeatherSlots.wideCard(size), body)
             else -> ModulePlaceholder(context, view.module, palette, body)
         }
 
@@ -114,6 +118,7 @@ private fun ModuleSlot(
     when (module) {
         PulseModule.WEATHER -> WeatherCard(context, model.weather, art, cardSize, modifier)
         PulseModule.TASKS -> TasksCard(context, model.tasks, model.palette, cardSize, modifier)
+        PulseModule.STOCKS -> StocksCard(context, model.stocks, model.palette, cardSize, modifier)
         else -> ModulePlaceholder(context, module, model.palette, modifier)
     }
 }

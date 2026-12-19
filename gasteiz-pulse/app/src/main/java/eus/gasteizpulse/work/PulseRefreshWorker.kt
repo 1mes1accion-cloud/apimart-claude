@@ -16,6 +16,8 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import eus.gasteizpulse.R
 import eus.gasteizpulse.appContainer
+import eus.gasteizpulse.core.security.ApiSecret
+import kotlinx.coroutines.flow.first
 import eus.gasteizpulse.data.sync.SourceOutcome
 import eus.gasteizpulse.widget.PulseWidget
 import androidx.glance.appwidget.updateAll
@@ -47,7 +49,14 @@ class PulseRefreshWorker(
             container.weatherRepository.isDue(now, forced) -> SourceOutcome.Failed("sin conexión")
             else -> SourceOutcome.Skipped
         }
-        val outcomes = listOf(weather)
+        // Bolsa: cada 15 min con el mercado abierto y una vez tras el cierre. Sin clave, nada.
+        val stocks = when {
+            online -> container.stocksRepository.refreshIfDue(now, forced)
+            container.stocksRepository.isDue(now, forced) && container.secretStore.configured.first()
+                .contains(ApiSecret.FINNHUB) -> SourceOutcome.Failed("sin conexión")
+            else -> SourceOutcome.Skipped
+        }
+        val outcomes = listOf(weather, stocks)
 
         status.markFinished(container.clock.instant(), success = outcomes.none { it.isFailure })
         // Se redibuja siempre, aunque no haya datos nuevos: el cielo cambia con la hora.

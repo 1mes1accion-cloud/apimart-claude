@@ -6,7 +6,8 @@ import kotlinx.serialization.Serializable
 @Serializable object HomeRoute
 @Serializable object WeatherRoute
 @Serializable object TasksRoute
-@Serializable object StocksRoute
+/** [symbol]: valor que se abre (desde una fila del widget), o null para el primero. */
+@Serializable data class StocksRoute(val symbol: String? = null)
 @Serializable object IdeasRoute
 @Serializable object SettingsRoute
 

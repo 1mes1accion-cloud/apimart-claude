@@ -13,10 +13,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navDeepLink
+import androidx.navigation.toRoute
 import eus.gasteizpulse.data.settings.PulseModule
 import eus.gasteizpulse.ui.home.HomeScreen
 import eus.gasteizpulse.ui.placeholder.PlaceholderScreen
 import eus.gasteizpulse.ui.settings.SettingsScreen
+import eus.gasteizpulse.ui.stocks.StocksScreen
 import eus.gasteizpulse.ui.tasks.TasksScreen
 import eus.gasteizpulse.ui.theme.PulseAppTheme
 import eus.gasteizpulse.ui.weather.WeatherScreen
@@ -54,7 +56,7 @@ private fun PulseNavHost() {
                         when (module) {
                             PulseModule.WEATHER -> WeatherRoute
                             PulseModule.TASKS -> TasksRoute
-                            PulseModule.STOCKS -> StocksRoute
+                            PulseModule.STOCKS -> StocksRoute()
                             PulseModule.IDEA -> IdeasRoute
                         }
                     )
@@ -68,8 +70,13 @@ private fun PulseNavHost() {
         composable<TasksRoute>(deepLinks = listOf(navDeepLink<TasksRoute>("$DEEP_LINK_BASE/tasks"))) {
             TasksScreen(onBack = back)
         }
-        composable<StocksRoute>(deepLinks = listOf(navDeepLink<StocksRoute>("$DEEP_LINK_BASE/stocks"))) {
-            PlaceholderScreen(PulseModule.STOCKS, onBack = back)
+        // Deep link: gasteizpulse://open/stocks y gasteizpulse://open/stocks?symbol=NVDA
+        composable<StocksRoute>(deepLinks = listOf(navDeepLink<StocksRoute>("$DEEP_LINK_BASE/stocks"))) { entry ->
+            StocksScreen(
+                symbol = entry.toRoute<StocksRoute>().symbol,
+                onBack = back,
+                onOpenSettings = { navController.navigate(SettingsRoute) },
+            )
         }
         composable<IdeasRoute>(deepLinks = listOf(navDeepLink<IdeasRoute>("$DEEP_LINK_BASE/idea"))) {
             PlaceholderScreen(PulseModule.IDEA, onBack = back)

@@ -16,23 +16,25 @@ import androidx.glance.currentState
 import androidx.glance.state.GlanceStateDefinition
 import androidx.glance.state.PreferencesGlanceStateDefinition
 import eus.gasteizpulse.appContainer
+import eus.gasteizpulse.core.security.ApiSecret
 import eus.gasteizpulse.domain.weather.WeatherPresenter
+import eus.gasteizpulse.widget.stocks.StocksWidgetData
+import eus.gasteizpulse.widget.tasks.TasksWidgetData
 import eus.gasteizpulse.widget.ui.PulseWidgetContent
 import eus.gasteizpulse.widget.ui.WidgetModel
 import eus.gasteizpulse.widget.ui.WidgetPalette
 import eus.gasteizpulse.widget.weather.WeatherArt
-import eus.gasteizpulse.widget.tasks.TasksWidgetData
 import eus.gasteizpulse.widget.weather.WeatherWidgetData
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.map
 import java.time.Duration
 import java.time.Instant
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 
 /**
  * El widget. Regla de oro: aquí no se llama nunca a la red; solo se pinta lo que
@@ -67,6 +69,8 @@ class PulseWidget(
             .flatMapLatest { container.taskRepository.widgetTasks(it, startOfDay) }
         val initialTasks = tasksFlow.first()
         val initialLists = container.taskRepository.lists.first()
+        val initialStocks = container.stocksRepository.cache.first()
+        val initialSecrets = container.secretStore.configured.first()
 
         provideContent {
             val settings by container.settingsRepository.settings.collectAsState(initialSettings)
@@ -74,6 +78,8 @@ class PulseWidget(
             val weather by container.weatherRepository.snapshot.collectAsState(initialWeather)
             val tasks by tasksFlow.collectAsState(initialTasks)
             val lists by container.taskRepository.lists.collectAsState(initialLists)
+            val stocks by container.stocksRepository.cache.collectAsState(initialStocks)
+            val secrets by container.secretStore.configured.collectAsState(initialSecrets)
             val prefs = currentState<Preferences>()
             val size = LocalSize.current
 
@@ -108,6 +114,7 @@ class PulseWidget(
                         today = localNow.toLocalDate(),
                         maxShown = settings.layout.tasksShown,
                     ),
+                    stocks = StocksWidgetData.build(stocks, ApiSecret.FINNHUB in secrets, now, container.zone),
                 ),
                 art = art,
             )

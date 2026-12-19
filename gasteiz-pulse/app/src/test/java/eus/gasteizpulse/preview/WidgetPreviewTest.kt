@@ -6,8 +6,11 @@ import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import eus.gasteizpulse.GasteizPulseApp
 import eus.gasteizpulse.appContainer
+import eus.gasteizpulse.core.security.AesGcmCipher
+import eus.gasteizpulse.core.security.ApiSecret
 import eus.gasteizpulse.data.settings.PulseModule
 import eus.gasteizpulse.testing.Fixtures
+import eus.gasteizpulse.testing.StockFixtures
 import eus.gasteizpulse.testing.TaskFixtures
 import eus.gasteizpulse.widget.PulseWidget
 import kotlinx.coroutines.test.runTest
@@ -89,6 +92,35 @@ class WidgetPreviewTest {
         at(LocalDateTime.of(2026, 12, 19, 12, 20))
         container.settingsRepository.updateLayout { it.copy(hidden = setOf(PulseModule.WEATHER)) }
         render("widget_small_tasks_empty", small)
+    }
+
+    /** Bolsa abierta el jueves 17-12-2026 a las 19:40 con una clave de prueba. */
+    private suspend fun seedStocks() {
+        container.clock = Clock.fixed(StockFixtures.OPEN_NOW, madrid)
+        container.secretCipher = AesGcmCipher { StockFixtures.testKey }
+        container.secretStore.set(ApiSecret.FINNHUB, "demo")
+        container.stocksRepository.save(StockFixtures.cache())
+        container.weatherRepository.save(Fixtures.weatherSnapshot())
+        container.refreshStatusStore.markFinished(container.clock.instant(), success = true)
+    }
+
+    @Test
+    fun `modulo de bolsa`() = runTest {
+        seedStocks()
+        render("widget_medium_stocks", medium)
+        render("widget_large_panel_stocks", large, taps = 0)
+        // Panel, tiempo, tareas, idea, bolsa.
+        render("widget_large_focus_stocks", large, taps = 4)
+
+        container.settingsRepository.updateLayout { it.copy(hidden = setOf(PulseModule.WEATHER, PulseModule.TASKS, PulseModule.IDEA)) }
+        render("widget_small_stocks", small)
+    }
+
+    @Test
+    fun `bolsa sin clave`() = runTest {
+        container.clock = Clock.fixed(StockFixtures.OPEN_NOW, madrid)
+        container.weatherRepository.save(Fixtures.weatherSnapshot())
+        render("widget_medium_stocks_nokey", medium)
     }
 
     @Test
