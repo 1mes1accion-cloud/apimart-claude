@@ -18,6 +18,7 @@ import eus.gasteizpulse.ui.home.HomeScreen
 import eus.gasteizpulse.ui.placeholder.PlaceholderScreen
 import eus.gasteizpulse.ui.settings.SettingsScreen
 import eus.gasteizpulse.ui.theme.PulseAppTheme
+import eus.gasteizpulse.ui.weather.WeatherScreen
 
 /** Actividad única de la app: ajustes del widget y pantallas de detalle. */
 class MainActivity : ComponentActivity() {
@@ -61,7 +62,7 @@ private fun PulseNavHost() {
             )
         }
         composable<WeatherRoute>(deepLinks = listOf(navDeepLink<WeatherRoute>("$DEEP_LINK_BASE/weather"))) {
-            PlaceholderScreen(PulseModule.WEATHER, onBack = back)
+            WeatherScreen(onBack = back)
         }
         composable<TasksRoute>(deepLinks = listOf(navDeepLink<TasksRoute>("$DEEP_LINK_BASE/tasks"))) {
             PlaceholderScreen(PulseModule.TASKS, onBack = back)

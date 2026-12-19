@@ -1,8 +1,12 @@
 package eus.gasteizpulse.preview
 
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.google.common.truth.Truth.assertThat
 import eus.gasteizpulse.GasteizPulseApp
+import eus.gasteizpulse.appContainer
+import eus.gasteizpulse.testing.Fixtures
 import eus.gasteizpulse.widget.PulseWidget
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -10,24 +14,62 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.time.Clock
+import java.time.LocalDateTime
+import java.time.ZoneId
 
-/** Genera build/previews/widget_*.png con los tres tamaños del widget. */
+/**
+ * Genera build/previews/widget_*.png con los tamaños y vistas del widget, usando
+ * los datos del fixture de Open-Meteo y una hora fija.
+ */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = GasteizPulseApp::class, qualifiers = "w411dp-h891dp-xxhdpi")
 class WidgetPreviewTest {
 
     private val context = ApplicationProvider.getApplicationContext<GasteizPulseApp>()
+    private val container = context.appContainer
+    private val madrid = ZoneId.of("Europe/Madrid")
+
+    // Tamaños típicos de un móvil (2x2, 4x2 y 4x4 celdas).
+    private val small = DpSize(170.dp, 180.dp)
+    private val medium = DpSize(350.dp, 180.dp)
+    private val large = DpSize(350.dp, 380.dp)
+
+    private fun at(time: LocalDateTime) {
+        container.clock = Clock.fixed(time.atZone(madrid).toInstant(), madrid)
+    }
+
+    private suspend fun render(name: String, size: DpSize, taps: Int = 0) {
+        val file = WidgetSnapshot.render(context, PulseWidget(previewTaps = taps), size, name)
+        assertThat(file.length()).isGreaterThan(1000L)
+    }
 
     @Test
-    fun `renderiza los tres tamanos`() = runTest {
-        listOf(
-            "widget_small" to PulseWidget.SMALL,
-            "widget_medium" to PulseWidget.MEDIUM,
-            "widget_large" to PulseWidget.LARGE,
-        ).forEach { (name, size) ->
-            val file = WidgetSnapshot.render(context, PulseWidget(), size, name)
-            assertThat(file.length()).isGreaterThan(1000L)
-        }
+    fun `sin datos todavia`() = runTest {
+        at(LocalDateTime.of(2026, 12, 19, 12, 20))
+        render("widget_small_nodata", small)
+    }
+
+    @Test
+    fun `lluvia al mediodia (fixture)`() = runTest {
+        at(LocalDateTime.of(2026, 12, 19, 12, 20))
+        container.weatherRepository.save(Fixtures.weatherSnapshot())
+        container.refreshStatusStore.markFinished(container.clock.instant(), success = true)
+
+        render("widget_small_scene", small, taps = 0)
+        render("widget_small_ribbon", small, taps = 1)
+        render("widget_medium", medium)
+        render("widget_large_panel", large, taps = 0)
+        render("widget_large_focus", large, taps = 1)
+    }
+
+    @Test
+    fun `noche y datos viejos`() = runTest {
+        // Dos días después sin red: la escena sigue la previsión por horas y avisa de que es vieja.
+        at(LocalDateTime.of(2026, 12, 21, 7, 50))
+        container.weatherRepository.save(Fixtures.weatherSnapshot())
+        render("widget_small_night_stale", small)
+        render("widget_medium_night_stale", medium)
     }
 }

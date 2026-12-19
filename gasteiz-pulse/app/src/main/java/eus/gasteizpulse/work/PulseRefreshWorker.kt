@@ -5,6 +5,8 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.content.pm.ServiceInfo
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.work.CoroutineWorker
@@ -14,6 +16,7 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import eus.gasteizpulse.R
 import eus.gasteizpulse.appContainer
+import eus.gasteizpulse.data.sync.SourceOutcome
 import eus.gasteizpulse.widget.PulseWidget
 import androidx.glance.appwidget.updateAll
 
@@ -34,14 +37,28 @@ class PulseRefreshWorker(
     override suspend fun doWork(): Result {
         val container = applicationContext.appContainer
         val status = container.refreshStatusStore
-        status.markRefreshing()
+        val forced = inputData.getBoolean(KEY_FORCED, false)
+        val now = container.clock.instant()
+        val online = isOnline()
 
-        // Fase 1: aún no hay fuentes de datos; solo se registra la pasada.
-        val success = true
+        // Tiempo: cada 30 min (o al pulsar ⟳). Sin red, cuenta como fallo solo si tocaba.
+        val weather = when {
+            online -> container.weatherRepository.refreshIfDue(now, forced)
+            container.weatherRepository.isDue(now, forced) -> SourceOutcome.Failed("sin conexión")
+            else -> SourceOutcome.Skipped
+        }
+        val outcomes = listOf(weather)
 
-        status.markFinished(container.clock.instant(), success)
+        status.markFinished(container.clock.instant(), success = outcomes.none { it.isFailure })
+        // Se redibuja siempre, aunque no haya datos nuevos: el cielo cambia con la hora.
         PulseWidget().updateAll(applicationContext)
         return Result.success()
+    }
+
+    private fun isOnline(): Boolean {
+        val manager = applicationContext.getSystemService(ConnectivityManager::class.java) ?: return true
+        val capabilities = manager.getNetworkCapabilities(manager.activeNetwork) ?: return false
+        return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
     }
 
     /** Necesario para el trabajo "expedited" en Android 11 o anterior. */

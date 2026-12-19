@@ -48,6 +48,7 @@ import eus.gasteizpulse.appContainer
 import eus.gasteizpulse.core.security.ApiSecret
 import eus.gasteizpulse.data.settings.PulseModule
 import eus.gasteizpulse.data.settings.WidgetLayout
+import eus.gasteizpulse.render.SceneStyle
 import kotlin.math.roundToInt
 
 /** Ajustes del widget: módulos, vista mediana, número de tareas, perfil de ideas y claves. */
@@ -79,6 +80,7 @@ fun SettingsScreen(onBack: () -> Unit) {
         ) {
             item { ModulesCard(layout, onMove = vm::move, onToggle = vm::toggle) }
             item { MediumCard(layout, onSelect = vm::setMediumCompanion) }
+            item { SceneStyleCard(state.settings.sceneStyle, onSelect = vm::setSceneStyle) }
             item { TasksCountCard(layout.tasksShown, onChange = vm::setTasksShown) }
             item { IdeaProfileCard(state.settings.ideaProfile, onSave = vm::setIdeaProfile) }
             item {
@@ -132,6 +134,23 @@ private fun ModulesCard(
                 )
             }
             if (index < ordered.lastIndex) HorizontalDivider()
+        }
+    }
+}
+
+@Composable
+private fun SceneStyleCard(current: SceneStyle, onSelect: (SceneStyle) -> Unit) {
+    SectionCard("Escena del tiempo", "Cómo se dibuja Vitoria-Gasteiz. Puedes verla en grande en la pantalla Tiempo.") {
+        SceneStyle.entries.forEach { style ->
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .selectable(selected = style == current, onClick = { onSelect(style) }, role = Role.RadioButton),
+            ) {
+                RadioButton(selected = style == current, onClick = null)
+                Text(style.label, modifier = Modifier.padding(start = 8.dp))
+            }
         }
     }
 }

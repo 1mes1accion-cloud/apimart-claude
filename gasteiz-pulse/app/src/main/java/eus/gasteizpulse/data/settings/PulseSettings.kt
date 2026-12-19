@@ -1,5 +1,6 @@
 package eus.gasteizpulse.data.settings
 
+import eus.gasteizpulse.render.SceneStyle
 import kotlinx.serialization.Serializable
 
 /** Los cuatro módulos del widget. */
@@ -62,6 +63,8 @@ data class PulseSettings(
     val layout: WidgetLayout = WidgetLayout(),
     /** Orienta las ideas de negocio (catálogo local y Gemini). */
     val ideaProfile: String = DEFAULT_IDEA_PROFILE,
+    /** Estilo de la escena del tiempo. */
+    val sceneStyle: SceneStyle = SceneStyle.ILLUSTRATED,
 ) {
     companion object {
         const val DEFAULT_IDEA_PROFILE = "contenido y apps con IA, ciclismo, marketing"

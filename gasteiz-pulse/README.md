@@ -37,3 +37,18 @@ Si no usas `adb`, copia el APK al móvil y ábrelo; Android te pedirá permiso p
 - Desde el launcher: mantén pulsado un hueco de la pantalla de inicio → **Widgets** → **Gasteiz Pulse**.
 - Se coloca en 4x2. Redimensiónalo a 2x2 (solo tiempo) o a 4x4 (los cuatro módulos).
 - Toca la cabecera para cambiar de vista y ⟳ para actualizar.
+
+## Módulo del tiempo (fase 2)
+
+- **Datos:** [Open-Meteo](https://open-meteo.com), gratis y sin clave para uso no comercial
+  (licencia CC BY 4.0; la app lo indica en la pantalla Tiempo). Coordenadas fijas de
+  Vitoria-Gasteiz (42.8467, −2.6716), zona Europe/Madrid.
+- **Refresco:** el trabajo periódico corre cada 15 min (mínimo de Android). Open-Meteo solo se
+  consulta si los datos tienen 30 min o más, o al pulsar ⟳. Sin red, la escena se sigue
+  redibujando con la hora real y la previsión guardada.
+- **Escena:** se dibuja en el móvil (no son imágenes descargadas): cielo según la altura real
+  del sol, luna con su fase, estrellas, nubes movidas por el viento, los Montes de Vitoria y el
+  casco viejo con las torres de Santa María y San Miguel. Encima, lluvia, nieve, niebla o tormenta.
+  Tres estilos (Ilustrado, Geométrico, Minimal) en *Ajustes* o en la pantalla Tiempo.
+- **Tipografías:** Space Grotesk, Fraunces, Bricolage Grotesque y JetBrains Mono, todas con
+  licencia SIL OFL (textos en `app/src/main/assets/licenses`).
