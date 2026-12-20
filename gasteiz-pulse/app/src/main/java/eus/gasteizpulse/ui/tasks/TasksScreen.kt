@@ -165,6 +165,8 @@ fun TasksScreen(onBack: () -> Unit) {
             if (!showArchive && state.selected != null) {
                 ExtendedFloatingActionButton(
                     onClick = { creating = true },
+                    // El botón extendido de Material borra la semántica de su texto: sin esto un lector de pantalla no lo nombra.
+                    modifier = Modifier.semantics { contentDescription = "Nueva tarea" },
                     icon = { Icon(Icons.Filled.Add, contentDescription = null) },
                     text = { Text("Nueva tarea") },
                 )

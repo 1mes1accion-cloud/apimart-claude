@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -72,6 +74,7 @@ import eus.gasteizpulse.render.RibbonRenderer
 import eus.gasteizpulse.render.RibbonStyle
 import eus.gasteizpulse.render.SceneRenderer
 import eus.gasteizpulse.render.SceneStyle
+import eus.gasteizpulse.ui.theme.largeText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
@@ -138,10 +141,12 @@ fun WeatherScreen(onBack: () -> Unit) {
 
 @Composable
 private fun SceneHeader(ui: WeatherUi, style: SceneStyle) {
+    // Los textos van sobre la escena y miden en sp: con letra grande la escena crece para que quepan sin recortarse.
+    val extra = (LocalDensity.current.fontScale - 1f).coerceIn(0f, 1.5f)
     BoxWithConstraints(
         Modifier
             .fillMaxWidth()
-            .height(260.dp)
+            .height((260 + 100 * extra).dp)
             .clip(RoundedCornerShape(28.dp))
             .semantics { contentDescription = ui.description },
     ) {
@@ -176,9 +181,11 @@ private fun SceneHeader(ui: WeatherUi, style: SceneStyle) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun StylePicker(current: SceneStyle, onSelect: (SceneStyle) -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    // FlowRow: con letra grande los chips pasan a la línea siguiente en vez de apretarse y partir la palabra.
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         SceneStyle.entries.forEach { style ->
             FilterChip(selected = style == current, onClick = { onSelect(style) }, label = { Text(style.label) })
         }
@@ -190,15 +197,19 @@ private fun NowCard(ui: WeatherUi) {
     val c = ui.conditions
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(Modifier.fillMaxWidth()) {
-                Stat("Sensación", ui.feelsLikeText.removePrefix("Sensación "), Modifier.weight(1f))
-                Stat("Humedad", ui.humidityText, Modifier.weight(1f))
-                Stat("Hoy", ui.minMaxText.ifBlank { "—" }, Modifier.weight(1f))
-            }
-            Row(Modifier.fillMaxWidth()) {
-                Stat("Viento", ui.windText, Modifier.weight(1f))
-                Stat("Rachas", c?.let { "${it.windGusts.roundToInt()} km/h" } ?: "—", Modifier.weight(1f))
-                Stat("Sol", "${ui.sunriseText} – ${ui.sunsetText}", Modifier.weight(1f))
+            val stats = listOf(
+                "Sensación" to ui.feelsLikeText.removePrefix("Sensación "),
+                "Humedad" to ui.humidityText,
+                "Hoy" to ui.minMaxText.ifBlank { "—" },
+                "Viento" to ui.windText,
+                "Rachas" to (c?.let { "${it.windGusts.roundToInt()} km/h" } ?: "—"),
+                "Sol" to "${ui.sunriseText} – ${ui.sunsetText}",
+            )
+            // Tres columnas; con letra grande, dos (si no, "Sensación" se parte en dos líneas).
+            stats.chunked(if (largeText()) 2 else 3).forEach { rowStats ->
+                Row(Modifier.fillMaxWidth()) {
+                    rowStats.forEach { (label, value) -> Stat(label, value, Modifier.weight(1f)) }
+                }
             }
             if (c?.fromForecast == true) {
                 Text(

@@ -15,6 +15,7 @@ import eus.gasteizpulse.render.RibbonRenderer
 import eus.gasteizpulse.render.RibbonStyle
 import eus.gasteizpulse.render.SceneRenderer
 import eus.gasteizpulse.render.SceneStyle
+import eus.gasteizpulse.widget.ui.TextScale
 import eus.gasteizpulse.widget.ui.WidgetTheme
 import kotlin.math.max
 import kotlin.math.min
@@ -34,7 +35,7 @@ class WeatherArt(private val context: Context, private val font: DisplayFont = D
 
     private val density = context.resources.displayMetrics.density
     private val scale = min(density, MAX_SCALE)
-    private val fontScale = context.resources.configuration.fontScale.coerceIn(0.85f, 1.6f)
+    private val fontScale = TextScale.effective(context)
 
     fun scene(ui: WeatherUi, size: DpSize, style: SceneStyle): Bitmap = runCatching {
         SceneRenderer.render(ui.scene, px(size.width.value), px(size.height.value), style)
@@ -49,7 +50,7 @@ class WeatherArt(private val context: Context, private val font: DisplayFont = D
         background: Color? = null,
     ): SizedBitmap {
         val typeface = DisplayText.typeface(context, font)
-        val sizePx = heightDp * scale / 1.15f * min(fontScale, 1.25f)
+        val sizePx = heightDp * scale / 1.15f * fontScale
         val color = background?.let { Contrast.ensure(ui.temperatureArgb, it.toArgb(), Contrast.UI) } ?: ui.temperatureArgb
         val bitmap = DisplayText.render(ui.temperatureText, typeface, sizePx, color)
         return SizedBitmap(bitmap, bitmap.width / scale, bitmap.height / scale)

@@ -41,6 +41,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -140,6 +143,7 @@ private fun ModulesCard(
                     onCheckedChange = { onToggle(module) },
                     // No se puede ocultar el último módulo visible.
                     enabled = !visible || layout.visible.size > 1,
+                    modifier = Modifier.semantics { contentDescription = "${module.title} visible en el widget" },
                 )
             }
             if (index < ordered.lastIndex) HorizontalDivider()
@@ -199,6 +203,10 @@ private fun TasksWidgetCard(
             onValueChangeFinished = { onCountChange(value.roundToInt()) },
             valueRange = WidgetLayout.MIN_TASKS.toFloat()..WidgetLayout.MAX_TASKS.toFloat(),
             steps = WidgetLayout.MAX_TASKS - WidgetLayout.MIN_TASKS - 1,
+            modifier = Modifier.semantics {
+                contentDescription = "Número de tareas en el widget"
+                stateDescription = "${value.roundToInt()} tareas"
+            },
         )
         Text("Lista", style = MaterialTheme.typography.labelLarge, modifier = Modifier.padding(top = 8.dp))
         val options: List<Pair<Long?, String>> = listOf<Pair<Long?, String>>(null to "Todas las listas") +

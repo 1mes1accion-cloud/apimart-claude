@@ -370,7 +370,10 @@ private fun ShapeCard(
             onValueChange = onOpacityChange,
             onValueChangeFinished = onOpacityCommit,
             valueRange = ThemeSettings.MIN_OPACITY..ThemeSettings.MAX_OPACITY,
-            modifier = Modifier.semantics { stateDescription = "$percent por ciento" },
+            modifier = Modifier.semantics {
+                contentDescription = "Opacidad del fondo"
+                stateDescription = "$percent por ciento"
+            },
         )
         Spacer(Modifier.size(8.dp))
         Text("Radio de las esquinas: $radius dp", style = MaterialTheme.typography.bodyMedium)
@@ -379,7 +382,10 @@ private fun ShapeCard(
             onValueChange = { onRadiusChange(it.roundToInt()) },
             onValueChangeFinished = onRadiusCommit,
             valueRange = ThemeSettings.MIN_RADIUS.toFloat()..ThemeSettings.MAX_RADIUS.toFloat(),
-            modifier = Modifier.semantics { stateDescription = "$radius dp" },
+            modifier = Modifier.semantics {
+                contentDescription = "Radio de las esquinas"
+                stateDescription = "$radius dp"
+            },
         )
     }
 }

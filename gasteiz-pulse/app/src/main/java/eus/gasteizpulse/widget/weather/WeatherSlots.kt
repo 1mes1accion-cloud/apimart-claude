@@ -14,7 +14,8 @@ import kotlin.math.min
  */
 object WeatherSlots {
 
-    const val HEADER = 34f
+    /** Misma medida que la cabecera que se dibuja. */
+    const val HEADER = eus.gasteizpulse.widget.ui.HEADER_HEIGHT
     const val DETAILS_ROW = 40f
 
     /** Alto de la cabecera más el margen inferior del cuerpo. */

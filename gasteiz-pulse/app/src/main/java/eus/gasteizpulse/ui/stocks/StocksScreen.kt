@@ -63,6 +63,7 @@ import eus.gasteizpulse.data.stocks.ChartResult
 import eus.gasteizpulse.domain.stocks.ChartRange
 import eus.gasteizpulse.domain.stocks.NyseCalendar
 import eus.gasteizpulse.domain.stocks.StockFormat
+import eus.gasteizpulse.ui.theme.largeText
 import eus.gasteizpulse.widget.RefreshLabel
 import eus.gasteizpulse.widget.stocks.STOCKS_DISCLAIMER
 import eus.gasteizpulse.widget.stocks.StockRowData
@@ -205,9 +206,21 @@ private fun TickerCard(row: StockRowData, isSelected: Boolean, onClick: () -> Un
             }
             .padding(12.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(row.ticker.symbol, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+        val symbol: @Composable (Modifier) -> Unit = {
+            Text(row.ticker.symbol, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, modifier = it)
+        }
+        val percent: @Composable () -> Unit = {
             Text(quote?.let { StockFormat.percent(it.changePercent) } ?: "—", color = color, style = MaterialTheme.typography.labelLarge)
+        }
+        if (largeText()) {
+            // Con letra grande no caben el símbolo y el % en la misma línea: el símbolo se partiría (BAB/A).
+            symbol(Modifier)
+            percent()
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                symbol(Modifier.weight(1f))
+                percent()
+            }
         }
         Text(row.ticker.company, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(6.dp))

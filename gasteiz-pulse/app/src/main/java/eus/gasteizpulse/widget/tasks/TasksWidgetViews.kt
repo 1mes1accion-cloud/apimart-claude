@@ -25,6 +25,7 @@ import androidx.glance.layout.Box
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
+import androidx.glance.layout.fillMaxHeight
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.fillMaxWidth
 import androidx.glance.layout.height
@@ -44,6 +45,7 @@ import eus.gasteizpulse.domain.tasks.Task
 import eus.gasteizpulse.render.ProgressRing
 import eus.gasteizpulse.ui.quickadd.QuickAddActivity
 import eus.gasteizpulse.widget.ui.Text
+import eus.gasteizpulse.widget.ui.TextScale
 import eus.gasteizpulse.widget.ui.ThemedCard
 import eus.gasteizpulse.widget.ui.WidgetTheme
 import eus.gasteizpulse.widget.ui.openIntent
@@ -53,6 +55,8 @@ import kotlin.math.roundToInt
 
 /** Medidas del módulo, compartidas con el cálculo de cuántas filas caben. */
 private const val HEADER = 32f
+private const val RING = 22f
+private const val RING_GAP = 8f
 private const val ROW = 30f
 private const val MORE_LINE = 14f
 
@@ -65,6 +69,20 @@ fun priorityColor(priority: Priority, theme: WidgetTheme): Color = when (priorit
     Priority.MEDIUM -> theme.warning
     Priority.LOW -> theme.accent
     Priority.NONE -> theme.muted.copy(alpha = 0.35f)
+}
+
+/** Ancho que queda para el texto de la cabecera: la tarjeta menos márgenes, aro, hueco y botón "+". */
+private fun headerTextRoom(cardSize: DpSize, theme: WidgetTheme): Float =
+    cardSize.width.value - theme.insetH * 2 - RING - RING_GAP - HEADER
+
+/**
+ * "2 de 7 hechas hoy" si cabe, y si no una versión más corta ("2/7 hechas", "2/7"). El ancho se estima con el de
+ * la fuente elegida (las monoespaciadas son más anchas) y se compara con lo que queda en la cabecera.
+ */
+internal fun progressLabel(done: Int, total: Int, room: Float, charEm: Float = 0.45f): String {
+    val options = listOf("$done de $total hechas hoy", "$done/$total hechas", "$done/$total")
+    // 10 sp es el tamaño del subtítulo; charEm es el ancho medio de un carácter, en em.
+    return options.firstOrNull { it.length * charEm * 10f <= room } ?: options.last()
 }
 
 /**
@@ -116,20 +134,24 @@ fun TasksCard(
                 Image(
                     provider = ImageProvider(ring),
                     contentDescription = null,
-                    modifier = GlanceModifier.size(22.dp),
+                    modifier = GlanceModifier.size(RING.dp),
                 )
-                Spacer(GlanceModifier.width(8.dp))
+                Spacer(GlanceModifier.width(RING_GAP.dp))
                 Column {
                     Text(
                         text = data.title,
                         maxLines = 1,
                         style = TextStyle(color = ColorProvider(theme.onBackground), fontSize = 12.sp, fontWeight = FontWeight.Bold),
                     )
-                    Text(
-                        text = "${data.progress.done} de ${data.progress.total} hechas hoy",
-                        maxLines = 1,
-                        style = TextStyle(color = ColorProvider(theme.muted), fontSize = 10.sp),
-                    )
+                    // Con letra grande no caben dos líneas en la cabecera: se queda la principal (el aro y la
+                    // descripción para lectores de pantalla siguen diciendo cuántas van).
+                    if (TextScale.roomy(context)) {
+                        Text(
+                            text = progressLabel(data.progress.done, data.progress.total, headerTextRoom(cardSize, theme), theme.charEm * 0.95f),
+                            maxLines = 1,
+                            style = TextStyle(color = ColorProvider(theme.muted), fontSize = 10.sp),
+                        )
+                    }
                 }
             }
             AddButton(context, data, theme)
@@ -144,7 +166,7 @@ fun TasksCard(
         if (hidden > 0 && moreFits) {
             Text(
                 text = "+$hidden más",
-                modifier = GlanceModifier.padding(start = 28.dp, top = 2.dp).clickable(openTasks),
+                modifier = GlanceModifier.padding(start = 28.dp, top = 2.dp),
                 style = TextStyle(color = ColorProvider(theme.muted), fontSize = 10.sp),
             )
         }
@@ -164,19 +186,26 @@ private fun AddButton(context: Context, data: TasksWidgetData, theme: WidgetThem
     val intent = Intent(context, QuickAddActivity::class.java)
         .putExtra(QuickAddActivity.EXTRA_LIST_ID, data.listId ?: -1L)
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+    // El blanco táctil (32 dp, toda la altura de la cabecera) es algo mayor que el botón que se ve (28 dp).
     Box(
         modifier = GlanceModifier
-            .size(28.dp)
-            .cornerRadius(theme.buttonRadius.coerceAtMost(14f).dp)
-            .background(theme.accent.copy(alpha = 0.22f))
+            .size(HEADER.dp)
             .clickable(actionStartActivity(intent))
             .semantics { contentDescription = "Añadir tarea" },
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = "+",
-            style = TextStyle(color = ColorProvider(theme.accent), fontSize = 18.sp, fontWeight = FontWeight.Bold),
-        )
+        Box(
+            modifier = GlanceModifier
+                .size(28.dp)
+                .cornerRadius(theme.buttonRadius.coerceAtMost(14f).dp)
+                .background(theme.accent.copy(alpha = WidgetTheme.TINT)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                text = "+",
+                style = TextStyle(color = ColorProvider(theme.accent), fontSize = 18.sp, fontWeight = FontWeight.Bold),
+            )
+        }
     }
 }
 
@@ -185,6 +214,13 @@ private fun TaskRow(task: Task, checked: Boolean, data: TasksWidgetData, theme: 
     val due = DueLabel.of(task.dueDate, data.today)
     // Tocar el texto hace lo mismo que la casilla: es un blanco más grande para el dedo.
     val toggle = actionRunCallback<ToggleTaskAction>(actionParametersOf(TaskIdKey to task.id, TargetCheckedKey to !checked))
+    // Lo que dice un lector de pantalla de la tarea: título, prioridad, fecha y estado.
+    val spoken = buildString {
+        append(task.title)
+        if (task.priority != Priority.NONE) append(", prioridad ${task.priority.label.lowercase()}")
+        due?.let { append(", ${it.text}") }
+        append(if (checked) ". Hecha" else ". Pendiente")
+    }
     Row(
         modifier = GlanceModifier.fillMaxWidth().height((ROW * theme.metrics.rows).dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -204,25 +240,28 @@ private fun TaskRow(task: Task, checked: Boolean, data: TasksWidgetData, theme: 
                 checkedColor = ColorProvider(theme.positive),
                 uncheckedColor = ColorProvider(theme.muted),
             ),
-            modifier = GlanceModifier.semantics {
-                contentDescription = buildString {
-                    append(task.title)
-                    if (task.priority != Priority.NONE) append(", prioridad ${task.priority.label.lowercase()}")
-                    due?.let { append(", ${it.text}") }
-                    append(if (checked) ". Hecha" else ". Pendiente")
-                }
-            },
+            modifier = GlanceModifier.semantics { contentDescription = spoken },
         )
-        Text(
-            text = task.display,
-            maxLines = 1,
-            style = TextStyle(
-                color = ColorProvider(if (checked) theme.muted else theme.onBackground),
-                fontSize = 12.sp,
-                textDecoration = if (checked) TextDecoration.LineThrough else TextDecoration.None,
-            ),
-            modifier = GlanceModifier.defaultWeight().clickable(toggle),
-        )
+        // El texto también marca la tarea y ocupa toda la altura de la fila: es el blanco grande para el dedo y
+        // lo que lee un lector de pantalla ("… Toca para marcar como hecha"), porque la casilla sola es pequeña.
+        Box(
+            modifier = GlanceModifier
+                .defaultWeight()
+                .fillMaxHeight()
+                .clickable(toggle)
+                .semantics { contentDescription = "$spoken. ${if (checked) "Toca para marcarla como pendiente" else "Toca para marcarla como hecha"}" },
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            Text(
+                text = task.display,
+                maxLines = 1,
+                style = TextStyle(
+                    color = ColorProvider(if (checked) theme.muted else theme.onBackground),
+                    fontSize = 12.sp,
+                    textDecoration = if (checked) TextDecoration.LineThrough else TextDecoration.None,
+                ),
+            )
+        }
         if (due != null && !checked) {
             Text(
                 text = due.text,

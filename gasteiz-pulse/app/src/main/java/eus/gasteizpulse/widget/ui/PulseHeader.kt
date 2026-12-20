@@ -10,7 +10,9 @@ import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
+import androidx.glance.layout.fillMaxHeight
 import androidx.glance.layout.fillMaxWidth
+import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.width
 import androidx.glance.semantics.contentDescription
@@ -38,13 +40,17 @@ fun PulseHeader(
     theme: WidgetTheme,
     compact: Boolean = false,
 ) {
+    // Los dos blancos táctiles (cambiar de vista y actualizar) ocupan toda la altura de la franja: un dedo
+    // acierta aunque el texto mida solo 15 dp. El relleno va dentro de cada blanco, no fuera.
     Row(
-        modifier = GlanceModifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+        modifier = GlanceModifier.fillMaxWidth().height(HEIGHT.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Row(
             modifier = GlanceModifier
                 .defaultWeight()
+                .fillMaxHeight()
+                .padding(start = 12.dp)
                 .clickable(actionRunCallback<CycleViewAction>())
                 .semantics { contentDescription = "$title. Vista ${viewIndex + 1} de $viewCount. Toca para cambiar de vista" },
             verticalAlignment = Alignment.CenterVertically,
@@ -68,9 +74,11 @@ fun PulseHeader(
         }
         Box(
             modifier = GlanceModifier
+                .fillMaxHeight()
+                .padding(start = 8.dp, end = 12.dp)
                 .clickable(actionRunCallback<RefreshAction>())
-                .padding(start = 8.dp)
                 .semantics { contentDescription = "Actualizar ahora. $refreshLabel" },
+            contentAlignment = Alignment.CenterEnd,
         ) {
             Text(
                 text = "⟳ $refreshLabel",
@@ -80,3 +88,7 @@ fun PulseHeader(
         }
     }
 }
+
+/** Alto de la cabecera (dp). Los módulos reservan este alto al repartir el espacio. */
+const val HEADER_HEIGHT = 34f
+private const val HEIGHT = HEADER_HEIGHT

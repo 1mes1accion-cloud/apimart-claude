@@ -27,7 +27,8 @@ object WidgetSnapshot {
         widget: GlanceAppWidget,
         size: DpSize,
         name: String,
-        wallpaper: Int = Color.rgb(54, 72, 92),
+        wallpaper: Int? = Color.rgb(54, 72, 92),
+        cornerDp: Float = 24f,
     ): File {
         val density = context.resources.displayMetrics.density
         val width = (size.width.value * density).roundToInt()
@@ -45,10 +46,11 @@ object WidgetSnapshot {
 
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
-        canvas.drawColor(wallpaper)
+        // Sin fondo (null) el PNG queda transparente fuera de las esquinas: así se hacen imágenes sueltas del widget.
+        if (wallpaper != null) canvas.drawColor(wallpaper)
         // El launcher recorta el widget con esquinas redondeadas; el dibujo por software no,
         // así que se imita aquí para que la vista previa se parezca a la realidad.
-        val radius = 24f * density
+        val radius = cornerDp * density
         canvas.clipPath(Path().apply {
             addRoundRect(RectF(0f, 0f, width.toFloat(), height.toFloat()), radius, radius, Path.Direction.CW)
         })

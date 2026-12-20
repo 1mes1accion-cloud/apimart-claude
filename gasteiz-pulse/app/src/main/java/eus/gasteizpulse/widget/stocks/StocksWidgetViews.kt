@@ -40,19 +40,24 @@ import eus.gasteizpulse.domain.stocks.StockFormat
 import eus.gasteizpulse.render.Sparkline
 import eus.gasteizpulse.ui.MainActivity
 import eus.gasteizpulse.widget.ui.Text
+import eus.gasteizpulse.widget.ui.TextScale
 import eus.gasteizpulse.widget.ui.ThemedCard
 import eus.gasteizpulse.widget.ui.WidgetTheme
 import eus.gasteizpulse.widget.ui.openIntent
 import kotlin.math.floor
+import kotlin.math.max
 import kotlin.math.roundToInt
 
 /** Texto legal obligatorio del módulo. */
 const val STOCKS_DISCLAIMER = "Datos con posible retraso · no es asesoramiento financiero"
 
+/** Versión corta para cuando la letra (grande o ancha) no deja sitio a la completa; el lector de pantalla lee siempre la completa. */
+private const val STOCKS_DISCLAIMER_SHORT = "No es asesoramiento financiero"
+
 /** Medidas del módulo (dp), compartidas con el cálculo de cuántas filas caben. */
 private object StockSlots {
     /** Margen exterior de la tarjeta (el [Box] que la envuelve; cardSize ya lo descuenta). */
-    const val HEADER = 22f
+    const val HEADER = 24f
     const val HEADER_NARROW = 18f
     const val ROW_COMPACT = 17f
     const val ROW = 26f
@@ -65,7 +70,9 @@ private object StockSlots {
     const val SYMBOL = 50f
     const val PRICE = 70f
     const val PERCENT = 62f
-    const val PERCENT_COMPACT = 46f
+    /** Ancho del "+0,13 %" de una fila compacta (a 10 sp, escala 1) y holgura que se le suma; solo lo primero crece con la letra. */
+    const val PERCENT_COMPACT_TEXT = 36f
+    const val PERCENT_COMPACT_SLACK = 10f
     const val GAP = 6f
 
     /** A partir de este ancho de tarjeta cabe la sparkline. */
@@ -84,12 +91,21 @@ private object StockSlots {
  */
 private enum class StockLayout { ROOMY, LIST, GRID, COMPACT }
 
+/**
+ * Cuánto hay que ensanchar las columnas de cifras (símbolo, precio, %): crecen con la letra grande del sistema
+ * (hasta el tope del widget) y con la anchura de la fuente elegida; nunca se estrechan.
+ */
+private fun columnScale(context: Context, theme: WidgetTheme): Float =
+    max(1f, TextScale.effective(context) * theme.glyphWidth)
+
 private data class StockMetrics(
     val layout: StockLayout,
     val rowHeight: Float,
     /** Filas que se pintan (en [StockLayout.GRID], valores). */
     val visible: Int,
     val innerWidth: Float,
+    /** Factor de ensanche de las columnas de cifras ([columnScale]). */
+    val k: Float = 1f,
 )
 
 private fun metrics(cardSize: DpSize, rows: Int, wide: Boolean, theme: WidgetTheme): StockMetrics {
@@ -138,7 +154,7 @@ fun StocksCard(
     modifier: GlanceModifier = GlanceModifier,
 ) {
     val wide = cardSize.width.value >= StockSlots.WIDE
-    val m = metrics(cardSize, data.rows.size, wide, theme)
+    val m = metrics(cardSize, data.rows.size, wide, theme).copy(k = columnScale(context, theme))
     val openStocks = actionStartActivity(openIntent(context, PulseModule.STOCKS))
 
     ThemedCard(theme, PulseModule.STOCKS, modifier) {
@@ -161,12 +177,12 @@ fun StocksCard(
                         pair.forEachIndexed { i, row ->
                             if (i > 0) Spacer(GlanceModifier.width((StockSlots.GAP * 2).dp))
                             val cell = (m.innerWidth - StockSlots.GAP * 2) / 2
-                            CompactRow(context, row, theme, m.rowHeight, cell, GlanceModifier.defaultWeight())
+                            CompactRow(context, row, theme, m.rowHeight, cell, m.k, GlanceModifier.defaultWeight())
                         }
                     }
                 }
                 m.layout == StockLayout.COMPACT -> data.rows.take(m.visible).forEach { row ->
-                    CompactRow(context, row, theme, m.rowHeight, m.innerWidth, GlanceModifier.fillMaxWidth())
+                    CompactRow(context, row, theme, m.rowHeight, m.innerWidth, m.k, GlanceModifier.fillMaxWidth())
                 }
                 else -> data.rows.forEach { row ->
                     StockRow(context, row, theme, m)
@@ -174,10 +190,10 @@ fun StocksCard(
             }
         }
         Text(
-            text = STOCKS_DISCLAIMER,
+            text = if (m.k > 1f) STOCKS_DISCLAIMER_SHORT else STOCKS_DISCLAIMER,
             maxLines = 2,
-            modifier = GlanceModifier.fillMaxWidth(),
-            style = TextStyle(color = ColorProvider(theme.muted.copy(alpha = 0.85f)), fontSize = 8.sp),
+            modifier = GlanceModifier.fillMaxWidth().semantics { contentDescription = STOCKS_DISCLAIMER },
+            style = TextStyle(color = ColorProvider(theme.muted), fontSize = 8.sp),
         )
     }
 }
@@ -233,7 +249,7 @@ private fun StockRow(context: Context, row: StockRowData, theme: WidgetTheme, m:
             .semantics { contentDescription = describe(row) },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(modifier = GlanceModifier.width(StockSlots.SYMBOL.dp)) {
+        Column(modifier = GlanceModifier.width((StockSlots.SYMBOL * m.k).dp)) {
             Text(
                 text = row.ticker.symbol,
                 maxLines = 1,
@@ -252,10 +268,10 @@ private fun StockRow(context: Context, row: StockRowData, theme: WidgetTheme, m:
             }
         }
         // La sparkline se queda con lo que sobra: símbolo, precio, hueco y píldora tienen ancho fijo.
-        val sparkWidth = m.innerWidth - StockSlots.SYMBOL - StockSlots.PRICE - StockSlots.PERCENT - StockSlots.GAP * 2
+        val sparkWidth = m.innerWidth - (StockSlots.SYMBOL + StockSlots.PRICE + StockSlots.PERCENT) * m.k - StockSlots.GAP * 2
         val sparkHeight = rowHeight - if (big) 14f else 8f
         SparklineImage(context, row, color, theme, sparkWidth, sparkHeight, GlanceModifier.defaultWeight())
-        Column(modifier = GlanceModifier.width(StockSlots.PRICE.dp).padding(start = StockSlots.GAP.dp), horizontalAlignment = Alignment.End) {
+        Column(modifier = GlanceModifier.width((StockSlots.PRICE * m.k).dp).padding(start = StockSlots.GAP.dp), horizontalAlignment = Alignment.End) {
             Text(
                 text = quote?.let { StockFormat.price(it.price) } ?: "—",
                 maxLines = 1,
@@ -277,10 +293,10 @@ private fun StockRow(context: Context, row: StockRowData, theme: WidgetTheme, m:
         Spacer(GlanceModifier.width(StockSlots.GAP.dp))
         Box(
             modifier = GlanceModifier
-                .width((StockSlots.PERCENT - StockSlots.GAP).dp)
+                .width((StockSlots.PERCENT * m.k - StockSlots.GAP).dp)
                 .height((if (big) 22 else 18).dp)
                 .cornerRadius(theme.chipRadius.coerceAtMost(9f).dp)
-                .background(color.copy(alpha = 0.18f)),
+                .background(color.copy(alpha = WidgetTheme.TINT)),
             contentAlignment = Alignment.Center,
         ) {
             Text(
@@ -306,11 +322,12 @@ private fun CompactRow(
     theme: WidgetTheme,
     height: Float,
     width: Float,
+    k: Float,
     modifier: GlanceModifier,
 ) {
     val quote = row.quote
     val color = changeColor(quote?.change, theme)
-    val price = quote?.let { if (width >= StockSlots.CURRENCY) StockFormat.price(it.price) else StockFormat.amount(it.price) }
+    val price = quote?.let { if (width >= StockSlots.CURRENCY * k) StockFormat.price(it.price) else StockFormat.amount(it.price) }
     Row(
         modifier = modifier
             .height(height.dp)
@@ -321,7 +338,7 @@ private fun CompactRow(
         Text(
             text = row.ticker.symbol,
             maxLines = 1,
-            modifier = GlanceModifier.defaultWeight(),
+            modifier = GlanceModifier.defaultWeight().padding(end = 4.dp),
             style = TextStyle(color = ColorProvider(theme.onBackground), fontSize = 11.sp, fontWeight = FontWeight.Bold),
         )
         Text(
@@ -332,7 +349,7 @@ private fun CompactRow(
         Text(
             text = quote?.let { StockFormat.percent(it.changePercent) } ?: "",
             maxLines = 1,
-            modifier = GlanceModifier.width(StockSlots.PERCENT_COMPACT.dp),
+            modifier = GlanceModifier.width((StockSlots.PERCENT_COMPACT_TEXT * k + StockSlots.PERCENT_COMPACT_SLACK).dp),
             style = TextStyle(
                 color = ColorProvider(color),
                 fontSize = 10.sp,

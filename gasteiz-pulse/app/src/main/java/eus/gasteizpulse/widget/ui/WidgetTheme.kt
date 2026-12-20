@@ -126,6 +126,9 @@ data class WidgetTheme(
             WidgetFont.JETBRAINS_MONO -> 0.62f
         }
 
+    /** Cuánto más (o menos) ancha es la familia elegida que la sans de sistema, con la que se dimensionaron las columnas. */
+    val glyphWidth: Float get() = charEm / 0.52f
+
     /** Tipografía de cartel (imágenes): la fuente incluida que corresponde. */
     val displayFont: DisplayFont
         get() = when (font) {
@@ -143,6 +146,15 @@ data class WidgetTheme(
 
         /** Aire mínimo entre el último aro y el contenido. */
         const val MIN_INNER = 3f
+
+        /**
+         * Opacidad del tinte de botones y etiquetas (el color del texto a poca opacidad sobre la tarjeta).
+         * Es baja a propósito: un tinte fuerte le quita contraste al texto que lleva encima.
+         */
+        const val TINT = 0.14f
+
+        /** Lo mismo para un botón desactivado. */
+        const val TINT_OFF = 0.06f
     }
 }
 
@@ -172,7 +184,7 @@ object WidgetThemes {
     private val Fog = Base(
         isLight = false,
         background = Color(0xFF1B2430),
-        surface = Color(0x33FFFFFF),
+        surface = Color(0x1FFFFFFF),
         onBackground = Color(0xFFEFF3F7),
         muted = Color(0xFF9FB0C2),
         accent = Color(0xFF8EC9FF),
@@ -258,12 +270,30 @@ object WidgetThemes {
     }
 
     private fun build(base: Base, s: ThemeSettings): WidgetTheme {
-        // El acento elegido se aclara u oscurece lo justo para leerse sobre todas las superficies del tema.
-        val accent = s.accent?.let { picked ->
-            val surfaces = listOf(opaque(base.background)) + base.tints.map(::opaque) +
-                opaque(composite(base.surface, base.background))
-            Color(surfaces.fold(picked) { color, bg -> Contrast.ensure(color, bg.toArgb(), Contrast.UI) })
-        } ?: base.accent
+        val root = opaque(base.background)
+        // Superficie real de la tarjeta de cada módulo: su relleno (a veces translúcido) sobre el fondo.
+        val cards = PulseModule.entries.map { module ->
+            val fill = if (base.tints.isEmpty()) base.surface else base.tints[module.ordinal % base.tints.size]
+            opaque(composite(fill, root))
+        }
+        val flat = listOf(root) + cards
+
+        // Legibilidad garantizada: cada color de texto se aclara u oscurece lo justo (sin perder el tono) para
+        // alcanzar 4,5:1 sobre el fondo, sobre todas las tarjetas y sobre su propio tinte de botón o etiqueta.
+        // Los temas están afinados para que esto casi nunca haga falta; es la red de seguridad para un acento
+        // propio o para los colores dinámicos de Material You, que no se conocen de antemano.
+        fun legible(color: Color): Color {
+            var current = color.copy(alpha = 1f)
+            repeat(6) {
+                val tinted = cards.map { composite(current.copy(alpha = WidgetTheme.TINT), it) }
+                val next = (flat + tinted).fold(current) { acc, bg -> Color(Contrast.ensure(acc.toArgb(), bg.toArgb(), Contrast.TEXT)) }
+                if (next == current) return current.copy(alpha = color.alpha)
+                current = next
+            }
+            return current.copy(alpha = color.alpha)
+        }
+
+        val accent = legible(s.accent?.let { Color(it) } ?: base.accent)
         return WidgetTheme(
             preset = s.preset,
             isLight = base.isLight,
@@ -271,12 +301,12 @@ object WidgetThemes {
             grain = base.grain,
             surface = base.surface,
             surfaceTints = base.tints,
-            onBackground = base.onBackground,
-            muted = base.muted,
+            onBackground = legible(base.onBackground),
+            muted = legible(base.muted),
             accent = accent,
-            positive = base.positive,
-            negative = base.negative,
-            warning = base.warning,
+            positive = legible(base.positive),
+            negative = legible(base.negative),
+            warning = legible(base.warning),
             borders = rings(base, s).map { CardBorder(it.width, (it.color ?: accent).copy(alpha = it.alpha * (it.color?.alpha ?: 1f))) },
             hardShadow = base.hardShadow,
             cornerRadius = s.cornerRadius.toFloat(),

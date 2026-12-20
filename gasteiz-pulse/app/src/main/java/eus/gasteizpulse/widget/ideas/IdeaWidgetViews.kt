@@ -31,6 +31,7 @@ import eus.gasteizpulse.data.settings.PulseModule
 import eus.gasteizpulse.domain.ideas.BusinessIdea
 import eus.gasteizpulse.domain.ideas.Difficulty
 import eus.gasteizpulse.widget.ui.Text
+import eus.gasteizpulse.widget.ui.TextScale
 import eus.gasteizpulse.widget.ui.ThemedCard
 import eus.gasteizpulse.widget.ui.WidgetTheme
 import eus.gasteizpulse.widget.ui.openIntent
@@ -40,7 +41,7 @@ import kotlin.math.min
 
 /** Medidas del módulo (dp) para decidir qué secciones caben. */
 private object IdeaSlots {
-    const val HEADER = 20f
+    const val HEADER = 24f
     const val ACTIONS = 28f
     const val GAP = 4f
     const val WIDE = 220f
@@ -155,7 +156,7 @@ fun IdeaCard(
     val wide = cardSize.width.value >= IdeaSlots.WIDE
     val openIdeas = actionStartActivity(openIntent(context, PulseModule.IDEA))
     val idea = data.daily?.idea
-    val plan = planIdea(cardSize, wide, idea, context.resources.configuration.fontScale, theme.insetH, theme.insetV, theme.charEm)
+    val plan = planIdea(cardSize, wide, idea, TextScale.effective(context), theme.insetH, theme.insetV, theme.charEm)
 
     ThemedCard(theme, PulseModule.IDEA, modifier) {
         Header(data, theme, wide, GlanceModifier.clickable(openIdeas))
@@ -216,7 +217,7 @@ private fun Header(data: IdeaWidgetData, theme: WidgetTheme, wide: Boolean, modi
             Box(
                 modifier = GlanceModifier
                     .cornerRadius(theme.chipRadius.coerceAtMost(9f).dp)
-                    .background(color.copy(alpha = 0.18f))
+                    .background(color.copy(alpha = WidgetTheme.TINT))
                     .padding(horizontal = 6.dp, vertical = 1.dp)
                     .semantics { contentDescription = "Dificultad ${level.label.lowercase()}" },
             ) {
@@ -311,7 +312,7 @@ private fun ActionButton(
     var box = modifier
         .height(IdeaSlots.ACTIONS.dp)
         .cornerRadius(min(theme.buttonRadius, 14f).dp)
-        .background(color.copy(alpha = if (enabled) 0.2f else 0.08f))
+        .background(color.copy(alpha = if (enabled) WidgetTheme.TINT else WidgetTheme.TINT_OFF))
         .semantics { contentDescription = description }
     if (enabled) box = box.clickable(onClick)
     Box(modifier = box, contentAlignment = Alignment.Center) {
