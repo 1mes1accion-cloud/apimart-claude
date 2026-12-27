@@ -83,19 +83,31 @@ def fuente(t, nombre="PressStart2P"):
     return ImageFont.truetype(f"{AQUI}/fuentes/{nombre}.ttf", t)
 
 
+def rayos_bg(w, h, cx, cy, a, b, n=12, giro=0.0, alcance=None):
+    """Rayos de sol tramados desde (cx, cy)."""
+    yy, xx = np.mgrid[:h, :w]
+    m = (np.floor((np.arctan2(yy - cy, xx - cx) + giro) / (math.pi / n)) % 2) == 0
+    im = np.where(m[..., None], np.array(C[a]), np.array(C[b])).astype(np.uint8)
+    by = np.tile(BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w]
+    im[np.hypot(yy - cy, xx - cx) / (alcance or max(w, h)) > by + .35] = C["ink"]
+    return Image.fromarray(im)
+
+
 def ancho(s, t=8):
     return int(fuente(t).getlength(s))
 
 
 def texto(im, x, y, s, t=8, col="white", borde="ink", centro=False, sombra=None):
     c = capa(ancho(s, t) + 4, t + 8)
-    d, u, base = lapiz(c), t // 8, s.translate(str.maketrans("ÁÉÍÓÚ", "AEIOU"))
+    d, u, base = lapiz(c), t // 8, s.translate(str.maketrans("ÁÉÍÓÚÑ", "AEIOUN"))
     d.text((1, 4), base, font=fuente(t), fill=C[col])
     for k, ch in enumerate(s):  # la fuente encoge las mayúsculas con tilde: se dibuja aparte
         if ch in "ÁÉÍÓÚ":
             ax = 1 + k * t + 3 * u
             d.rectangle((ax + u, 4 - 3 * u, ax + 2 * u - 1 + u, 4 - 2 * u - 1), fill=C[col])
             d.rectangle((ax, 4 - 2 * u, ax + 2 * u - 1, 4 - u - 1), fill=C[col])
+        elif ch == "Ñ":
+            d.rectangle((1 + k * t + u, 4 - 2 * u, 1 + k * t + 5 * u - 1, 4 - u - 1), fill=C[col])
     y -= 2
     if borde:
         c = contorno(c, borde)
@@ -210,6 +222,11 @@ def torre(alto=190, claro="tan", medio="brown", oscuro="choco"):
 
 
 def cartel(txt="SE VENDE", t=16):
+    if t == 8:
+        w = ancho(txt) + 14; c = capa(w + 2, 32); d = lapiz(c)
+        for x in (8, w - 8): d.line((x, 0, x, 12), fill=C["sand"])
+        d.rectangle((1, 11, w, 30), fill=C["tan"]); d.rectangle((3, 13, w - 2, 28), fill=C["cream"]); d.text((9, 17), txt, font=fuente(8), fill=C["red"])
+        return contorno(c)
     w = ancho(txt, t) + 18
     c = capa(w + 2, t + 40)
     d = lapiz(c)
@@ -228,8 +245,9 @@ def busto(quien="lustig", boca=0.0, parpado=False, mira=0, gesto="normal", rubor
     im = capa(120, 140)
     d = lapiz(im)
     p = lambda pts, c: d.polygon(pts, fill=C[c])
-    L = quien == "lustig"
-    saco, saco2, luzs = ("coal", "ink", "slate") if L else ("green", "pine", "mint")
+    anf = quien == "anfitrion"          # el presentador del canal
+    L = quien == "lustig" or anf
+    saco, saco2, luzs = ("navy", "ink", "blue") if anf else ("coal", "ink", "slate") if L else ("green", "pine", "mint")
     # hombros y traje
     p([(4, 140), (9, 112), (20, 103), (44, 94), (76, 94), (100, 103), (111, 112), (116, 140)], saco)
     p([(78, 96), (100, 103), (111, 112), (116, 140), (92, 140)], saco2)
@@ -240,7 +258,10 @@ def busto(quien="lustig", boca=0.0, parpado=False, mira=0, gesto="normal", rubor
     p([(76, 93), (84, 108), (74, 114), (78, 120), (65, 140), (61, 140)], saco2)
     d.line([(44, 93), (36, 108), (46, 114), (42, 120), (55, 140)], fill=C["ink"])
     d.line([(76, 93), (84, 108), (74, 114), (78, 120), (65, 140)], fill=C["ink"])
-    if L:
+    if anf:
+        p([(47, 97), (59, 103), (47, 110)], "gold"); p([(73, 97), (61, 103), (73, 110)], "sand"); d.rectangle((57, 100, 63, 106), fill=C["tan"])
+        d.point([(60, 116), (60, 125), (60, 134)], fill=C["slate"]); p([(88, 114), (97, 111), (98, 118), (91, 120)], "red")
+    elif L:
         p([(56, 102), (64, 102), (62, 109), (66, 130), (60, 138), (54, 130), (58, 109)], "red")
         p([(61, 102), (64, 102), (62, 109), (66, 130), (60, 138)], "wine")
         p([(88, 114), (97, 111), (98, 118), (91, 120)], "cream")
@@ -271,11 +292,14 @@ def busto(quien="lustig", boca=0.0, parpado=False, mira=0, gesto="normal", rubor
     d.rectangle((x0 + 5, 38, x1 - 5, 44), fill=C["skin3"]); d.line((x0 + 5, 45, x1 - 5, 45), fill=C["skin2"])
     # ojos
     ey = 57
+    if anf:
+        p([(37, 50), (56, 50), (60, 53), (64, 50), (83, 50), (81, 62), (72, 66), (64, 62), (60, 60), (56, 62), (48, 66), (39, 62)], "ink")
+        d.line([(39, 51), (55, 51)], fill=C["slate"])
     for s, ex in ((-1, 50), (1, 70)):
         if parpado is True or (parpado == "guiño" and s == 1):
             d.line((ex - 4, ey + 1, ex + 4, ey + 1), fill=C["ink"]); d.line((ex - 3, ey + 2, ex + 3, ey + 2), fill=C["skin3"])
         else:
-            hh = 4 if gesto == "susto" else 2
+            hh = 4 if gesto == "susto" else 3 if anf else 2
             d.rectangle((ex - 4, ey - hh + 1, ex + 4, ey + 2 + (hh > 2)), fill=C["white"])
             d.line((ex - 4, ey - hh, ex + 4, ey - hh), fill=C["ink"])
             px = ex + mira * 2
@@ -306,12 +330,18 @@ def busto(quien="lustig", boca=0.0, parpado=False, mira=0, gesto="normal", rubor
         d.line((54, my, 66, my), fill=C["wine"])
     if L:
         p([(60, 74), (50, 77), (47, 75), (54, 73)], "ink"); p([(60, 74), (70, 77), (73, 75), (66, 73)], "ink")
-        d.line([(74, 66), (77, 74)], fill=C["skin3"])          # cicatriz
+        if not anf: d.line([(74, 66), (77, 74)], fill=C["skin3"])          # cicatriz
     else:
         p([(60, 73), (48, 74), (40, 82), (37, 79), (41, 85), (52, 83), (60, 79), (68, 83), (79, 85), (83, 79), (80, 82), (72, 74)], "brown")
         d.line([(47, 77), (56, 75)], fill=C["tan"])
     # sombrero
-    if L:
+    if anf:
+        p([(39, 36), (41, 14), (48, 8), (58, 12), (72, 7), (79, 14), (81, 36)], "red"); p([(70, 8), (79, 14), (81, 36), (72, 36)], "wine")
+        d.line([(42, 15), (49, 9), (57, 13)], fill=C["blush"]); d.line([(56, 12), (59, 22)], fill=C["wine"])
+        p([(39, 27), (81, 27), (82, 36), (38, 36)], "gold"); p([(72, 27), (81, 27), (82, 36), (72, 36)], "sand")
+        p([(18, 40), (26, 34), (94, 34), (103, 38), (96, 42), (60, 44), (24, 43)], "red"); p([(78, 34), (94, 34), (103, 38), (96, 42), (74, 43)], "wine")
+        d.line([(20, 39), (27, 35), (74, 35)], fill=C["blush"])
+    elif L:
         p([(39, 36), (41, 14), (48, 8), (58, 12), (72, 7), (79, 14), (81, 36)], "slate"); p([(70, 8), (79, 14), (81, 36), (72, 36)], "coal")
         d.line([(42, 15), (49, 9), (57, 13)], fill=C["grey"]); d.line([(56, 12), (59, 22)], fill=C["coal"])
         p([(39, 28), (81, 28), (82, 36), (38, 36)], "ink"); d.line((40, 29, 68, 29), fill=C["wine"])

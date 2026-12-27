@@ -1,8 +1,12 @@
-# Canal de timos históricos en pixel art
+# Historia de un Timo (@HistoriaDeUnTimo)
+
+Canal de timos históricos en pixel art. Voz del narrador: `em_santa` (voz A).
 
 Vídeos horizontales generados solo con código (sin créditos ni marcas de agua). De cada vídeo largo salen 2 o 3 Shorts.
 
 - `TEMAS.md`: listado de episodios y su estado.
+- `episodios/`: guiones con sus fuentes.
+- `marca/`: logo y cabecera (se regeneran con `marca.py`).
 - `pixel.py`: motor gráfico, personajes y objetos reutilizables.
 - `sonido.py`: voz, música y efectos.
 - `guion_eiffel.py` y `clip_eiffel.py`: clip de prueba de la Torre Eiffel.

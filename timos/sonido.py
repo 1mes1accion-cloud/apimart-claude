@@ -6,7 +6,7 @@ SR = 24000
 rng = np.random.default_rng(7)
 
 
-def voces(frases, dir_modelo, voz="em_alex", vel=1.0):
+def voces(frases, dir_modelo, voz="em_santa", vel=1.0):
     from kokoro_onnx import Kokoro
     k = Kokoro(f"{dir_modelo}/m.onnx", f"{dir_modelo}/voices.bin")
     # voz: un nombre ("em_alex") o una mezcla ("em_alex:0.55+bm_george:0.45")

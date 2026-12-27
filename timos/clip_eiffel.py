@@ -1,5 +1,5 @@
 """Clip de prueba: Victor Lustig y la Torre Eiffel.
-Uso: KOKORO_DIR=/ruta/modelos [VOZ=em_santa] python clip_eiffel.py salida.mp4
+Uso: KOKORO_DIR=/ruta/modelos [VOZ=em_alex] python clip_eiffel.py salida.mp4
      python clip_eiffel.py --hoja hoja.png [t0 t1 n]   (hoja de fotogramas para revisar)
 """
 import hashlib, math, os, random, subprocess, sys
@@ -8,6 +8,7 @@ from multiprocessing import Pool
 import numpy as np
 from PIL import Image
 from pixel import *
+from clip_fondos import ampl, nube, tejados, torre_c
 from guion_eiffel import FRASES
 import sonido
 
@@ -15,7 +16,7 @@ FPS = 24
 TMP = os.environ.get("TIMOS_TMP", "/tmp/timos"); os.makedirs(TMP, exist_ok=True)
 
 # ---------- voz y tiempos ----------
-NARRADOR = os.environ.get("VOZ", "em_alex")
+NARRADOR = os.environ.get("VOZ", "em_santa")
 CACHE = f"{TMP}/voces-{hashlib.md5((NARRADOR + repr(FRASES)).encode()).hexdigest()[:8]}.npz"
 
 
@@ -51,32 +52,6 @@ def parpadeo(t, f=0): return (t + f) % 2.7 < .12
 
 # ---------- fondos ----------
 @lru_cache(None)
-def tejados(seed, w, h, base, cara, techo, luces, alt=(30, 60)):
-    r = random.Random(seed); im = capa(w, h); d = lapiz(im); x = -10
-    while x < w:
-        aw, ah = r.randint(26, 44), r.randint(*alt); y = h - ah
-        d.rectangle((x, y, x + aw, h), fill=C[cara])
-        d.polygon([(x - 1, y), (x + 4, y - 12), (x + aw - 4, y - 12), (x + aw + 1, y)], fill=C[techo])
-        for cx in range(x + 8, x + aw - 5, 13):
-            d.rectangle((cx, y - 18, cx + 3, y - 12), fill=C[techo])
-        for wy in range(y + 5, h - 4, 11):
-            for wx in range(x + 5, x + aw - 5, 9):
-                if r.random() < .55: d.rectangle((wx, wy, wx + 3, wy + 5), fill=C[luces if r.random() < .5 else techo])
-        x += aw + r.randint(-2, 2)
-    return im
-
-
-@lru_cache(None)
-def nube(seed, w, col):
-    r = random.Random(seed); im = capa(w, 26); d = lapiz(im)
-    for _ in range(9):
-        x, rw = r.randint(0, w - 34), r.randint(16, 34); y = r.randint(4, 14)
-        d.ellipse((x, y, x + rw, y + 11), fill=C[col])
-    d.rectangle((0, 20, w, 26), fill=(0, 0, 0, 0)); a = np.array(im); a[19:] = 0
-    return Image.fromarray(a)
-
-
-@lru_cache(None)
 def cielo(tipo):
     P = dict(ocaso=[(0, "navy"), (55, "dusk"), (110, "mag"), (155, "orange"), (195, "peach")], alba=[(0, "blue"), (50, "sky"), (105, "ice"), (150, "cream"), (190, "peach")],
              noche=[(0, "ink"), (60, "navy"), (130, "blue"), (190, "dusk")])[tipo]
@@ -100,14 +75,6 @@ def pajaros(im, t, col="ink"):
     for k in range(4):
         x, y = (t * 22 + k * 23 + 20) % (W + 60) - 30, 40 + k * 9 % 21 + 3 * math.sin(t * 2 + k); u = 2 if int(t * 7 + k) % 2 else -1
         d.line([(x - 4, y - u), (x, y), (x + 4, y - u)], fill=C[col])
-
-
-@lru_cache(None)
-def torre_c(h, claro="tan", medio="brown", osc="choco"): return contorno(ampl(torre(h, claro, medio, osc)))
-
-
-def ampl(im):
-    c = capa(im.width + 4, im.height + 4); c.alpha_composite(im, (2, 2)); return c
 
 
 def paris(t, tipo="ocaso", h=180, tx=192, cam=0.0, base=188):
