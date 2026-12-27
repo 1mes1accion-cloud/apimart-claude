@@ -885,7 +885,7 @@ def s_prestamo(t):
     n = 1 + int((t - g) * 9); pega(im, calendario("DÍA", str(min(60, n * 2)), 78), 260, 60); return im
 
 
-son(cuando(56, "cincuenta"), "moneda"); son(cuando(56, "cincuenta") + .3, "zas"); [son(cuando(56, "Los guardó") + k * .11, "papel", .5) for k in range(22)]; son(cuando(56, "sin tocarlos"), "cerrojo", 1.4)
+son(cuando(56, "cincuenta"), "moneda"); son(cuando(56, "cincuenta") + .3, "zas"); [son(cuando(56, "Los guardó") + k * .16, "papel", .22) for k in range(15)]; son(cuando(56, "sin tocarlos"), "cerrojo", 1.4)
 
 
 def s_devuelve(t):

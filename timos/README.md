@@ -8,25 +8,43 @@ Vídeos horizontales generados solo con código (sin créditos ni marcas de agua
 - `episodios/`: guiones con sus fuentes.
 - `narracion.py`: narra un guion con subtítulos para escucharlo antes de animarlo.
 - `marca/`: logo y cabecera (se regeneran con `marca.py`).
-- `pixel.py`: motor gráfico, personajes y objetos reutilizables.
-- `sonido.py`: voz, música y efectos.
+- `pixel.py`: motor gráfico, letras y personajes.
+- `fondos.py`: decorados animados (París, mar, tren, salón, mapa…).
+- `objetos.py`: objetos, carteles, sellos y movimientos.
+- `sonido.py`: voz, nueve piezas de música propias y efectos.
+- `montaje.py`: une guion, voz, escenas, subtítulos y sonido.
+- `ep01.py`: escenas del episodio 1.
 - `guion_eiffel.py` y `clip_eiffel.py`: clip de prueba de la Torre Eiffel.
 
-## Generar el clip
+## Instalar
 
 ```bash
-pip install kokoro-onnx soundfile pillow numpy scipy
+pip install kokoro-onnx soundfile pillow numpy scipy pyloudnorm
 ```
 
 ```bash
 mkdir -p ~/kokoro && B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0 && curl -L -o ~/kokoro/m.onnx $B/kokoro-v1.0.int8.onnx && curl -L -o ~/kokoro/voices.bin $B/voices-v1.0.bin
 ```
 
+Requiere `ffmpeg`.
+
+## Generar un episodio
+
+El vídeo se codifica por trozos (aquí 4, uno por núcleo) y luego se une con el sonido.
+
 ```bash
-KOKORO_DIR=~/kokoro python3 timos/clip_eiffel.py outputs/prueba-torre-eiffel.mp4
+export KOKORO_DIR=~/kokoro TIMOS_TMP=~/timos-tmp OMP_NUM_THREADS=1
 ```
 
-Requiere `ffmpeg`. Para revisar fotogramas sin renderizar: `python3 timos/clip_eiffel.py --hoja hoja.png`.
+```bash
+for k in 0 1 2 3; do python3 timos/ep01.py --video ~/timos-tmp/ep01 $k/4 & done; wait
+```
+
+```bash
+python3 timos/ep01.py --sonido ~/timos-tmp/ep01.wav && python3 timos/ep01.py --une ~/timos-tmp/ep01 ~/timos-tmp/ep01.wav outputs/episodio-1.mp4
+```
+
+Para revisar sin renderizar: `python3 timos/ep01.py --planos hoja.png 0 10` (tres fotogramas por escena) o `--hoja hoja.png 30 40 12` (12 fotogramas entre los segundos 30 y 40). El clip de prueba se genera con `python3 timos/clip_eiffel.py outputs/prueba-torre-eiffel.mp4`.
 
 ## Licencias
 Voz: Kokoro (Apache 2.0). Tipografías: Press Start 2P y Pixelify Sans (OFL, textos en `fuentes/`). Dibujos, música y efectos: propios.

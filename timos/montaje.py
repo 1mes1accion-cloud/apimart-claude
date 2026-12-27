@@ -152,5 +152,5 @@ def principal(m, efectos, musica):
         d = sys.argv[2]; open(f"{d}/l.txt", "w").write("".join(f"file '{os.path.abspath(d)}/{f}'\n" for f in sorted(os.listdir(d)) if f.endswith(".mp4") and f[:3].isdigit()))
         import soundfile as sf, pyloudnorm
         x, r = sf.read(sys.argv[3]); g = -14.5 - pyloudnorm.Meter(r).integrated_loudness(x)
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", f"{d}/l.txt", "-i", sys.argv[3], "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-af", f"volume={g:.2f}dB,alimiter=limit=0.82:level=disabled", "-movflags", "+faststart", "-shortest", sys.argv[4]], check=True)
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", f"{d}/l.txt", "-i", sys.argv[3], "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-af", f"volume={g:.2f}dB,alimiter=limit=0.7:level=disabled", "-movflags", "+faststart", "-shortest", sys.argv[4]], check=True)
     print(f"{int(m.DUR // 60)}:{m.DUR % 60:04.1f}, {len(m.PLANOS)} planos")
