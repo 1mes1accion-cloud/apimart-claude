@@ -518,13 +518,13 @@ def icono(k):
     return libro([], "pine", 24, 30)
 
 
-def piezas(im, t, n, t0):
-    """Contador de piezas, arriba a la derecha: n ya puestas y la n+1 cae en t0."""
-    d = lapiz(im); x0 = 196
+def piezas(im, t, n, t0, x0=196, y0=8):
+    """Contador de piezas: n ya puestas y la n+1 cae en t0."""
+    d = lapiz(im)
     for k in range(5):
-        x = x0 + k * 36; d.rectangle((x, 8, x + 33, 44), fill=C["ink"], outline=C["gold" if k < n or (k == n and t > t0) else "slate"], width=2)
-        if k < n or (k == n and t > t0): s = icono(k); e = 1 if k < n else rebote(t - t0, .4); pega(im, s, x + 17 - s.width // 2, 26 - s.height // 2 - 40 * (1 - e))
-        else: texto(im, x + 18, 23, str(k + 1), 8, "slate", centro=True)
+        x = x0 + k * 36; d.rectangle((x, y0, x + 33, y0 + 36), fill=C["ink"], outline=C["gold" if k < n or (k == n and t > t0) else "slate"], width=2)
+        if k < n or (k == n and t > t0): s = icono(k); e = 1 if k < n else rebote(t - t0, .4); pega(im, s, x + 17 - s.width // 2, y0 + 18 - s.height // 2 - 40 * (1 - e))
+        else: texto(im, x + 18, y0 + 15, str(k + 1), 8, "slate", centro=True)
 
 
 def s_bandera(t):

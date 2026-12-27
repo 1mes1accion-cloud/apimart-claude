@@ -19,6 +19,9 @@ Vídeos horizontales generados solo con código (sin créditos ni marcas de agua
 - `ep01_miniatura.py`: las miniaturas. Uso: `python3 timos/ep01_miniatura.py carpeta`.
 - `ep01_portadas.py`: las portadas verticales de los Shorts.
 - `ep02.py`: escenas del episodio 2 (mismas opciones que `ep01.py`).
+- `vertical.py`: decorados comunes de los Shorts.
+- `ep02_cortos.py`: los tres Shorts del episodio 2 (`pais`, `colchon`, `opera`).
+- `ep02_portadas.py`: miniaturas y portadas del episodio 2. Uso: `python3 timos/ep02_portadas.py carpeta`.
 - `episodios/01-publicacion.md`: título, descripción, capítulos y orden de publicación.
 - `subir.py`: sube el episodio y sus Shorts a YouTube como privados, con los datos de `episodios/NN-publicacion.md`. `--ver` enseña lo que subiría.
 - `guion_eiffel.py` y `clip_eiffel.py`: clip de prueba de la Torre Eiffel.

@@ -3,26 +3,12 @@
 KOKORO_DIR=/ruta TIMOS_TMP=/ruta python ep01_cortos.py soborno --planos|--hoja|--video|--sonido|--une ... (ver montaje.principal)
 """
 import ep01 as E
-from montaje import *
-from objetos import *
+from vertical import *
 
-M = E.M; VW, VH = 216, 384; X0 = 84      # X0: columna que centra las escenas apaisadas
+M = E.M
 
 
 # ============ DECORADOS VERTICALES ============
-@lru_cache(None)
-def _rayos(k, a, b, cy): return rayos_bg(VW, VH, 108, cy, a, b, 12, k * math.pi / 144, 330)
-
-
-def rayosv(t, a, b, cy=190, v=8): return _rayos(int(t * v) % 24, a, b, cy).copy()
-
-
-def base(im, y=288, a="brown", b="choco", l="tan"):
-    d = lapiz(im); d.rectangle((0, y, VW, VH), fill=C[a]); d.rectangle((0, y, VW, y + 4), fill=C[l], outline=C["ink"])
-    for x in range(12, VW, 48): d.rectangle((x, y + 16, x + 36, VH - 12), outline=C[b])
-    return im
-
-
 @lru_cache(None)
 def _cielo(tipo):
     P = dict(ocaso=[(20, "navy"), (90, "dusk"), (165, "mag"), (225, "orange"), (285, "peach")], noche=[(0, "ink"), (90, "navy"), (200, "blue"), (290, "dusk")])[tipo]; im = degradado(P, VW, VH); d = lapiz(im); r = random.Random(4)
@@ -136,7 +122,7 @@ def soborno():
 
     def final(t):
         o, v = q(9, "nada"), q(9, "está"); im = parisv(t, tx=66, tipo="noche", desv=.9 * cl((t - o) / 1.1)); bustov(im, "anfitrion", 88, t, c.boca(9, t), gesto="pillo"); lapiz(im)
-        if t > v: texto(im, 108, 40, "VÍDEO", 24, "cream", centro=True, sombra="wine"); texto(im, 108, 70, "COMPLETO", 24, "gold", centro=True, sombra="wine"); y = 316 + 5 * math.sin(t * 9); flecha(im, 40, y - 22, 40, y + 12, "gold", 6)
+        if t > v: completo(im, t)
         elif t > o: texto(im, 108, 50, "¿?", 24, "gold", centro=True, sombra="ink")
         return im
     son(q(9, "nada"), "caida"); son(q(9, "está"), "brillo")
