@@ -60,6 +60,8 @@ En los tres, elegir el episodio como «Vídeo relacionado». Es el enlace que ll
 | 2 | `outputs/short-2-maquina.mp4` | La máquina que copiaba billetes de 100 dólares | El truco de la caja de Victor Lustig, por dentro. La historia entera, en el vídeo completo. #Historia #Timos #Shorts |
 | 3 | `outputs/short-3-pruebas.mp4` | ¿Y si nunca vendió la Torre Eiffel? | Ni prensa, ni denuncia, ni rastro de la víctima. ¿Tú qué crees? #Historia #Timos #Shorts |
 
+Portadas (1080x1920): `01-portada-short-1-soborno.png`, `01-portada-short-2-maquina.png` y `01-portada-short-3-pruebas.png`. Se ponen en Studio, en «Miniatura». Si no aparece el botón de subir archivo, elegir desde el móvil el fotograma del segundo 4, 4 y 3, respectivamente.
+
 ## Orden propuesto
 1. Vídeo largo.
 2. Short 1, el mismo día, unas horas después.
