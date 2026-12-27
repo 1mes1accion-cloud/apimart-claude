@@ -124,6 +124,39 @@ def fx(nombre):
         return y
     if nombre == "cuerda":
         n = int(.22 * SR); return .35 * filtro(ruido(.22, 9), .35) * np.sin(np.linspace(0, np.pi, n)) ** 2
+    if nombre == "canon":
+        n = int(.9 * SR); t = np.arange(n) / SR; return .8 * filtro(ruido(.9, 4), .18) * dec(n, 6) + .8 * np.sin(2 * np.pi * (48 * t + 7 * (1 - np.exp(-t * 14)))) * dec(n, 7)
+    if nombre == "maza":
+        n = int(.22 * SR); t = np.arange(n) / SR; return 1.0 * np.sin(2 * np.pi * (170 * t + 2 * (1 - np.exp(-t * 60)))) * dec(n, 26) + .5 * np.sin(2 * np.pi * 610 * t) * dec(n, 60) + .3 * ruido(.22, 2) * dec(n, 140)
+    if nombre == "lluvia":
+        n = int(15 * SR); x = ruido(15); return .16 * (filtro(x, .5) - filtro(x, .12)) * np.interp(np.arange(n) / SR, [0, 1.2, 12, 15], [0, 1, 1, 0])
+    if nombre == "trueno":
+        n = int(2.6 * SR); return 1.1 * filtro(ruido(2.6, 8), .07) * np.interp(np.arange(n) / SR, [0, .08, .5, .7, 2.6], [0, 1, .4, .7, 0])
+    if nombre == "campana":
+        n = int(2.4 * SR); t = np.arange(n) / SR; return .13 * sum(g * np.sin(2 * np.pi * 294 * k * t) * np.exp(-t * q) for k, g, q in ((.5, .8, 1.2), (1, 1, 1.6), (1.19, .7, 2.2), (1.5, .4, 2.6), (2, .6, 3), (2.74, .3, 5))) * env(n, .003, .3)
+    if nombre == "gaviota":
+        y = np.zeros(int(.9 * SR))
+        for k in range(3): n = int(.2 * SR); f = np.linspace(1500, 900, n) + 90 * np.sin(np.arange(n) / SR * 160); i = int(k * .27 * SR); y[i:i + n] += .07 * np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.sin(np.linspace(0, np.pi, n))
+        return filtro(y, .5)
+    if nombre == "galope":
+        y = np.zeros(int(1.3 * SR)); g = fx("paso")
+        for k in range(4):
+            for a, v in ((0, 1), (.09, .7), (.18, 1.1)): i = int((k * .31 + a) * SR); y[i:i + len(g)] += 1.8 * v * g
+        return y
+    if nombre == "viva":
+        n = int(.75 * SR); t = np.arange(n) / SR; y = np.zeros(n)
+        for f in (150, 171, 196, 224, 262, 305): y += filtro(pulso(f * rng.uniform(.98, 1.03), .75, .3, 3), .22)[:n]
+        return .10 * (y + 1.4 * filtro(ruido(.75, 2), .3)) * np.interp(t, [0, .08, .35, .75], [0, 1, .8, 0])
+    if nombre == "chapuzon":
+        n = int(.8 * SR); return .55 * filtro(ruido(.8, 2), .28) * dec(n, 6) * env(n, .01) + .3 * np.pad(fx("pop"), (0, n - len(fx("pop"))))
+    if nombre == "apaga":
+        n = int(.12 * SR); t = np.arange(n) / SR; return .16 * np.sin(2 * np.pi * (420 * t - 900 * t * t)) * dec(n, 30)
+    if nombre == "prensa":
+        g = fx("engranaje"); c = fx("sello"); y = np.zeros(len(g) + len(c)); y[:len(g)] += .8 * g; y[len(g) - 1500:len(g) - 1500 + len(c)] += .7 * c; return y
+    if nombre == "pluma":
+        y = np.zeros(int(1.0 * SR))
+        for k in range(8): n = int(.1 * SR); i = int(k * .11 * SR); x = ruido(.1); y[i:i + n] += .13 * (filtro(x, .6) - filtro(x, .25)) * np.sin(np.linspace(0, np.pi, n)) * (1 if k % 2 else .6)
+        return y
     raise KeyError(nombre)
 
 
@@ -177,6 +210,13 @@ PIEZAS = {
              "G4:1 -:.5 G4:.5 A#4:1 D5:1|C#5:.5 D5:.5 -:1 A#4:1 G4:1|G4:1 -:.5 G4:.5 A#4:1 G5:1|F5:.5 D5:.5 -:3|D#5:1 -:.5 D#5:.5 D5:1 A#4:1|G4:1 A#4:1 D#5:2|D5:.5 C#5:.5 D5:.5 C5:.5 A4:1 F#4:1|D4:2 -:2|G5:1 F5:.5 D5:.5 A#4:1 D5:1|G4:2 -:2|D#5:1 D5:.5 C5:.5 G4:1 C5:1|D#5:2 -:2|C#5:.5 E5:.5 G5:1 E5:1 C#5:1|D5:.5 F#5:.5 A5:1 F#5:1 D5:1|G5:1 D5:1 A#4:1 G4:1|A4:1 F#4:1 -:2"),
     "misterio": (80, 4, "misterio", "caja", "Am Am F F Dm Dm E7 E7 Am Am C C Fm Fm E7 E7",
                  "E5:1 -:1 A5:1 G#5:1|E5:2 -:2|C5:1 -:1 A5:1 G5:1|F5:2 -:2|D5:1 F5:1 A5:1 G#5:1|F5:2 -:2|E5:1 D5:1 B4:1 G#4:1|E4:2 -:2|C5:1 -:1 E5:1 A5:1|C6:2 -:2|E5:1 -:1 G5:1 C6:1|G5:2 -:2|G#5:1 -:1 F5:1 C5:1|F5:2 -:2|E5:1 G#5:1 B5:1 D6:1|G#5:2 -:2"),
+    "marcha": (124, 4, "marcha", "clarin", "G G D7 G G Em A7 D7 G G C G Am G D7 G",
+               "D5:.75 D5:.25 D5:1 B4:1 G4:1|B4:1 D5:1 G5:2|F#5:.75 E5:.25 D5:1 C5:1 A4:1|B4:2 -:2|D5:.75 D5:.25 D5:1 B4:1 G4:1|E5:1 G5:1 B4:2|C#5:.75 D5:.25 E5:1 C#5:1 A4:1|D5:3 -:1|G5:1.5 F#5:.5 E5:1 D5:1|B4:1 D5:1 G5:2|E5:.75 F5:.25 G5:1 E5:1 C5:1|D5:1 B4:1 G4:2|A4:.75 B4:.25 C5:1 E5:1 D5:1|B4:1 G4:1 D5:2|F#5:.75 E5:.25 D5:1 C5:1 A4:1|G4:2 -:2"),
+    "marinera": (340, 6, "marinera", "acordeon", "Dm Dm C C Dm Dm Am Am F F C C Dm C Dm Dm",
+                 "A4:2 A4:1 D5:2 E5:1|F5:2 E5:1 D5:3|E5:2 C5:1 G4:2 C5:1|E5:3 -:3|A4:2 A4:1 D5:2 E5:1|F5:2 G5:1 A5:3|G5:2 E5:1 C5:2 E5:1|A4:3 -:3|A5:3 A5:2 G5:1|F5:2 G5:1 A5:3|G5:2 E5:1 C5:2 D5:1|E5:3 -:3|F5:2 E5:1 D5:2 F5:1|E5:2 D5:1 C5:2 G4:1|A4:2 D5:1 C5:2 E5:1|D5:3 -:3"),
+    "lamento": (54, 4, "lamento", "caja", "Am Am F F Dm Dm E E", "-:1 E5:3|-:4|-:1 C5:2 B4:1|A4:2 -:2|-:1 F5:3|E5:1 D5:1 -:2|-:1 B4:3|-:4"),
+    "corte": (108, 4, "corte", "pizz", "Gm D7 Gm Cm F7 Bb D7 Gm Gm Cm F7 Bb Eb Cm D7 Gm",
+              "G4:1 A#4:.5 A4:.5 G4:1 D5:1|C5:.5 A#4:.5 A4:1 F#4:1 D4:1|G4:.5 A4:.5 A#4:.5 C5:.5 D5:1 G5:1|F5:.5 D#5:.5 D5:.5 C5:.5 G4:1 C5:1|A4:.5 C5:.5 F5:1 D#5:1 C5:1|D5:1 A#4:.5 C5:.5 D5:2|F#5:.5 D5:.5 C5:1 A4:1 F#4:1|G4:2 -:2|D5:1 G5:.5 F5:.5 D#5:1 D5:1|D#5:.5 D5:.5 C5:1 G4:1 C5:1|C5:1 F5:.5 D#5:.5 D5:1 C5:1|A#4:1 D5:1 F5:2|G5:.5 F5:.5 D#5:1 A#4:1 G4:1|G5:.5 F5:.5 D#5:.5 D5:.5 C5:1 D#5:1|D5:.5 C5:.5 A#4:.5 A4:.5 F#4:1 A4:1|G4:2 -:2"),
 }
 
 
@@ -212,6 +252,19 @@ def musica(dur, pieza="vals", bpm=None):
             for k in range(8): mete("bajo", R + (12 if k % 2 else 0), b * .4, t + k * b / 2, .75); mete("platillo", 0, 0, t + k * b / 2, .8)
             for k in (0, 2): mete("bombo", 0, 0, t + k * b, .7); mete("redoble", 0, 0, t + (k + 1) * b, .7)
             for k in (.5, 1.5, 2.5, 3.5): [mete("acorde", m, b * .2, t + k * b, .7) for m in V[:3]]
+        elif est == "marcha":
+            for k in range(4): mete("bajo", R if k % 2 == 0 else R + 7, b * .45, t + k * b); [mete("acorde", m, b * .22, t + (k + .5) * b, .8) for m in V[:3]]
+            for k, g in ((0, .8), (.5, .4), (.75, .4), (1, .8), (2, .8), (2.5, .4), (2.75, .4), (3, .8), (3.25, .4), (3.5, .5), (3.75, .4)): mete("redoble", 0, 0, t + k * b, g * .8)
+            for k in (0, 2): mete("bombo", 0, 0, t + k * b, .6)
+        elif est == "marinera":
+            mete("bajo", R, b * 1.3, t, .9); mete("bajo", R + 7, b * 1.3, t + 3 * b, .8); mete("bombo", 0, 0, t, .5)
+            for k in (2, 5): [mete("acorde", m, b * .4, t + k * b, .8) for m in V[:3]]; mete("platillo", 0, 0, t + k * b, .7)
+        elif est == "lamento":
+            mete("bajo", R, b * 3.8, t, .5)
+            for k, m in enumerate((V[0], V[1], V[2])): mete("caja", m, b * 2.6, t + (k + .5) * b, .5) if not alt else None
+        elif est == "corte":
+            for k, m in enumerate((R + 12, R + 7, R + 12 + (3 if 3 in q else 4), R + 7) if not alt else (R + 12, R + 11, R + 9, R + 7)): mete("bajo", m, b * .6, t + k * b, .8)
+            for k in (1, 3): [mete("pizz", m, b * .5, t + k * b, .55) for m in V[:3]]
         elif est == "misterio":
             mete("bajo", R, b * 3.6, t, .55)
             for k in range(8): mete("caja", V[(0, 1, 2, 1, 0, 2, 1, 2)[k]] + 12 * (k in (3, 7)), b * .9, t + k * b / 2, .45)

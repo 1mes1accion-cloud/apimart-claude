@@ -8,7 +8,7 @@ Lo marcado como `idea` está escrito de memoria y hay que contrastarlo antes de 
 | # | Título provisional | La historia | Gancho | Estado |
 |---|---|---|---|---|
 | 1 | El hombre que vendió la Torre Eiffel | Victor Lustig, París, 1925 | La vendió dos veces… o quizá nos vendió la historia | aprobado |
-| 2 | El país que no existía | Gregor MacGregor y Poyais, años 1820 | Vendió un país inventado… y algunas víctimas lo defendieron | guion |
+| 2 | El país que no existía | Gregor MacGregor y Poyais, años 1820 | Vendió un país inventado… y algunas víctimas lo defendieron | vídeo |
 | 3 | La madrileña que se adelantó a Ponzi | Baldomera Larra, Madrid, años 1870 | Pagaba un 30 % y todo Madrid hacía cola | idea |
 | 4 | El pintor que engañó a los nazis | Han van Meegeren, arrestado en 1945 | Para salvarse tuvo que demostrar que era un falsificador | idea |
 | 5 | El hombre que imprimió billetes de verdad | Alves dos Reis, Portugal, 1925 | Los billetes eran auténticos; el permiso, no | idea |

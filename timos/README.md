@@ -11,11 +11,14 @@ Vídeos horizontales generados solo con código (sin créditos ni marcas de agua
 - `pixel.py`: motor gráfico, letras y personajes.
 - `fondos.py`: decorados animados (París, mar, tren, salón, mapa…).
 - `objetos.py`: objetos, carteles, sellos y movimientos.
-- `sonido.py`: voz, nueve piezas de música propias y efectos.
+- `epoca.py`: personajes, barcos, selva, mapas y edificios de principios del siglo XIX.
+- `sonido.py`: voz, trece piezas de música propias y efectos.
 - `montaje.py`: une guion, voz, escenas, subtítulos y sonido.
 - `ep01.py`: escenas del episodio 1.
 - `ep01_cortos.py`: los tres Shorts del episodio 1 (`soborno`, `maquina`, `pruebas`); reutilizan su voz y sus escenas en vertical.
 - `ep01_miniatura.py`: las miniaturas. Uso: `python3 timos/ep01_miniatura.py carpeta`.
+- `ep01_portadas.py`: las portadas verticales de los Shorts.
+- `ep02.py`: escenas del episodio 2 (mismas opciones que `ep01.py`).
 - `episodios/01-publicacion.md`: título, descripción, capítulos y orden de publicación.
 - `subir.py`: sube el episodio y sus Shorts a YouTube como privados, con los datos de `episodios/NN-publicacion.md`. `--ver` enseña lo que subiría.
 - `guion_eiffel.py` y `clip_eiffel.py`: clip de prueba de la Torre Eiffel.
