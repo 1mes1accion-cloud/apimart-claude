@@ -12,7 +12,11 @@ import marca
 FONETICA = {"Lustig": "Lústig", "Victor": "Víctor", "Eiffel": "Eifel", "Poisson": "Puasón", "poisson": "puasón", "Hostinné": "Jóstiñe",
             "Times Square": "Táim Skuér", "Pittsburgh": "Pítsburg", "sheriff": "chérif", "1889": "mil ochocientos ochenta y nueve",
             "1910": "mil novecientos diez", "1925": "mil novecientos veinticinco", "1929": "mil novecientos veintinueve",
-            "1935": "mil novecientos treinta y cinco", "1947": "mil novecientos cuarenta y siete", "1961": "mil novecientos sesenta y uno"}
+            "1935": "mil novecientos treinta y cinco", "1947": "mil novecientos cuarenta y siete", "1961": "mil novecientos sesenta y uno",
+            "1820": "mil ochocientos veinte", "1821": "mil ochocientos veintiuno", "1822": "mil ochocientos veintidós", "1823": "mil ochocientos veintitrés",
+            "1826": "mil ochocientos veintiséis", "1845": "mil ochocientos cuarenta y cinco", "2020": "dos mil veinte",
+            "MacGregor": "Magrégor", "Poyais": "Poyáis", "Gregor": "Grégor", "George Frederic": "Yorch Fréderic", "Glasgow": "Glásgou", "James Hastie": "Yeims Jeisti", "Hastie": "Jeisti",
+            "Damian Clavel": "Damián Clavel", "Ponzi": "Pontsi"}
 
 
 def trozos(md, tope=110):
