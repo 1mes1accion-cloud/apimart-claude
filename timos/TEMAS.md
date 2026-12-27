@@ -1,0 +1,44 @@
+# Listado de episodios
+
+Estados: `idea` → `contrastado` → `guion` → `vídeo` → `aprobado` → `publicado`.
+Lo marcado como `idea` está escrito de memoria y hay que contrastarlo antes de escribir el guion.
+
+## Primera tanda (en este orden)
+
+| # | Título provisional | La historia | Gancho | Estado |
+|---|---|---|---|---|
+| 1 | El hombre que vendió la Torre Eiffel | Victor Lustig, París, 1925 | La vendió, y volvió para venderla otra vez | clip de prueba |
+| 2 | El país que no existía | Gregor MacGregor y Poyais, años 1820 | Cientos de personas zarparon hacia un país inventado | idea |
+| 3 | La madrileña que se adelantó a Ponzi | Baldomera Larra, Madrid, años 1870 | Pagaba un 30 % y todo Madrid hacía cola | idea |
+| 4 | El pintor que engañó a los nazis | Han van Meegeren, arrestado en 1945 | Para salvarse tuvo que demostrar que era un falsificador | idea |
+| 5 | El hombre que imprimió billetes de verdad | Alves dos Reis, Portugal, 1925 | Los billetes eran auténticos; el permiso, no | idea |
+| 6 | La caja fuerte más famosa de Francia | Thérèse Humbert, París, 1902 | Vivió veinte años de una herencia que nadie había visto | idea |
+| 7 | El falso capitán que tomó un ayuntamiento | Wilhelm Voigt, Köpenick, 1906 | Le bastó un uniforme de segunda mano | idea |
+| 8 | La hija secreta del millonario | Cassie Chadwick, Ohio, 1897-1904 | Ningún banco se atrevió a preguntar | idea |
+| 9 | La montaña de diamantes | El fraude de los diamantes, EE. UU., 1872 | Sembraron el desierto de piedras preciosas | idea |
+| 10 | El timo que lleva tu nombre en una carta | El prisionero español, siglo XIX | El antepasado del correo del príncipe nigeriano | idea |
+
+## Segunda tanda
+
+| # | Título provisional | La historia | Estado |
+|---|---|---|---|
+| 11 | Ponzi: el timo que dio nombre a todos | Carlo Ponzi, Boston, 1920 | idea |
+| 12 | ¿Quién compra un puente? | George C. Parker y el puente de Brooklyn | idea |
+| 13 | La máquina de fabricar dinero | Lustig y la «caja rumana» | idea |
+| 14 | La herencia del pirata Drake | Oscar Hartzell, años 1920-1930 | idea |
+| 15 | El robot que ganaba al ajedrez | El Turco mecánico, 1770 | idea |
+| 16 | La ruleta que hundió a un gobierno | El estraperlo, España, 1934-1935 | idea |
+| 17 | La princesa que nadie entendía | La princesa Caraboo, Inglaterra, 1817 | idea |
+| 18 | El gigante de piedra | El gigante de Cardiff, EE. UU., 1869 | idea |
+| 19 | Las hadas que engañaron al creador de Sherlock Holmes | Cottingley, 1917 | idea |
+| 20 | El fósil que engañó a la ciencia 40 años | El hombre de Piltdown, 1912 | idea |
+| 21 | Los diarios de Hitler | Konrad Kujau, Alemania, 1983 | idea |
+| 22 | El aceite que era agua | El fraude del aceite de ensalada, EE. UU., 1963 | idea |
+| 23 | La burbuja que arruinó a Inglaterra | La Compañía de los Mares del Sur, 1720 | idea |
+| 24 | El primer «hombre de confianza» | William Thompson, Nueva York, 1849 | idea |
+| 25 | La estampita y el tocomocho | Los timos callejeros españoles | idea |
+
+## Shorts por episodio
+1. **El gancho:** la historia en 40 segundos, con enlace al vídeo largo.
+2. **El truco:** cómo funcionaba el engaño, paso a paso.
+3. **El dato increíble:** el detalle más raro del caso (por ejemplo, que «poisson» significa «pez»).
