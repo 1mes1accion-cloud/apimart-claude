@@ -141,10 +141,11 @@ class Montaje:
         h.save(sal)
 
 
-def encuadra(im, x, y=40, w=216, h=384):
-    """Recorta w columnas de una escena apaisada y la extiende en vertical repitiendo la trama de sus bordes."""
+def encuadra(im, x, y=40, w=216, h=384, cielo=None):
+    """Recorta w columnas de una escena apaisada y la extiende en vertical repitiendo la trama de sus bordes.
+    cielo: imagen de la que sale el borde superior cuando en esta hay algo entrando por arriba."""
     a = np.array(im); H0, W0 = a.shape[:2]; c = np.clip(np.arange(int(x), int(x) + w), 0, W0 - 1); f = np.arange(h) - y
-    f = np.where(f < 0, f % 4, np.where(f >= H0, H0 - 4 + (f - H0) % 4, f)); a = a[f][:, c]
+    f = np.where(f < 0, f % 4, np.where(f >= H0, H0 - 4 + (f - H0) % 4, f)); b = np.array(cielo or im)[f % H0][:, c]; a = a[f][:, c]; a[:int(y)] = b[:int(y)]
     by = np.tile(BAYER, (h // 4 + 1, w // 4 + 1))[:h, :w]; yy = np.arange(h)[:, None]; k = np.maximum(np.clip((y - yy) / y, 0, 1) * .8, np.clip((yy - y - H0) / 70, 0, 1) * .9); a[k > by] = C["ink"]
     return Image.fromarray(a)
 
@@ -166,9 +167,13 @@ class Corto(Montaje):
 
     def ep(s, k, t): return t - s.ini(k) + s.ORI[k][1]
 
-    def rec(s, k, fn, x, y=40):
-        """Plano hecho con la escena fn del episodio, recortada desde la columna x (número o función del tiempo del episodio)."""
-        return lambda t: encuadra(fn(s.ep(k, t)), x(s.ep(k, t)) if callable(x) else x, y)
+    def rec(s, k, fn, x, y=40, entra=None):
+        """Plano hecho con la escena fn del episodio, recortada desde la columna x (número o función del tiempo del episodio).
+        entra: (segundo del episodio, duración) en que algo cae desde arriba; mientras, el borde superior sale del fotograma anterior."""
+        def f(t):
+            u = s.ep(k, t); cae = entra and entra[0] <= u < entra[0] + entra[1]
+            return encuadra(fn(u), x(u) if callable(x) else x, y, cielo=fn(entra[0] - .02) if cae else None)
+        return f
 
     def efectos(s, FX, propios=()):
         out = list(propios)

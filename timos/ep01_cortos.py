@@ -104,7 +104,7 @@ def soborno():
         for s, w, x, y in (("¿PRISA?", "¿Tanta", 10, 122), ("¿SECRETO?", "¿Tanto", 12, 74)):
             if t > q(2, w): dice(im, x, y, [s], 30, t=16)
         return im
-    son(c.ini(2), "burbujas"); son(q(2, "¿Tanta"), "pop"); son(q(2, "¿Tanto"), "pop")
+    son(c.ini(2), "burbujas", .5); son(q(2, "¿Tanta"), "pop"); son(q(2, "¿Tanto"), "pop")
 
     def otro(t):
         im = Image.new("RGBA", (VW, VH), C["blue"]); h = q(3, "honrado"); pega(im, silueta(busto("lustig"), "slate", "ink"), 48, 156 + 60 * (1 - sale(t - c.ini(3) + .1, .3))); texto(im, 108, 196, "?", 24, "ice", centro=True); base(im, 288, "navy", "blue", "sky"); texto(im, 108, 42, "OTRO", 24, "white", centro=True, sombra="ink"); texto(im, 108, 72, "TIMADOR", 24, "white", centro=True, sombra="ink")
@@ -114,7 +114,6 @@ def soborno():
     def yo(t):
         im = Image.new("RGBA", (VW, VH), C["wine"]); j = q(3, "justo"); z = max(0, t - j - .3); bustov(im, "lustig", 48, t, gesto="pillo" if t > j else "normal"); base(im); texto(im, 108, 54, "LUSTIG", 24, "gold", centro=True, sombra="ink"); E.halo(im, 108 + 60 * z, 150 + 2 * math.sin(t * 4) + 500 * z * z, t)
         entra(im, placa("SOBÓRNAME", "white", "red", t=16), t, j + .4, 31, 98, 220); return im
-    son(q(3, "Lustig") - .08, "zas")
 
     def quejas(t):
         n = 35 if t < c.ini(5) else 36 if t < c.ini(6) else 37; u = c.ep(n - 31, t); W37 = lambda s: q(6, s); so, tr = W37("soborno"), W37("respiró"); im = encuadra(E.cafe(), 84); f = q(4, "Que si") - .1
@@ -206,7 +205,7 @@ def pruebas():
     son(.05, "golpe", .8); son(q(0, "nunca") + .1, "sello", 1.6)
 
     def busca(t):
-        im = rayosv(t, "navy", "dusk"); a = c.ini(2); x, y = 40 + 34 * math.sin((t - a) * 3.2), 104 + 26 * math.cos((t - a) * 2.3); texto(im, 108, 56, "PRUEBAS", 24, "cream", centro=True, sombra="wine"); pega(im, amplia(lupa(30), 2), x - 24, y - 4); texto(im, x + 40, y + 42, "?", 24, "gold", centro=True, sombra="ink"); return im
+        im = rayosv(t, "navy", "dusk"); a = c.ini(2); x, y = 32 + 24 * math.sin((t - a) * 3.2), 112 + 14 * math.cos((t - a) * 2.3); texto(im, 108, 56, "PRUEBAS", 24, "cream", centro=True, sombra="wine"); pega(im, amplia(lupa(30), 2), x - 24, y - 4); texto(im, x + 40, y + 42, "?", 24, "gold", centro=True, sombra="ink"); return im
     son(c.ini(2), "zas")
 
     def policia(t):
@@ -233,7 +232,7 @@ def pruebas():
         for k in range(3):
             if t > g + k * .2: pega(im, bocadillo(54, 16, 10), 12 + k * 68, 128 + 7 * (k % 2)); [lapiz(im).line((20 + k * 68, 135 + 7 * (k % 2) + 4 * j, 56 + k * 68 - 12 * j, 135 + 7 * (k % 2) + 4 * j), fill=C["grey"]) for j in (0, 1)]
         return im
-    c.monta([(0, 0, gancho), (1, 0, c.rec(1, E.s_fama, X0)), (2, 0, busca), (3, 0, c.rec(3, E.s_prensa, X0)), (4, 0, policia), (5, 0, cargos), (6, 0, c.rec(6, E.s_linea, X0, 16)), (7, 0, c.rec(7, E.s_linea, X0, 16)), (8, 0, c.rec(8, E.s_fantasma, X0, 16)), (9, 0, c.rec(9, E.s_fantasma, X0, 16)), (10, 0, coartada, 284), (12, 0, c.rec(12, E.s_decorado, X0, 16)), (13, 0, c.rec(13, E.s_decorado, X0, 16)), (14, 0, voto, 290)])
+    c.monta([(0, 0, gancho), (1, 0, c.rec(1, E.s_fama, X0)), (2, 0, busca), (3, 0, c.rec(3, E.s_prensa, X0)), (4, 0, policia), (5, 0, cargos), (6, 0, c.rec(6, E.s_linea, X0, 16, (M.cuando(79, "un libro") - .1, 1.2))), (7, 0, c.rec(7, E.s_linea, X0, 16)), (8, 0, c.rec(8, E.s_fantasma, X0, 16, (M.cuando(82, "rastro"), .5))), (9, 0, c.rec(9, E.s_fantasma, X0, 16)), (10, 0, coartada, 284), (12, 0, c.rec(12, E.s_decorado, X0, 16)), (13, 0, c.rec(13, E.s_decorado, X0, 16)), (14, 0, voto, 290)])
     return c, S, "misterio"
 
 
