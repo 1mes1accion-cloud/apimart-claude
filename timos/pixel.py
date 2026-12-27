@@ -247,14 +247,15 @@ def busto(quien="lustig", boca=0.0, parpado=False, mira=0, gesto="normal", rubor
     p = lambda pts, c: d.polygon(pts, fill=C[c])
     anf = quien == "anfitrion"          # el presentador del canal
     L = quien == "lustig" or anf
-    saco, saco2, luzs = ("navy", "ink", "blue") if anf else ("coal", "ink", "slate") if L else ("green", "pine", "mint")
+    cap, pol = quien == "capone", quien == "poli"
+    saco, saco2, luzs = ("navy", "ink", "blue") if anf or pol else ("slate", "coal", "grey") if cap else ("coal", "ink", "slate") if L else ("green", "pine", "mint")
     # hombros y traje
     p([(4, 140), (9, 112), (20, 103), (44, 94), (76, 94), (100, 103), (111, 112), (116, 140)], saco)
     p([(78, 96), (100, 103), (111, 112), (116, 140), (92, 140)], saco2)
     d.line([(9, 113), (20, 104), (42, 96)], fill=C[luzs])
     p([(45, 93), (75, 93), (68, 140), (52, 140)], "white")
     p([(64, 100), (75, 93), (68, 140), (62, 140)], "ice")
-    p([(44, 93), (36, 108), (46, 114), (42, 120), (55, 140), (59, 140)], luzs if L else "green")
+    p([(44, 93), (36, 108), (46, 114), (42, 120), (55, 140), (59, 140)], "green" if quien == "poisson" else luzs)
     p([(76, 93), (84, 108), (74, 114), (78, 120), (65, 140), (61, 140)], saco2)
     d.line([(44, 93), (36, 108), (46, 114), (42, 120), (55, 140)], fill=C["ink"])
     d.line([(76, 93), (84, 108), (74, 114), (78, 120), (65, 140)], fill=C["ink"])
@@ -265,6 +266,13 @@ def busto(quien="lustig", boca=0.0, parpado=False, mira=0, gesto="normal", rubor
         p([(56, 102), (64, 102), (62, 109), (66, 130), (60, 138), (54, 130), (58, 109)], "red")
         p([(61, 102), (64, 102), (62, 109), (66, 130), (60, 138)], "wine")
         p([(88, 114), (97, 111), (98, 118), (91, 120)], "cream")
+    elif cap:
+        p([(55, 101), (65, 101), (63, 108), (67, 130), (60, 139), (53, 130), (57, 108)], "gold"); p([(61, 101), (65, 101), (63, 108), (67, 130), (60, 139)], "sand")
+        p([(88, 114), (97, 111), (98, 118), (91, 120)], "red")
+    elif pol:
+        p([(42, 94), (78, 94), (76, 140), (46, 140)], "navy"); d.line([(60, 100), (60, 140)], fill=C["ink"])
+        for y in (106, 118, 130): d.rectangle((53, y, 55, y + 2), fill=C["gold"]); d.rectangle((65, y, 67, y + 2), fill=C["gold"])
+        for x in (12, 96): d.rectangle((x, 102, x + 12, 106), fill=C["gold"])
     else:
         p([(48, 98), (59, 103), (48, 109)], "gold"); p([(72, 98), (61, 103), (72, 109)], "sand")
         d.rectangle((58, 101, 62, 105), fill=C["tan"])
@@ -285,7 +293,7 @@ def busto(quien="lustig", boca=0.0, parpado=False, mira=0, gesto="normal", rubor
     d.point([(36, 62), (36, 64)] if L else [(30, 62), (30, 64)], fill=C["skin3"])
     p(cara, "skin"); p(somb, "skin2")
     # pelo a los lados
-    pelo = "ink" if L else "brown"
+    pelo = "ink" if L or cap or pol else "brown"
     x0, x1 = (39, 81) if L else (34, 86)
     p([(x0 - 1, 38), (x0 + 5, 38), (x0 + 3, 54), (x0 - 1, 58)], pelo); p([(x1 + 1, 38), (x1 - 5, 38), (x1 - 3, 54), (x1 + 1, 58)], pelo)
     # sombra del ala
@@ -331,9 +339,12 @@ def busto(quien="lustig", boca=0.0, parpado=False, mira=0, gesto="normal", rubor
     if L:
         p([(60, 74), (50, 77), (47, 75), (54, 73)], "ink"); p([(60, 74), (70, 77), (73, 75), (66, 73)], "ink")
         if not anf: d.line([(74, 66), (77, 74)], fill=C["skin3"])          # cicatriz
+    elif cap:
+        d.line([(38, 66), (45, 78)], fill=C["skin3"]); d.line([(36, 72), (41, 82)], fill=C["skin3"])
+        d.line((64, 85, 80, 90), fill=C["brown"], width=4); d.rectangle((79, 88, 83, 93), fill=C["orange"])
     else:
-        p([(60, 73), (48, 74), (40, 82), (37, 79), (41, 85), (52, 83), (60, 79), (68, 83), (79, 85), (83, 79), (80, 82), (72, 74)], "brown")
-        d.line([(47, 77), (56, 75)], fill=C["tan"])
+        p([(60, 73), (48, 74), (40, 82), (37, 79), (41, 85), (52, 83), (60, 79), (68, 83), (79, 85), (83, 79), (80, 82), (72, 74)], "ink" if pol else "brown")
+        d.line([(47, 77), (56, 75)], fill=C["slate" if pol else "tan"])
     # sombrero
     if anf:
         p([(39, 36), (41, 14), (48, 8), (58, 12), (72, 7), (79, 14), (81, 36)], "red"); p([(70, 8), (79, 14), (81, 36), (72, 36)], "wine")
@@ -347,6 +358,13 @@ def busto(quien="lustig", boca=0.0, parpado=False, mira=0, gesto="normal", rubor
         p([(39, 28), (81, 28), (82, 36), (38, 36)], "ink"); d.line((40, 29, 68, 29), fill=C["wine"])
         p([(18, 40), (26, 34), (94, 34), (103, 38), (96, 42), (60, 44), (24, 43)], "slate"); p([(78, 34), (94, 34), (103, 38), (96, 42), (74, 43)], "coal")
         d.line([(20, 39), (27, 35), (74, 35)], fill=C["grey"])
+    elif cap:
+        p([(34, 36), (37, 14), (46, 7), (59, 12), (74, 6), (83, 14), (86, 36)], "cream"); p([(73, 7), (83, 14), (86, 36), (75, 36)], "sand")
+        d.line([(59, 12), (62, 23)], fill=C["sand"]); p([(34, 27), (86, 27), (87, 36), (33, 36)], "ink")
+        p([(14, 40), (23, 34), (97, 34), (107, 38), (99, 42), (60, 45), (20, 43)], "cream"); p([(80, 34), (97, 34), (107, 38), (99, 42), (76, 44)], "sand")
+    elif pol:
+        p([(37, 34), (39, 13), (81, 13), (83, 34)], "navy"); p([(70, 13), (81, 13), (83, 34), (73, 34)], "ink"); d.ellipse((38, 8, 82, 18), fill=C["blue"])
+        d.rectangle((37, 28, 83, 33), fill=C["gold"]); d.rectangle((56, 17, 64, 25), fill=C["gold"]); p([(32, 38), (38, 33), (82, 33), (88, 38), (60, 45)], "ink"); d.line((38, 35, 70, 35), fill=C["slate"])
     else:
         d.pieslice((36, 4, 84, 68), 180, 360, fill=C["choco"]); d.pieslice((64, 6, 84, 66), 270, 360, fill=C["ink"])
         d.arc((40, 8, 72, 60), 195, 260, fill=C["tan"])
@@ -359,9 +377,11 @@ def persona(quien="lustig", pose="pie", paso=0, izq=False, brazo=0):
     """Figura completa de ~48x70. pose: pie | anda | senala | sentado."""
     im = capa(56, 74)
     d = lapiz(im)
-    L = quien == "lustig"
+    L = quien in ("lustig", "anfitrion")
     TR = dict(lustig=("coal", "slate", "slate", "ink"), poisson=("green", "mint", "choco", "brown"),
-              a=("brown", "tan", "slate", "ink"), b=("blue", "sky", "brown", "choco"), c=("wine", "mag", "coal", "brown"), e=("slate", "grey", "tan", "ink"))[quien]
+              a=("brown", "tan", "slate", "ink"), b=("blue", "sky", "brown", "choco"), c=("wine", "mag", "coal", "brown"), e=("slate", "grey", "tan", "ink"),
+              anfitrion=("navy", "blue", "red", "ink"), poli=("navy", "blue", "navy", "ink"), sheriff=("tan", "sand", "brown", "brown"), capone=("slate", "grey", "cream", "ink"),
+              agente=("sand", "cream", "brown", "choco"), obrero=("blue", "sky", "brown", "choco"))[quien]
     saco, luzs, sombrero, pelo = TR
     cx = 26
     gordo = 0 if L else 2 if quien in ("poisson", "a", "c") else 1
@@ -391,12 +411,21 @@ def persona(quien="lustig", pose="pie", paso=0, izq=False, brazo=0):
     d.rectangle((cx - 7, 9 + y, cx - 4, 18 + y), fill=C[pelo])
     d.rectangle((cx + 5, 13 + y, cx + 6, 15 + y), fill=C["ink"]); d.point((cx + 1, 14 + y), fill=C["ink"])
     if L: d.line((cx + 3, 19 + y, cx + 8, 19 + y), fill=C["ink"])
-    elif quien != "b": d.rectangle((cx + 2, 18 + y, cx + 9, 20 + y), fill=C["brown" if pelo != "ink" else "ink"])
+    elif quien not in ("b", "capone", "agente", "obrero"): d.rectangle((cx + 2, 18 + y, cx + 9, 20 + y), fill=C["brown" if pelo != "ink" else "ink"])
+    if quien == "anfitrion": d.rectangle((cx - 4, 12 + y, cx + 8, 16 + y), fill=C["ink"]); d.rectangle((cx + 5, 13 + y, cx + 6, 14 + y), fill=C["white"]); d.point((cx + 1, 14 + y), fill=C["white"])
+    if quien == "poli":
+        for yy in (30, 36, 42, 48): d.point((cx + 3, yy + y), fill=C["gold"])
+        d.polygon([(cx, 26 + y), (cx + 7, 26 + y), (cx + 4, 38 + y)], fill=C["navy"])
+    if quien == "sheriff": d.polygon([(cx - 4, 33 + y), (cx - 2, 36 + y), (cx + 1, 36 + y), (cx - 1, 38 + y), (cx, 41 + y), (cx - 3, 39 + y), (cx - 6, 41 + y), (cx - 5, 38 + y), (cx - 7, 36 + y), (cx - 5, 36 + y)], fill=C["gold"])
     # sombrero
-    if quien in ("lustig", "b", "e"):
+    if quien == "poli":
+        d.rectangle((cx - 6, 2 + y, cx + 7, 8 + y), fill=C["navy"]); d.line((cx - 6, 2 + y, cx + 7, 2 + y), fill=C["blue"]); d.rectangle((cx - 6, 7 + y, cx + 8, 8 + y), fill=C["gold"]); d.line((cx + 2, 9 + y, cx + 13, 10 + y), fill=C["ink"], width=2)
+    elif quien == "sheriff":
+        d.polygon([(cx - 7, 8 + y), (cx - 6, 0 + y), (cx + 1, 2 + y), (cx + 8, 0 + y), (cx + 9, 8 + y)], fill=C[sombrero]); d.line((cx - 14, 6 + y, cx - 9, 9 + y), fill=C[sombrero], width=2); d.line((cx - 10, 9 + y, cx + 13, 9 + y), fill=C[sombrero], width=2); d.line((cx + 13, 9 + y, cx + 17, 6 + y), fill=C[sombrero], width=2); d.line((cx - 7, 7 + y, cx + 9, 7 + y), fill=C["gold"])
+    elif quien in ("lustig", "b", "e", "anfitrion", "capone", "agente"):
         d.polygon([(cx - 6, 9 + y), (cx - 5, 2 + y), (cx + 1, 1 + y), (cx + 3, 3 + y), (cx + 7, 1 + y), (cx + 8, 9 + y)], fill=C[sombrero])
-        d.rectangle((cx - 6, 6 + y, cx + 8, 8 + y), fill=C["ink" if L else "wine"]); d.line((cx - 10, 9 + y, cx + 13, 9 + y), fill=C[sombrero], width=2)
-    elif quien == "a":
+        d.rectangle((cx - 6, 6 + y, cx + 8, 8 + y), fill=C["gold" if quien == "anfitrion" else "ink" if L or quien == "capone" else "wine"]); d.line((cx - 10, 9 + y, cx + 13, 9 + y), fill=C[sombrero], width=2)
+    elif quien in ("a", "obrero"):
         d.polygon([(cx - 8, 9 + y), (cx - 6, 3 + y), (cx + 5, 3 + y), (cx + 13, 9 + y)], fill=C[sombrero])
     else:
         d.pieslice((cx - 7, 0 + y, cx + 9, 18 + y), 180, 360, fill=C[sombrero]); d.line((cx - 10, 9 + y, cx + 12, 9 + y), fill=C[sombrero], width=2)

@@ -16,7 +16,7 @@ FONETICA = {"Lustig": "Lústig", "Victor": "Víctor", "Eiffel": "Eifel", "Poisso
 
 
 def trozos(md, tope=110):
-    """[(parte, texto, pausa)] a partir de las líneas '>' del guion."""
+    """[(parte, texto, pausa, habla)] a partir de las líneas '>' del guion. habla = frase dicha por un personaje."""
     out = []; parte = ""
     for l in md.splitlines():
         if l.startswith("## "): parte = re.sub(r"^\d+\. ", "", l[3:])
@@ -25,21 +25,28 @@ def trozos(md, tope=110):
         for f in fr[1:]:
             if len(g[-1]) + len(f) < tope and not l.startswith("> «"): g[-1] += " " + f
             else: g.append(f)
-        out += [[parte, t, .28] for t in g]; out[-1][2] = .6
+        out += [[parte, t, .28, l.startswith("> «")] for t in g]; out[-1][2] = .6
     for a, b in zip(out, out[1:]):
         if a[0] != b[0]: a[2] = 1.3
     return out
 
 
-def di(a):
-    n, t = a
-    os.sched_setaffinity(0, {n % os.cpu_count()})
+def fon(t):
     f = re.sub("|".join(map(re.escape, FONETICA)), lambda m: FONETICA[m[0]], t)
-    f = re.sub(r"[«»]", "", f).replace("…", ",").strip(" ,")
+    return re.sub(r"[«»]", "", f).replace("…", ",")
+
+
+def di(a):
+    n, t, habla = a
+    if habla and t[0] != "«": t = "«" + t          # el personaje conserva su voz en todas las frases de la cita
+    f = fon(t).strip(" ,")
     voz = os.environ.get("VOZ", "em_santa"); d = os.path.join(os.environ.get("TIMOS_TMP", tempfile.gettempdir()), "voz"); os.makedirs(d, exist_ok=True)
     c = f"{d}/{hashlib.md5(f'{voz}|{t[:1]}|{f}'.encode()).hexdigest()}.npy"      # solo se vuelve a narrar lo que cambia
     if not os.path.exists(c): np.save(c, sonido.voces([(n, t, f, 0)], os.environ["KOKORO_DIR"], voz)[n])
     return np.load(c)
+
+
+def un_nucleo(): os.sched_setaffinity(0, {(os.getpid()) % os.cpu_count()})
 
 
 def lineas(t, tope=350):
@@ -59,9 +66,9 @@ def cuadro(fondo, parte, t):
 
 if __name__ == "__main__":
     T = trozos(open(sys.argv[1]).read())
-    with Pool(os.cpu_count()) as p: V = p.map(di, enumerate(t for _, t, _ in T), chunksize=1)
+    with Pool(os.cpu_count(), un_nucleo) as p: V = p.map(di, [(n, x[1], x[3]) for n, x in enumerate(T)], chunksize=1)
     tmp = tempfile.mkdtemp(); fondo = marca.cabecera().crop((90, 72, 474, 288)); pistas = []; lista = ""; seg = 0
-    for n, ((parte, t, pausa), v) in enumerate(zip(T, V)):
+    for n, ((parte, t, pausa, _), v) in enumerate(zip(T, V)):
         x = np.concatenate([v, np.zeros(int(pausa * sonido.SR), np.float32)])
         q = round((seg + len(x) / sonido.SR) * 24) - round(seg * 24); seg += len(x) / sonido.SR; pistas.append(x)
         cuadro(fondo, parte, t).save(f"{tmp}/{n:03}.png"); lista += f"file '{tmp}/{n:03}.png'\nduration {q / 24:.5f}\n"
@@ -70,4 +77,4 @@ if __name__ == "__main__":
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", f"{tmp}/l.txt", "-f", "f32le", "-ar", str(sonido.SR), "-ac", "1", "-i", f"{tmp}/a.f32",
                     "-r", "24", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-15:TP=-2", "-ar", "48000", "-c:a", "aac", "-b:a", "128k",
                     "-t", f"{seg:.3f}", "-movflags", "+faststart", sys.argv[2]], check=True)
-    print(f"{len(T)} frases, {int(seg // 60)}:{int(seg % 60):02}, máx. líneas {max(len(lineas(t)) for _, t, _ in T)}")
+    print(f"{len(T)} frases, {int(seg // 60)}:{int(seg % 60):02}, máx. líneas {max(len(lineas(t)) for _, t, _, _ in T)}")

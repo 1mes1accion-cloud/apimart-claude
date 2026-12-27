@@ -98,7 +98,7 @@
 >
 > ¿Y la espera? Era la clave. Mientras la máquina «trabajaba», Lustig ganaba horas para largarse.
 >
-> Y ojo, que la caja existió: en 1929 lo detuvieron en Chicago con una encima.
+> Y ojo, que la caja existió: en 1929 lo detuvieron en Chicago, y llevaba una.
 >
 > Lo que ya no está tan claro es lo del sheriff. Dicen que le vendió una a un sheriff de Texas. Y que, cuando el sheriff lo encontró, Lustig lo convenció de que la estaba usando mal.
 

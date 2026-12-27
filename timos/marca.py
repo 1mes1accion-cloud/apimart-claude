@@ -1,6 +1,6 @@
 """Logo y cabecera de «Historia de un Timo». Uso: python marca.py"""
 from pixel import *
-import clip_fondos as F
+import fondos as F
 
 
 def logo():
