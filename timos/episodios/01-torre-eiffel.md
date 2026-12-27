@@ -2,7 +2,7 @@
 
 **Título:** El hombre que vendió la Torre Eiffel (y el detalle que nadie te cuenta)
 **Alternativas:** Vendió la Torre Eiffel. Dos veces. · El timo más famoso del mundo tiene un problema
-**Duración prevista:** unos 8-9 minutos
+**Duración prevista:** unos 8 minutos (la narración dura 7:45)
 **Idea central:** todos cuentan que Victor Lustig vendió la torre. No hay ni un documento de 1925 que lo pruebe. Quizá el gran timo sea la propia historia.
 
 ---
@@ -60,7 +60,7 @@
 ## 5. La víctima
 > Lustig no buscaba al más rico. Buscaba al más inseguro. Y lo encontró: André Poisson, un chatarrero con ganas de codearse con los grandes. Por cierto, «poisson», en francés, significa «pez».
 >
-> Pero algo no cuadraba. ¿Tanta prisa? ¿Tanto secreto? Cuentan que fue su mujer la que empezó a sospechar. El pez miraba raro el anzuelo.
+> Pero algo no cuadraba. ¿Tanta prisa? ¿Tanto secreto? El pez empezó a mirar raro el anzuelo.
 >
 > Y aquí viene lo mejor. Otro timador habría intentado parecer honrado. Lustig hizo justo lo contrario.
 >
@@ -81,7 +81,7 @@
 >
 > Prefirió perder el dinero antes que la reputación. Y ese silencio fue el segundo regalo que le hizo a Lustig.
 >
-> Porque, un tiempo después, Lustig volvió a París. Otros chatarreros. Las mismas cartas. La misma torre.
+> Porque, ese mismo año, Lustig volvió a París. Otros chatarreros. Las mismas cartas. La misma torre.
 >
 > Esta vez, cuentan, la víctima sí fue a la policía. Y el conde tuvo que desaparecer a toda prisa.
 
@@ -92,13 +92,15 @@
 >
 > Una caja de madera muy elegante, con rodillos y manivelas. Metías un billete de cien dólares, esperabas unas horas, y salían dos.
 >
-> Los dos eran auténticos. Lustig los había escondido dentro antes de empezar.
+> Los dos eran auténticos. Uno era el tuyo. El otro lo había escondido Lustig dentro, antes de empezar.
 >
 > El comprador los llevaba al banco, el banco los aceptaba, y entonces llegaba la pregunta: «¿Cuánto pide por la máquina?». Miles de dólares. A veces, decenas de miles.
 >
 > ¿Y la espera? Era la clave. Mientras la máquina «trabajaba», Lustig ganaba horas para largarse.
 >
-> Dicen que hasta le vendió una a un sheriff de Texas. Y que, cuando el sheriff lo encontró, Lustig lo convenció de que la estaba usando mal.
+> Y ojo, que la caja existió: en 1929 lo detuvieron en Chicago con una encima.
+>
+> Lo que ya no está tan claro es lo del sheriff. Dicen que le vendió una a un sheriff de Texas. Y que, cuando el sheriff lo encontró, Lustig lo convenció de que la estaba usando mal.
 
 *Imagen: corte transversal de la caja con el truco a la vista, reloj, sheriff girando la manivela.*
 
@@ -111,24 +113,24 @@
 >
 > Ese era el timo. Los cinco mil.
 >
-> ¿Ocurrió de verdad? Hay historiadores que lo dudan. Quédate con esa duda, porque ahora nos hace falta.
+> ¿Ocurrió de verdad? No hay ni un papel de la época que lo confirme. Quédate con esa duda, porque ahora nos hace falta.
 
 *Imagen: despacho en penumbra, maletín que va y vuelve, cinco fajos sobre la mesa.*
 
 ## 9. La caída
 > Lo que sí está documentado es el final.
 >
-> En los años treinta, Lustig se pasó a la falsificación. Con un grabador llamado William Watts, puso en circulación más de dos millones de dólares falsos.
+> En los años treinta, Lustig se pasó a la falsificación. Con dos socios de Nebraska, pasó cinco años llenando el país de billetes falsos.
 >
 > En mayo de 1935, el Servicio Secreto lo detuvo en Nueva York. Llevaba encima una llave. La llave abría una taquilla en el metro de Times Square. Y en la taquilla había unos cincuenta mil dólares falsos… y las planchas para imprimirlos.
 >
-> El uno de septiembre, antes del juicio, ató unas sábanas y se descolgó por una ventana de la prisión, en pleno Manhattan.
+> El uno de septiembre, un día antes del juicio, fingió que estaba enfermo. Y se descolgó con una cuerda por la fachada de la prisión, en pleno Manhattan.
 >
 > Le duró cuatro semanas. Lo cazaron en Pittsburgh.
 >
-> Lo condenaron a veinte años y acabó en Alcatraz. Murió preso, en 1947. Y en su certificado de defunción, en la casilla del oficio, alguien escribió: «Aprendiz de vendedor».
+> Le cayeron veinte años y acabó en Alcatraz. Murió preso, en 1947. Y en su certificado de defunción, en la casilla del oficio, alguien escribió: «Aprendiz de vendedor… y falsificador».
 
-*Imagen: imprenta, taquilla, fachada con sábanas, celda, el certificado con zoom lento.*
+*Imagen: imprenta, taquilla, fachada con cuerda, celda, el certificado con zoom lento.*
 
 ## 10. El detalle
 > Y ahora, el detalle que te prometí.
@@ -139,7 +141,9 @@
 >
 > El relato más antiguo que se conoce es un libro de 1961. Treinta y seis años después de la supuesta venta. Con Lustig ya muerto. Y basado en los recuerdos de un agente que ayudó a detenerlo en Nueva York… pero que no vio nada de lo que pasó en París.
 >
-> Ni siquiera sabemos quién era Lustig. Decía haber nacido en Hostinné, un pueblo de la actual República Checa. Un investigador buscó su nombre en la escuela del pueblo. No estaba.
+> ¿Y André Poisson, la víctima? Nadie ha encontrado rastro de él fuera de esta historia. Un pez que se llamaba Pez.
+>
+> Ni siquiera está claro de dónde salió Lustig. En la cárcel dijo que había nacido en Hostinné, un pueblo de la actual República Checa. Otra ficha dice que en Viena. Hay una biografía que le cuenta la infancia entera en ese pueblo. Y hay quien lo buscó en los archivos del pueblo y no encontró nada.
 >
 > Puede que ocurriera. Puede que ocurriera a medias. O puede que Lustig se lo inventara, y lo fuera contando él mismo.
 >
@@ -162,21 +166,28 @@
 
 ---
 
+## Shorts que salen de aquí
+1. **El soborno** (parte 5): por qué pedir dinero lo hizo parecer honrado.
+2. **La máquina de billetes** (parte 7): el truco de la caja, con el corte transversal.
+3. **El detalle** (parte 10): «¿Y si no la vendió?», para llevar al vídeo largo.
+
 ## En qué se apoya cada parte
+
+Leídas enteras el 27-12-2026: [Wikipedia][w] y [Sinister Crimes][s]. Las webs de Smithsonian, la Torre Eiffel y el Mob Museum rechazan el acceso automático: de ellas solo he visto extractos.
 
 | Afirmación | Estado | Fuente |
 |---|---|---|
-| Relato de la venta: cargo falso, chatarreros, Poisson, Viena, segundo intento | **Tradición, sin pruebas de la época**; el guion lo presenta como «según la historia» | [Tour Eiffel](https://www.toureiffel.paris/en/news/history-and-culture/who-sold-eiffel-tower), [Smithsonian](https://www.smithsonianmag.com/history/man-who-sold-eiffel-tower-twice-180958370/) |
-| Primer relato conocido en 1961; sin prensa ni informes de 1925; nunca acusado por ello | Coinciden varias fuentes secundarias | [Sinister Crimes](https://sinistercrimes.com/victor-lustig/), [Materium](https://materium.tv/en/cases/victor-lustig-sold-the-eiffel-tower/) |
-| Sin rastro en la escuela de Hostinné | Investigador Tomáš Anděl, citado por Smithsonian | [Smithsonian](https://www.smithsonianmag.com/history/man-who-sold-eiffel-tower-twice-180958370/) |
-| Permiso de 20 años, radio y prórroga desde 1910 | Coinciden varias fuentes | [French Moments](https://frenchmoments.eu/eiffel-tower-was-saved/) |
-| Máquina de billetes | Coinciden en el truco; varían precios y el caso del sheriff («dicen») | [Wikipedia](https://en.wikipedia.org/wiki/Victor_Lustig) |
-| Al Capone | **Dudoso**, y el guion lo dice | [Commonplace Fun Facts](https://commonplacefacts.com/2025/04/30/victor-lustig-sold-eiffel-tower/) |
-| Detención, taquilla, fuga, Pittsburgh y muerte en 1947 | Coinciden varias fuentes | [Mob Museum](https://themobmuseum.org/blog/the-long-con-of-underworld-grifter-count-victor-lustig/), [Futura](https://www.futura-sciences.com/en/in-1935-secret-service-agents-in-new-york-arrested-a-con-man-for-printing-fake-100-bills-victor-lustig-the-man-said-to-have-sold-the-eiffel-tower-died-a-federal-prisoner-12-years-later_903283/) |
-| Sospechas de la mujer de Poisson y truco del soborno | Tradición; el soborno sale en varias fuentes, la mujer en una | [Wikipedia](https://en.wikipedia.org/wiki/Victor_Lustig) |
-| Que Lustig se quejara del sueldo de funcionario | **Pendiente**: no lo he encontrado en ninguna fuente; si no aparece, se quita | por contrastar |
-| Cuánto tardó en volver a París | **Pendiente**: una fuente dice un mes; por eso el guion dice «un tiempo después» | por contrastar |
+| La venta: cargo falso, chatarreros, soborno y queja por el sueldo, Austria, segundo intento ese mismo año | **Tradición, sin pruebas de la época**; el guion dice «según la historia» | [Wikipedia][w], [Sinister Crimes][s] |
+| Que Poisson desconfiara antes del soborno | Tradición, solo en extractos | [búsqueda, sin abrir](https://enigmatruecrime.com/2026/08/15/victor-lustig-sold-eiffel-tower/) |
+| Primer relato en un libro de 1961; sin prensa ni informes; nunca acusado; sin rastro de Poisson | Confirmado en una fuente completa y varios extractos | [Sinister Crimes][s], [Materium](https://materium.tv/en/cases/victor-lustig-sold-the-eiffel-tower/) |
+| Origen dudoso: Hostinné, Viena, sin rastro en los archivos; biografía de Sandford con infancia detallada | **Las fuentes se contradicen**, y el guion lo dice | [Sinister Crimes][s], [Wikipedia][w] |
+| Caja de billetes: unas seis horas, billete auténtico dentro | Confirmado en dos | [Wikipedia][w], [Sinister Crimes][s] |
+| Detenido en Chicago en 1929 con una caja | Confirmado en dos (citan el New York Times del 6-7-1929) | [Wikipedia][w], [Sinister Crimes][s] |
+| Sheriff de Texas y Al Capone | **Sin documentos de la época**, y el guion lo dice | [Sinister Crimes][s] |
+| Detención (mayo de 1935), taquilla, fuga, Pittsburgh, 15 + 5 años, Alcatraz, muerte y certificado | Confirmado en dos | [Wikipedia][w], [Sinister Crimes][s] |
+| Permiso de 20 años, radio y prórroga desde 1910 | Confirmado | [Wikipedia: Eiffel Tower](https://en.wikipedia.org/wiki/Eiffel_Tower), [French Moments](https://frenchmoments.eu/eiffel-tower-was-saved/) |
 
-Consultado el 27-12-2026 mediante extractos de búsqueda; faltan por abrir las páginas completas.
+[w]: https://en.wikipedia.org/wiki/Victor_Lustig
+[s]: https://sinistercrimes.com/victor-lustig/
 
 **Aviso para la descripción:** «Los diálogos, documentos y titulares están recreados. La voz y las animaciones se generan con herramientas digitales.»

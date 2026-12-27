@@ -6,6 +6,7 @@ Vídeos horizontales generados solo con código (sin créditos ni marcas de agua
 
 - `TEMAS.md`: listado de episodios y su estado.
 - `episodios/`: guiones con sus fuentes.
+- `narracion.py`: narra un guion con subtítulos para escucharlo antes de animarlo.
 - `marca/`: logo y cabecera (se regeneran con `marca.py`).
 - `pixel.py`: motor gráfico, personajes y objetos reutilizables.
 - `sonido.py`: voz, música y efectos.
