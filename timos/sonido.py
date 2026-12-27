@@ -9,9 +9,12 @@ rng = np.random.default_rng(7)
 def voces(frases, dir_modelo, voz="em_alex", vel=1.0):
     from kokoro_onnx import Kokoro
     k = Kokoro(f"{dir_modelo}/m.onnx", f"{dir_modelo}/voices.bin")
+    # voz: un nombre ("em_alex") o una mezcla ("em_alex:0.55+bm_george:0.45")
+    partes = [(p.split(":") + ["1"])[:2] for p in voz.split("+")]
+    estilo = sum(float(w) * k.get_voice_style(n) for n, w in partes).astype(np.float32)
     out = {}
     for i, t, f, _ in frases:
-        x, r = k.create(f or t, voice=voz, lang="es", speed=vel)
+        x, r = k.create(f or t, voice=estilo, lang="es", speed=vel)
         assert r == SR
         n = np.where(np.abs(x) > 0.006)[0]
         x = x[max(0, n[0] - int(.08 * r)): n[-1] + int(.12 * r)]

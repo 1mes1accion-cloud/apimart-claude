@@ -1,5 +1,5 @@
 """Clip de prueba: Victor Lustig y la Torre Eiffel.
-Uso: KOKORO_DIR=/ruta/modelos python clip_eiffel.py salida.mp4
+Uso: KOKORO_DIR=/ruta/modelos [VOZ=em_santa] python clip_eiffel.py salida.mp4
      python clip_eiffel.py --hoja hoja.png [t0 t1 n]   (hoja de fotogramas para revisar)
 """
 import hashlib, math, os, random, subprocess, sys
@@ -15,12 +15,13 @@ FPS = 24
 TMP = os.environ.get("TIMOS_TMP", "/tmp/timos"); os.makedirs(TMP, exist_ok=True)
 
 # ---------- voz y tiempos ----------
-CACHE = f"{TMP}/voces-{hashlib.md5(repr(FRASES).encode()).hexdigest()[:8]}.npz"
+NARRADOR = os.environ.get("VOZ", "em_alex")
+CACHE = f"{TMP}/voces-{hashlib.md5((NARRADOR + repr(FRASES)).encode()).hexdigest()[:8]}.npz"
 
 
 def carga_voces():
     if not os.path.exists(CACHE):
-        np.savez(CACHE, **sonido.voces(FRASES, os.environ["KOKORO_DIR"]))
+        np.savez(CACHE, **sonido.voces(FRASES, os.environ["KOKORO_DIR"], NARRADOR))
     return dict(np.load(CACHE))
 
 
