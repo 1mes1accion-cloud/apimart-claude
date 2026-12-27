@@ -14,6 +14,9 @@ Vídeos horizontales generados solo con código (sin créditos ni marcas de agua
 - `sonido.py`: voz, nueve piezas de música propias y efectos.
 - `montaje.py`: une guion, voz, escenas, subtítulos y sonido.
 - `ep01.py`: escenas del episodio 1.
+- `ep01_cortos.py`: los tres Shorts del episodio 1 (`soborno`, `maquina`, `pruebas`); reutilizan su voz y sus escenas en vertical.
+- `ep01_miniatura.py`: las miniaturas. Uso: `python3 timos/ep01_miniatura.py carpeta`.
+- `episodios/01-publicacion.md`: título, descripción, capítulos y orden de publicación.
 - `guion_eiffel.py` y `clip_eiffel.py`: clip de prueba de la Torre Eiffel.
 
 ## Instalar
@@ -43,6 +46,8 @@ for k in 0 1 2 3; do python3 timos/ep01.py --video ~/timos-tmp/ep01 $k/4 & done;
 ```bash
 python3 timos/ep01.py --sonido ~/timos-tmp/ep01.wav && python3 timos/ep01.py --une ~/timos-tmp/ep01 ~/timos-tmp/ep01.wav outputs/episodio-1.mp4
 ```
+
+Los Shorts usan las mismas opciones, con el nombre delante: `python3 timos/ep01_cortos.py soborno --video carpeta 0/1`. Los subtítulos para YouTube: `python3 timos/ep01.py --srt subtitulos.srt`.
 
 Para revisar sin renderizar: `python3 timos/ep01.py --planos hoja.png 0 10` (tres fotogramas por escena) o `--hoja hoja.png 30 40 12` (12 fotogramas entre los segundos 30 y 40). El clip de prueba se genera con `python3 timos/clip_eiffel.py outputs/prueba-torre-eiffel.mp4`.
 

@@ -1216,6 +1216,9 @@ def torre_carton():
     im = capa(110, 160); d = lapiz(im); d.line((56, 40, 96, 158), fill=C["tan"], width=4); d.line((56, 100, 84, 158), fill=C["tan"], width=3); tw = torre(150); pega(im, contorno(ampl(tw), "cream"), 55 - tw.width // 2 - 2, 4); return contorno(im)
 
 
+ANO_X = 270
+
+
 def s_decorado(t):
     a = ini(92); c = cuando(92, "no vendió"); h = cuando(92, "vendernos"); s = cuando(93, "más de"); im = Image.new("RGBA", (W, H), C["choco"]); d = lapiz(im); [d.line((0, y, W, y), fill=C["ink"]) for y in range(6, 190, 14)]; [d.line((x, 0, x, 188), fill=C["ink"]) for x in range(20, W, 60)]; sube = sale(t - c - .2, .9) if t > c + .2 else 0; f = paris(t, h=0, tx=192).crop((30, 0, 354, 188)); pega(im, f, 30, -196 * sube); d = lapiz(im)
     [d.line((x, 0, x, 188 - 196 * sube - 188 + 2), fill=C["cream"]) for x in (60, 324)] if sube < 1 else None
@@ -1225,7 +1228,7 @@ def s_decorado(t):
     telon(im, 0, t); L = t > h - .4
     if L: im = luz(im, 150, 130, 70, "ink", 60); entra(im, persona("lustig", "senala" if t < s else "pie", brazo=4), t, h - .4, 122, 118, -150); cae(im, cartel("SE VENDE", 16), t, h, 192, 26)
     if L and t > h + .3: texto(im, 193, 88, "ESTA HISTORIA", 16, "gold", centro=True, sombra="ink")
-    if t > s: an = min(2026, 1961 + int((t - s) * 40)); texto(im, 270, 116, str(an), 24, "cream", centro=True, sombra="wine"); [pega(im, moneda(6, math.cos(t * 6 + j)), 200 + (j * 37) % 150, 110 + 70 * ((t * .9 + j / 7) % 1)) for j in range(7)]
+    if t > s: an = min(2026, 1961 + int((t - s) * 40)); texto(im, ANO_X, 116, str(an), 24, "cream", centro=True, sombra="wine"); [pega(im, moneda(6, math.cos(t * 6 + j)), 200 + (j * 37) % 150, 110 + 70 * ((t * .9 + j / 7) % 1)) for j in range(7)]
     return tiembla(im, t, c + 1.3, 6)
 
 

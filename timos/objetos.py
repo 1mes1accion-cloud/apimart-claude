@@ -3,8 +3,8 @@ from fondos import *
 
 
 def placa(s, col="white", fondo="ink", borde=None, t=8):
-    w = ancho(s, t) + 8; c = capa(w + 2, t + 10); d = lapiz(c)
-    d.rectangle((1, 1, w, t + 8), fill=C[fondo], outline=C[borde or fondo]); texto(c, 4, 3, s, t, col, None)
+    w = ancho(s, t) + 8; m = t // 4 if t > 8 and tilde(s) else 0; c = capa(w + 2, t + 10 + m); d = lapiz(c)
+    d.rectangle((1, 1, w, t + 8 + m), fill=C[fondo], outline=C[borde or fondo]); texto(c, 4, 3 + m, s, t, col, None)
     return contorno(c)
 
 
@@ -20,8 +20,8 @@ def bocadillo(w, h, cola=14, abajo=True, pensar=False, col="white"):
 
 
 def dice(im, x, y, lineas, cola=14, abajo=True, pensar=False, col="ink", fondo="white", t=8):
-    w = max(ancho(l, t) for l in lineas) + 12; b = bocadillo(w, (t + 4) * len(lineas) + 8, cola, abajo, pensar, fondo)
-    for k, l in enumerate(lineas): texto(b, 1 + (w - ancho(l, t)) // 2, (6 if abajo else 17) + k * (t + 4), l, t, col, None)
+    w = max(ancho(l, t) for l in lineas) + 12; m = 3 if t > 8 and tilde(lineas[0]) else 0; b = bocadillo(w, (t + 4) * len(lineas) + 8 + m, cola, abajo, pensar, fondo)
+    for k, l in enumerate(lineas): texto(b, 1 + (w - ancho(l, t)) // 2, (6 if abajo else 17) + m + k * (t + 4), l, t, col, None)
     pega(im, b, x, y); return b.width
 
 

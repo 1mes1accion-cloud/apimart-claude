@@ -97,17 +97,21 @@ def ancho(s, t=8):
     return int(fuente(t).getlength(s))
 
 
+def tilde(s): return any(ch in "ÁÉÍÓÚÑ" for ch in s)
+
+
+def letras(d, x, y, s, t, col):
+    """Escribe s; la fuente encoge las mayúsculas con tilde, así que la tilde se dibuja aparte (ocupa 3/8 de t por encima)."""
+    u = t // 8; d.text((x, y), s.translate(str.maketrans("ÁÉÍÓÚÑ", "AEIOUN")), font=fuente(t), fill=C[col])
+    for k, ch in enumerate(s):
+        ax = x + k * t
+        if ch in "ÁÉÍÓÚ": d.rectangle((ax + 4 * u, y - 3 * u, ax + 6 * u - 1, y - 2 * u - 1), fill=C[col]); d.rectangle((ax + 3 * u, y - 2 * u, ax + 5 * u - 1, y - u - 1), fill=C[col])
+        elif ch == "Ñ": d.rectangle((ax + u, y - 2 * u, ax + 5 * u - 1, y - u - 1), fill=C[col])
+
+
 def texto(im, x, y, s, t=8, col="white", borde="ink", centro=False, sombra=None):
-    c = capa(ancho(s, t) + 4, t + 8)
-    d, u, base = lapiz(c), t // 8, s.translate(str.maketrans("ÁÉÍÓÚÑ", "AEIOUN"))
-    d.text((1, 4), base, font=fuente(t), fill=C[col])
-    for k, ch in enumerate(s):  # la fuente encoge las mayúsculas con tilde: se dibuja aparte
-        if ch in "ÁÉÍÓÚ":
-            ax = 1 + k * t + 3 * u
-            d.rectangle((ax + u, 4 - 3 * u, ax + 2 * u - 1 + u, 4 - 2 * u - 1), fill=C[col])
-            d.rectangle((ax, 4 - 2 * u, ax + 2 * u - 1, 4 - u - 1), fill=C[col])
-        elif ch == "Ñ":
-            d.rectangle((1 + k * t + u, 4 - 2 * u, 1 + k * t + 5 * u - 1, 4 - u - 1), fill=C[col])
+    m = max(4, 3 * (t // 8) + 2); c = capa(ancho(s, t) + 4, t + 4 + m)
+    letras(lapiz(c), 1, m, s, t, col); y -= m - 4
     y -= 2
     if borde:
         c = contorno(c, borde)
@@ -139,10 +143,11 @@ def gira(sp, ang, esc=1.0):
 
 def sello(s, col="red", t=16, ang=8, esc=1.0):
     w = ancho(s, t) + 16
-    c = capa(w, t + 16)
+    m = 2 * (t // 8) if tilde(s) else 0
+    c = capa(w, t + 16 + m)
     d = lapiz(c)
-    d.rectangle((0, 0, w - 1, t + 15), fill=C["cream"], outline=C[col], width=3)
-    d.text((9, 9), s, font=fuente(t), fill=C[col])
+    d.rectangle((0, 0, w - 1, t + 15 + m), fill=C["cream"], outline=C[col], width=3)
+    letras(d, 9, 9 + m, s, t, col)
     return gira(contorno(c), ang, esc)
 
 
