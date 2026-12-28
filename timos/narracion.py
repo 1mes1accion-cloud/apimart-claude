@@ -16,7 +16,9 @@ FONETICA = {"Lustig": "Lústig", "Victor": "Víctor", "Eiffel": "Eifel", "Poisso
             "1820": "mil ochocientos veinte", "1821": "mil ochocientos veintiuno", "1822": "mil ochocientos veintidós", "1823": "mil ochocientos veintitrés",
             "1826": "mil ochocientos veintiséis", "1845": "mil ochocientos cuarenta y cinco", "2020": "dos mil veinte",
             "MacGregor": "Magrégor", "Poyais": "Poyáis", "Gregor": "Grégor", "George Frederic": "Yorch Fréderic", "Glasgow": "Glásgou", "James Hastie": "Yeims Jeisti", "Hastie": "Jeisti",
-            "Damian Clavel": "Damián Clavel", "Ponzi": "Pontsi"}
+            "Damian Clavel": "Damián Clavel", "Ponzi": "Pontsi",
+            "1869": "mil ochocientos sesenta y nueve", "1873": "mil ochocientos setenta y tres", "1876": "mil ochocientos setenta y seis", "1878": "mil ochocientos setenta y ocho",
+            "1881": "mil ochocientos ochenta y uno", "Spitzeder": "Espítseder", "Adele": "Adéle", "Múnich": "Múnik", "Auteuil": "Otéi", "madame": "madám"}
 
 
 def trozos(md, tope=110):
