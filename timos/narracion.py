@@ -31,7 +31,8 @@ FONETICA = {"Lustig": "Lústig", "Victor": "Víctor", "Eiffel": "Eifel", "Poisso
             "1856": "mil ochocientos cincuenta y seis", "1898": "mil ochocientos noventa y ocho", "1902": "mil novecientos dos", "1903": "mil novecientos tres",
             "1906": "mil novecientos seis", "1918": "mil novecientos dieciocho", "1302": "mil trescientos dos", "1202": "mil doscientos dos",
             "Thérèse": "Terés", "Humbert": "Umbér", "Frédéric": "Frederík", "Crawford": "Cróford", "Toulouse": "Tulús", "Parmentier": "Parmantié", "Duret": "Diuré",
-            "Waldeck-Rousseau": "Valdék Rusó", "Regnier": "Reñié", "Le Matin": "Le Matán", "Broadway": "Bróduei", "Morgan": "Mórgan"}
+            "Waldeck-Rousseau": "Valdék Rusó", "Regnier": "Reñié", "Le Matin": "Le Matán", "Broadway": "Bróduei", "Morgan": "Mórgan",
+            "1908": "mil novecientos ocho", "1922": "mil novecientos veintidós", "Köpenick": "Képenik", "Wilhelm": "Víljelm", "Voigt": "Fókt", "Langerhans": "Lánguerjans", "Wismar": "Vísmar"}
 
 
 def trozos(md, tope=110):
