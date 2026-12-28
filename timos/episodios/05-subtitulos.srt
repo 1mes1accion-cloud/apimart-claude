@@ -1,0 +1,956 @@
+1
+00:00:00,060 --> 00:00:03,030
+Londres, diciembre de 1924.
+
+2
+00:00:03,030 --> 00:00:05,730
+Un señor muy elegante entra en una imprenta.
+
+3
+00:00:05,730 --> 00:00:07,705
+Y encarga billetes portugueses.
+
+4
+00:00:07,785 --> 00:00:09,515
+No falsos. De los buenos:
+
+5
+00:00:09,515 --> 00:00:12,827
+con las planchas y la imprenta que
+usa el Banco de Portugal.
+
+6
+00:00:13,227 --> 00:00:14,538
+Solo hay un problema.
+
+7
+00:00:14,538 --> 00:00:16,777
+El Banco de Portugal no sabe nada.
+
+8
+00:00:17,177 --> 00:00:21,345
+Lo había planeado un hombre de
+veintiocho años, Artur Alves dos Reis.
+
+9
+00:00:21,425 --> 00:00:25,124
+Y casi siempre se cuenta como el
+golpe perfecto de un genio.
+
+10
+00:00:25,524 --> 00:00:27,903
+Pero hemos leído los papeles del juicio.
+
+11
+00:00:27,903 --> 00:00:30,780
+Y el genio mete la pata una
+vez, y otra, y otra.
+
+12
+00:00:30,860 --> 00:00:33,449
+Lo increíble es quién se lo va arreglando.
+
+13
+00:00:37,249 --> 00:00:41,429
+Alves dos Reis nació en Lisboa, en 1896.
+
+14
+00:00:41,429 --> 00:00:45,513
+De joven quiso irse a Angola, que
+entonces era colonia portuguesa.
+
+15
+00:00:45,593 --> 00:00:47,323
+Pero sin título no era nadie.
+
+16
+00:00:47,323 --> 00:00:48,780
+Así que se hizo uno.
+
+17
+00:00:49,179 --> 00:00:52,060
+De la Escuela Politécnica de
+Ingeniería de Oxford.
+
+18
+00:00:52,060 --> 00:00:53,177
+Que no existía.
+
+19
+00:00:53,257 --> 00:00:55,907
+Y, ya puesto, no se
+conformó con una carrera.
+
+20
+00:00:55,907 --> 00:00:57,830
+Física, química, geología.
+
+21
+00:00:57,910 --> 00:01:01,673
+Matemáticas, matemáticas puras y
+matemáticas aplicadas.
+
+22
+00:01:02,073 --> 00:01:03,723
+Un notario dio fe de la copia.
+
+23
+00:01:03,723 --> 00:01:05,503
+Y en Angola nadie preguntó.
+
+24
+00:01:05,503 --> 00:01:07,350
+Lo peor es que se le daba bien.
+
+25
+00:01:07,430 --> 00:01:10,260
+Arregló locomotoras que otros
+daban por muertas.
+
+26
+00:01:10,260 --> 00:01:13,497
+Con veintidós años era
+ingeniero jefe en funciones.
+
+27
+00:01:14,597 --> 00:01:17,040
+De vuelta en Lisboa, compró una compañía
+
+28
+00:01:17,040 --> 00:01:19,426
+de ferrocarriles con cheques sin fondos.
+
+29
+00:01:19,506 --> 00:01:22,629
+Eran de un banco de Nueva York,
+y viajaban en barco.
+
+30
+00:01:22,709 --> 00:01:25,409
+Tiempo de sobra para
+quedarse con la empresa,
+
+31
+00:01:25,409 --> 00:01:28,008
+y pagarla con el dinero de
+la propia empresa.
+
+32
+00:01:28,408 --> 00:01:31,828
+En julio de 1924 acabó en la cárcel.
+
+33
+00:01:31,828 --> 00:01:33,642
+Cincuenta y cuatro días.
+
+34
+00:01:34,042 --> 00:01:36,994
+Y allí se puso a estudiar el
+Banco de Portugal.
+
+35
+00:01:37,394 --> 00:01:38,584
+Vio dos cosas. Una:
+
+36
+00:01:38,584 --> 00:01:41,984
+la ley antigua le dejaba imprimir
+el doble de su capital,
+
+37
+00:01:41,984 --> 00:01:43,888
+y ya iba por más de cien veces.
+
+38
+00:01:43,968 --> 00:01:44,508
+Y dos:
+
+39
+00:01:44,508 --> 00:01:47,858
+nadie comprobaba si había dos
+billetes con el mismo número.
+
+40
+00:01:48,258 --> 00:01:51,638
+Así que la pregunta no era cómo
+falsificar un billete.
+
+41
+00:01:51,638 --> 00:01:54,474
+Era cómo conseguir que se lo
+hicieran los de verdad.
+
+42
+00:01:55,574 --> 00:01:56,434
+Salió en agosto.
+
+43
+00:01:56,434 --> 00:01:58,633
+Y escribió un contrato secreto.
+
+44
+00:01:58,713 --> 00:02:03,113
+Decía que unos financieros iban a
+prestarle un millón de libras a Angola,
+
+45
+00:02:03,113 --> 00:02:04,438
+que estaba en la ruina.
+
+46
+00:02:04,518 --> 00:02:08,408
+Y que, a cambio, el Banco de Portugal
+les dejaba fabricar billetes.
+
+47
+00:02:08,408 --> 00:02:10,052
+Lo de la ruina era verdad.
+
+48
+00:02:10,452 --> 00:02:11,562
+Los sellos también.
+
+49
+00:02:11,562 --> 00:02:14,132
+Llevó un papel al notario, y
+a tres consulados.
+
+50
+00:02:14,132 --> 00:02:15,174
+Todos sellaron.
+
+51
+00:02:15,254 --> 00:02:18,754
+Luego separó la hoja de los sellos,
+y la unió a otro contrato.
+
+52
+00:02:18,754 --> 00:02:20,297
+Con cinta y con lacre.
+
+53
+00:02:20,377 --> 00:02:22,476
+El lacre da mucha confianza.
+
+54
+00:02:22,876 --> 00:02:24,786
+¿Y las firmas de los jefes del banco?
+
+55
+00:02:24,786 --> 00:02:27,036
+Las calcó. No tuvo que ir muy lejos.
+
+56
+00:02:27,036 --> 00:02:28,516
+Venían en los billetes.
+
+57
+00:02:29,616 --> 00:02:31,036
+Buscó tres socios.
+
+58
+00:02:31,036 --> 00:02:34,402
+José Bandeira, hermano del
+embajador portugués en Holanda.
+
+59
+00:02:34,482 --> 00:02:37,456
+Adolph Hennies, un alemán que
+no se llamaba Hennies.
+
+60
+00:02:37,536 --> 00:02:40,159
+Y Karel Marang, un holandés con una tarjeta
+
+61
+00:02:40,159 --> 00:02:42,301
+que decía «cónsul general de Persia».
+
+62
+00:02:42,701 --> 00:02:44,778
+Marang es el señor elegante.
+
+63
+00:02:44,858 --> 00:02:46,958
+La imprenta era Waterlow e Hijos,
+
+64
+00:02:46,958 --> 00:02:50,093
+y lo recibió el jefe en persona,
+sir William Waterlow.
+
+65
+00:02:50,493 --> 00:02:52,433
+Y aquí llega el primer fallo.
+
+66
+00:02:52,433 --> 00:02:55,706
+Los billetes que llevaba de
+muestra no eran de Waterlow.
+
+67
+00:02:55,786 --> 00:02:57,650
+Los hacía la competencia.
+
+68
+00:02:58,050 --> 00:03:00,780
+Pero allí le enseñaron uno que sí era suyo.
+
+69
+00:03:00,780 --> 00:03:03,840
+El de quinientos escudos, con la
+cara de Vasco de Gama.
+
+70
+00:03:03,920 --> 00:03:06,402
+Y Marang dijo que ese también le valía.
+
+71
+00:03:06,802 --> 00:03:11,226
+Como el que va a buscar su coche, y se lleva
+el de al lado porque le gusta más.
+
+72
+00:03:12,326 --> 00:03:16,766
+El hombre de Waterlow en Lisboa se olió
+algo raro, y mandó un telegrama:
+
+73
+00:03:16,766 --> 00:03:20,121
+«El Banco de Portugal no tiene nada
+que ver con este asunto».
+
+74
+00:03:20,521 --> 00:03:22,461
+Le contestaron desde Londres:
+
+75
+00:03:22,461 --> 00:03:25,862
+«No haga nada, no diga nada, espere
+la visita del caballero».
+
+76
+00:03:26,262 --> 00:03:28,892
+Aun así, sir William quiso asegurarse.
+
+77
+00:03:28,892 --> 00:03:32,606
+Escribió al gobernador del Banco de
+Portugal, para pedirle permiso.
+
+78
+00:03:32,686 --> 00:03:34,017
+Muy bien hecho.
+
+79
+00:03:34,317 --> 00:03:35,907
+Y le dio la carta a Marang.
+
+80
+00:03:35,907 --> 00:03:37,269
+Para que la llevara él.
+
+81
+00:03:38,469 --> 00:03:40,309
+La respuesta fue estupenda.
+
+82
+00:03:40,309 --> 00:03:43,320
+El gobernador autorizaba el
+pedido con mucho gusto.
+
+83
+00:03:43,400 --> 00:03:45,712
+La había escrito Alves dos Reis.
+
+84
+00:03:46,512 --> 00:03:49,522
+En enero, sir William mandó
+otra nota al gobernador.
+
+85
+00:03:49,522 --> 00:03:50,102
+Esa, por correo.
+
+86
+00:03:50,102 --> 00:03:52,536
+Consta que salió de la imprenta.
+
+87
+00:03:52,616 --> 00:03:54,656
+En el banco no apareció nunca.
+
+88
+00:03:54,656 --> 00:03:58,000
+Si alguien llega a abrirla, este
+vídeo dura tres minutos.
+
+89
+00:03:59,100 --> 00:04:01,560
+Precio del pedido: mil quinientas libras.
+
+90
+00:04:01,560 --> 00:04:05,465
+A cambio, doscientos mil billetes, que
+valían más o menos un millón.
+
+91
+00:04:05,865 --> 00:04:06,945
+Segundo fallo.
+
+92
+00:04:06,945 --> 00:04:09,925
+Cada billete llevaba la firma de
+un director del banco.
+
+93
+00:04:09,925 --> 00:04:11,910
+Y no sabían cómo se llamaban.
+
+94
+00:04:11,990 --> 00:04:14,340
+Así que se lo preguntaron a la imprenta.
+
+95
+00:04:14,340 --> 00:04:16,073
+Y la imprenta les dio la lista.
+
+96
+00:04:16,473 --> 00:04:18,333
+Tercer fallo: los números.
+
+97
+00:04:18,333 --> 00:04:22,796
+Noventa mil billetes llevaban unas letras
+que el banco no había usado nunca.
+
+98
+00:04:22,876 --> 00:04:24,654
+No se podían ni enseñar.
+
+99
+00:04:25,054 --> 00:04:26,974
+Y además olían a tinta.
+
+100
+00:04:26,974 --> 00:04:30,844
+Cuentan que Reis los lavó con zumo de
+limón, y se pusieron rojizos.
+
+101
+00:04:30,924 --> 00:04:33,278
+Probó con glicerina. Y encogieron.
+
+102
+00:04:34,378 --> 00:04:35,828
+Los demás sí funcionaban.
+
+103
+00:04:35,828 --> 00:04:37,978
+En primavera ya corrían por el país.
+
+104
+00:04:37,978 --> 00:04:39,528
+Y los rumores, también.
+
+105
+00:04:39,608 --> 00:04:42,848
+Uno de los billetes llegó a una
+oficina del Banco de Portugal,
+
+106
+00:04:42,848 --> 00:04:45,482
+para que lo examinaran. Lo miraron bien.
+
+107
+00:04:45,562 --> 00:04:47,298
+Era igual que los suyos.
+
+108
+00:04:47,698 --> 00:04:52,528
+El seis de mayo de 1925, el banco
+lo anunció en el periódico:
+
+109
+00:04:52,528 --> 00:04:55,642
+no circulan billetes falsos de
+quinientos escudos.
+
+110
+00:04:56,042 --> 00:04:58,082
+Un falsificador sueña con muchas cosas.
+
+111
+00:04:58,082 --> 00:05:00,872
+Pero que el banco le ponga un anuncio...
+
+112
+00:05:01,672 --> 00:05:05,669
+La imprenta, tan atenta como siempre,
+le mandó el recorte a Marang.
+
+113
+00:05:06,069 --> 00:05:10,386
+El mismo Marang que en marzo había
+llevado treinta mil billetes a Lisboa.
+
+114
+00:05:10,466 --> 00:05:14,006
+Aprovechó el viaje para ir a un
+congreso de la Cruz Roja.
+
+115
+00:05:14,006 --> 00:05:16,618
+Y el Gobierno portugués le puso una medalla.
+
+116
+00:05:17,718 --> 00:05:20,208
+Colar billetes uno a uno es muy lento.
+
+117
+00:05:20,208 --> 00:05:23,017
+Así que Reis pidió permiso
+para abrir un banco.
+
+118
+00:05:23,417 --> 00:05:25,257
+La comisión dijo primero que no.
+
+119
+00:05:25,257 --> 00:05:27,177
+Luego, que no hacía falta.
+
+120
+00:05:27,177 --> 00:05:29,782
+Y a la tercera vez que le
+preguntaron, que bueno.
+
+121
+00:05:29,862 --> 00:05:31,042
+¿Quién la presidía?
+
+122
+00:05:31,042 --> 00:05:33,305
+El gobernador del Banco de Portugal.
+
+123
+00:05:33,705 --> 00:05:35,435
+Reis se compró un palacio.
+
+124
+00:05:35,435 --> 00:05:38,025
+En Angola lo recibieron como a un salvador.
+
+125
+00:05:38,025 --> 00:05:39,942
+Pero su plan final era mejor.
+
+126
+00:05:40,342 --> 00:05:43,402
+El único que podía denunciarlo
+era el Banco de Portugal.
+
+127
+00:05:43,402 --> 00:05:45,322
+Así que empezó a comprarlo.
+
+128
+00:05:45,322 --> 00:05:46,665
+Acción por acción.
+
+129
+00:05:46,745 --> 00:05:49,078
+Y con los billetes que le había colado.
+
+130
+00:05:49,478 --> 00:05:52,758
+Para mandar, necesitaba cuarenta
+y cinco mil acciones.
+
+131
+00:05:52,758 --> 00:05:54,350
+Llegó a tener diez mil.
+
+132
+00:05:55,450 --> 00:05:58,210
+Todo eso costaba dinero. Segundo pedido:
+
+133
+00:05:58,210 --> 00:06:00,301
+trescientos ochenta mil billetes.
+
+134
+00:06:00,381 --> 00:06:02,821
+Y esta vez, con los números bien puestos.
+
+135
+00:06:02,821 --> 00:06:04,656
+Se los había dado la imprenta.
+
+136
+00:06:05,056 --> 00:06:06,006
+Cuarto fallo.
+
+137
+00:06:06,006 --> 00:06:08,264
+En una firma pusieron «Pereira Lima».
+
+138
+00:06:08,344 --> 00:06:11,824
+Y la imprenta, muy amable, preguntó
+si no sería «Pereira Junior».
+
+139
+00:06:11,824 --> 00:06:12,960
+Pues sí. Sería.
+
+140
+00:06:13,360 --> 00:06:16,190
+También avisó de que esos
+números ya existían.
+
+141
+00:06:16,190 --> 00:06:18,270
+Marang contestó que no pasaba nada:
+
+142
+00:06:18,270 --> 00:06:19,490
+eran para Angola.
+
+143
+00:06:19,890 --> 00:06:22,850
+Encargó siete baúles, con buenas cerraduras.
+
+144
+00:06:22,850 --> 00:06:25,594
+A veces los dejaba en la
+consigna de la estación.
+
+145
+00:06:25,674 --> 00:06:27,824
+Una fortuna, por dieciocho peniques.
+
+146
+00:06:27,824 --> 00:06:29,181
+A él le hacía gracia.
+
+147
+00:06:29,581 --> 00:06:32,298
+La factura de los baúles se quedó sin pagar.
+
+148
+00:06:33,398 --> 00:06:35,958
+Diciembre de 1925.
+
+149
+00:06:35,958 --> 00:06:38,908
+En Oporto, alguien se fija en
+una casa de cambio.
+
+150
+00:06:38,908 --> 00:06:41,086
+Compra muchísima moneda extranjera.
+
+151
+00:06:41,166 --> 00:06:43,158
+Siempre con billetes nuevos.
+
+152
+00:06:43,558 --> 00:06:46,980
+El día cinco registran el banco
+de Reis en la ciudad.
+
+153
+00:06:47,060 --> 00:06:51,825
+Hay cuatro mil billetes, desordenados a
+propósito para no llamar la atención.
+
+154
+00:06:51,905 --> 00:06:54,196
+Y eso es lo que llama la atención.
+
+155
+00:06:54,596 --> 00:06:56,803
+El experto los estudia. Conclusión:
+
+156
+00:06:56,803 --> 00:06:57,697
+son buenos.
+
+157
+00:06:57,777 --> 00:07:01,561
+Ya han detenido a varias personas, y
+el delito es tener dinero.
+
+158
+00:07:01,961 --> 00:07:06,261
+Entonces un inspector, Campos e Sá,
+hace lo que no había hecho nadie.
+
+159
+00:07:06,261 --> 00:07:08,241
+Ordenar los billetes por número.
+
+160
+00:07:08,321 --> 00:07:10,961
+Y esa misma noche salen cuatro parejas.
+
+161
+00:07:10,961 --> 00:07:12,361
+Cuatro billetes buenos.
+
+162
+00:07:12,441 --> 00:07:15,521
+Y otros cuatro, igual de
+buenos, con el mismo número.
+
+163
+00:07:17,021 --> 00:07:19,271
+Es lo malo de acertar con los números.
+
+164
+00:07:19,271 --> 00:07:21,018
+Que ya los tiene otro billete.
+
+165
+00:07:22,218 --> 00:07:24,198
+El banco no sabía distinguirlos.
+
+166
+00:07:24,198 --> 00:07:25,748
+Así que los cambió todos.
+
+167
+00:07:25,748 --> 00:07:27,688
+Había emitido seiscientos mil.
+
+168
+00:07:27,768 --> 00:07:30,357
+Le devolvieron casi ochocientos mil.
+
+169
+00:07:30,437 --> 00:07:33,037
+Setenta y siete salieron por triplicado:
+
+170
+00:07:33,037 --> 00:07:36,930
+eran de otro falsificador, uno
+normal, que no tenía nada que ver.
+
+171
+00:07:37,330 --> 00:07:39,300
+Reis volvía de Angola en barco.
+
+172
+00:07:39,300 --> 00:07:40,980
+Le avisaron, y no quiso huir.
+
+173
+00:07:40,980 --> 00:07:43,418
+Dijo que se lo había encargado el banco.
+
+174
+00:07:43,498 --> 00:07:46,418
+Y lo dijo tan bien, que un juez
+detuvo al gobernador.
+
+175
+00:07:46,418 --> 00:07:47,346
+Unas horas.
+
+176
+00:07:47,746 --> 00:07:50,634
+Sir William fue a Lisboa a
+dar explicaciones.
+
+177
+00:07:50,714 --> 00:07:52,294
+El ambiente estaba tan mal,
+
+178
+00:07:52,294 --> 00:07:55,304
+que los de la imprenta se
+marcharon con nombres falsos.
+
+179
+00:07:55,304 --> 00:07:57,016
+Smith, Cooper y Jones.
+
+180
+00:07:57,096 --> 00:07:58,986
+Los billetes eran auténticos.
+
+181
+00:07:58,986 --> 00:08:00,176
+Los nombres, no.
+
+182
+00:08:00,576 --> 00:08:03,186
+A Reis lo juzgaron en 1930.
+
+183
+00:08:03,186 --> 00:08:05,486
+Allí, por sorpresa, lo confesó todo.
+
+184
+00:08:05,486 --> 00:08:07,176
+Le cayeron veinte años.
+
+185
+00:08:07,256 --> 00:08:10,848
+Murió en 1955, casi sin dinero.
+
+186
+00:08:11,248 --> 00:08:14,838
+Se dice que él solo hundió
+Portugal, y trajo la dictadura.
+
+187
+00:08:14,838 --> 00:08:17,848
+El golpe militar llegó a los
+seis meses, es verdad.
+
+188
+00:08:17,928 --> 00:08:21,528
+Pero sus billetes no llegaban al uno
+por ciento de la economía.
+
+189
+00:08:21,528 --> 00:08:22,906
+El escándalo ayudó.
+
+190
+00:08:22,986 --> 00:08:25,106
+La República ya venía coja.
+
+191
+00:08:26,106 --> 00:08:27,396
+Y falta lo mejor.
+
+192
+00:08:27,396 --> 00:08:30,018
+El Banco de Portugal demandó a la imprenta.
+
+193
+00:08:30,098 --> 00:08:32,408
+Pedía más de un millón de libras:
+
+194
+00:08:32,408 --> 00:08:35,653
+lo que valían los billetes que
+había tenido que dar a cambio.
+
+195
+00:08:36,053 --> 00:08:37,103
+Y la imprenta contestó:
+
+196
+00:08:37,103 --> 00:08:39,113
+¿pero a ti qué te cuesta un billete?
+
+197
+00:08:39,113 --> 00:08:40,221
+Papel y tinta.
+
+198
+00:08:40,301 --> 00:08:43,616
+Has perdido ocho mil
+novecientas veintidós libras.
+
+199
+00:08:44,016 --> 00:08:44,766
+Piénsalo.
+
+200
+00:08:44,766 --> 00:08:47,437
+¿Cuánto pierde alguien que
+puede imprimir dinero?
+
+201
+00:08:47,517 --> 00:08:51,877
+Nueve jueces, en tres tribunales,
+dieron cuatro cantidades distintas.
+
+202
+00:08:51,957 --> 00:08:55,272
+Y tres de los nueve le dieron
+la razón a la imprenta.
+
+203
+00:08:55,672 --> 00:08:59,262
+En 1932 decidió la Cámara de los Lores.
+
+204
+00:08:59,262 --> 00:09:00,752
+Tres votos contra dos.
+
+205
+00:09:00,752 --> 00:09:02,656
+Seiscientas diez mil libras.
+
+206
+00:09:02,736 --> 00:09:04,816
+Sir William no llegó a enterarse:
+
+207
+00:09:04,816 --> 00:09:06,626
+había muerto el año anterior.
+
+208
+00:09:07,426 --> 00:09:10,058
+¿Y en Portugal, cómo cuadraron las cuentas?
+
+209
+00:09:10,138 --> 00:09:13,882
+En julio de 1926, el Gobierno dejó que el
+
+210
+00:09:13,882 --> 00:09:16,418
+banco emitiera cien millones de escudos más.
+
+211
+00:09:16,498 --> 00:09:18,981
+Casi lo mismo que había metido Reis.
+
+212
+00:09:19,581 --> 00:09:22,541
+O sea, que a sus billetes solo
+les faltaba una cosa.
+
+213
+00:09:22,541 --> 00:09:24,730
+Y al final la tuvieron: el permiso.
+
+214
+00:09:26,130 --> 00:09:27,710
+Así que dime. ¿Un genio?
+
+215
+00:09:27,710 --> 00:09:29,920
+¿O un hombre con mucha cara y mucha ayuda?
+
+216
+00:09:29,920 --> 00:09:31,450
+Te leo en los comentarios.
+
+217
+00:09:31,850 --> 00:09:33,180
+En el próximo vídeo:
+
+218
+00:09:33,180 --> 00:09:35,820
+una mujer que vivió veinte
+años de una herencia.
+
+219
+00:09:35,820 --> 00:09:37,576
+Estaba en una caja fuerte.
+
+220
+00:09:37,656 --> 00:09:39,605
+Hasta que un día, la abrieron.
+
+221
+00:09:41,605 --> 00:09:43,426
+Esto es Historia de un Timo.
+
