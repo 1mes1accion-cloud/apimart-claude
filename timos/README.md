@@ -26,6 +26,8 @@ Vídeos horizontales generados solo con código (sin créditos ni marcas de agua
 - `ep03.py`: escenas del episodio 3 (mismas opciones que `ep01.py`).
 - `ep03_cortos.py`: los tres Shorts del episodio 3 (`cuenta`, `palco`, `permiso`).
 - `ep03_portadas.py`: miniaturas y portadas del episodio 3. Uso: `python3 timos/ep03_portadas.py carpeta`.
+- `holanda.py`: personajes, cuadros, canales, mapas y objetos de la Holanda de los años 1930 y 1940 (se apoya en `madrid.py`).
+- `ep04.py`: escenas del episodio 4 (mismas opciones que `ep01.py`).
 - `episodios/01-publicacion.md`: título, descripción, capítulos y orden de publicación.
 - `subir.py`: sube el episodio y sus Shorts a YouTube como privados, con los datos de `episodios/NN-publicacion.md`. `--ver` enseña lo que subiría.
 - `guion_eiffel.py` y `clip_eiffel.py`: clip de prueba de la Torre Eiffel.

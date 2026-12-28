@@ -97,15 +97,16 @@ def ancho(s, t=8):
     return int(fuente(t).getlength(s))
 
 
-def tilde(s): return any(ch in "ÁÉÍÓÚÑ" for ch in s)
+def tilde(s): return any(ch in "ÁÉÍÓÚÑÖÜ" for ch in s)
 
 
 def letras(d, x, y, s, t, col):
     """Escribe s; la fuente encoge las mayúsculas con tilde, así que la tilde se dibuja aparte (ocupa 3/8 de t por encima)."""
-    u = t // 8; d.text((x, y), s.translate(str.maketrans("ÁÉÍÓÚÑ", "AEIOUN")), font=fuente(t), fill=C[col])
+    u = t // 8; d.text((x, y), s.translate(str.maketrans("ÁÉÍÓÚÑÖÜ", "AEIOUNOU")), font=fuente(t), fill=C[col])
     for k, ch in enumerate(s):
         ax = x + k * t
         if ch in "ÁÉÍÓÚ": d.rectangle((ax + 4 * u, y - 3 * u, ax + 6 * u - 1, y - 2 * u - 1), fill=C[col]); d.rectangle((ax + 3 * u, y - 2 * u, ax + 5 * u - 1, y - u - 1), fill=C[col])
+        elif ch in "ÖÜ": [d.rectangle((ax + q * u, y - 2 * u, ax + (q + 2) * u - 1, y - u - 1), fill=C[col]) for q in (1, 4)]
         elif ch == "Ñ": d.rectangle((ax + u, y - 2 * u, ax + 5 * u - 1, y - u - 1), fill=C[col])
 
 
@@ -230,7 +231,7 @@ def cartel(txt="SE VENDE", t=16):
     if t == 8:
         w = ancho(txt) + 14; c = capa(w + 2, 32); d = lapiz(c)
         for x in (8, w - 8): d.line((x, 0, x, 12), fill=C["sand"])
-        d.rectangle((1, 11, w, 30), fill=C["tan"]); d.rectangle((3, 13, w - 2, 28), fill=C["cream"]); d.text((9, 17), txt, font=fuente(8), fill=C["red"])
+        d.rectangle((1, 11, w, 30), fill=C["tan"]); d.rectangle((3, 13, w - 2, 28), fill=C["cream"]); letras(d, 9, 17 + tilde(txt), txt, 8, "red")
         return contorno(c)
     w = ancho(txt, t) + 18
     c = capa(w + 2, t + 40)
@@ -239,7 +240,7 @@ def cartel(txt="SE VENDE", t=16):
         d.line((x, 0, x, 20), fill=C["sand"], width=2)
     d.rectangle((1, 18, w, t + 36), fill=C["tan"])
     d.rectangle((4, 21, w - 3, t + 33), fill=C["cream"])
-    d.text((10, 27), txt, font=fuente(t), fill=C["red"])
+    letras(d, 10, 27, txt, t, "red")
     for x, y in ((3, 20), (w - 2, 20), (3, t + 34), (w - 2, t + 34)):
         d.point((x, y), fill=C["gold"])
     return contorno(c)

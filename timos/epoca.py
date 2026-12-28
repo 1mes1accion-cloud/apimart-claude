@@ -37,6 +37,11 @@ def retrato(quien, boca=0.0, parpado=False, mira=0, gesto="normal", sombrero=Tru
     elif t == "toga":
         p([(46, 96), (74, 96), (64, 122), (56, 122)], "white"); p([(52, 98), (68, 98), (64, 116), (56, 116)], "ice"); [d.line((x, 112, x - 5 + (x > 60) * 10, 140), fill=C[s2 if x > 60 else sl]) for x in (30, 40, 80, 90)]
         p([(44, 94), (38, 106), (54, 140), (60, 140), (60, 124)], sl); p([(76, 94), (82, 106), (66, 140), (60, 140), (60, 124)], s2); d.line([(40, 98), (60, 128), (80, 98)], fill=C["gold"], width=2); d.ellipse((54, 122, 66, 134), fill=C["gold"]); d.ellipse((57, 125, 63, 131), fill=C["red"])
+    elif t == "militar":
+        p([(44, 92), (60, 104), (76, 92), (72, 122), (48, 122)], "cream" if sa != "ice" else "white"); p([(57, 100), (63, 100), (65, 122), (60, 126), (55, 122)], "ink"); p([(43, 92), (34, 104), (46, 112), (58, 126), (58, 140), (30, 140), (24, 104)], sa); p([(77, 92), (86, 104), (74, 112), (62, 126), (62, 140), (92, 140), (96, 104)], s2)
+        d.line([(43, 92), (34, 104), (46, 112), (60, 126), (74, 112), (86, 104), (77, 92)], fill=C["ink"]); d.line((60, 126, 60, 140), fill=C["ink"]); [d.rectangle((62, y, 65, y + 3), fill=C["gold"]) for y in (129, 137)]
+        for x in (20, 82): d.rectangle((x, 120, x + 18, 138), outline=C["ink"]); d.rectangle((x, 120, x + 18, 125), fill=C[sl], outline=C["ink"]); d.point((x + 9, 127), fill=C["gold"])
+        for x in (12, 86): d.polygon([(x, 106), (x + 20, 99), (x + 22, 104), (x + 2, 111)], fill=C[G.get("hombro", sl)], outline=C["ink"])
     elif t == "caballero":
         p([(45, 96), (75, 96), (68, 140), (52, 140)], "cream"); p([(44, 86), (54, 90), (60, 98), (48, 104), (42, 98)], "white"); p([(76, 86), (66, 90), (60, 98), (72, 104), (78, 98)], "ice"); c = G["corbata"]
         p([(50, 96), (70, 96), (66, 106), (60, 110), (54, 106)], c); p([(58, 106), (63, 106), (66, 120), (56, 122)], c); d.line((58, 98, 56, 105), fill=C["ink"])
@@ -57,9 +62,11 @@ def retrato(quien, boca=0.0, parpado=False, mira=0, gesto="normal", sombrero=Tru
         d.pieslice((33, 12, 87, 66), 180, 360, fill=C[pe]); p([(33, 38), (33, 58), (38, 52), (42, 40)], pe); p([(87, 38), (87, 58), (82, 52), (78, 40)], pe)
         for k, x in enumerate(range(38, 80, 7)): d.ellipse((x, 32 + k % 2 * 2, x + 9, 42 + k % 2 * 2), fill=C[pe])
         d.arc((40, 16, 70, 50), 190, 260, fill=C[pe2], width=2)
+        if G.get("tupe") and not so:       # pelo largo echado hacia atrás
+            p([(34, 40), (30, 26), (40, 12), (60, 5), (80, 10), (92, 24), (90, 46), (84, 50), (82, 34), (70, 26), (54, 36), (40, 34)], pe); d.line([(42, 32), (52, 18), (72, 12)], fill=C[pe2], width=2); d.line([(56, 32), (66, 20), (84, 20)], fill=C[pe2], width=2); d.line([(74, 26), (86, 34), (87, 44)], fill=C["slate" if pe == "grey" else "choco"], width=2)
         if quien == "macgregor" and not sombrero: p([(44, 20), (56, 8), (72, 12), (82, 24), (70, 34), (50, 32)], pe); d.line([(48, 20), (58, 12), (70, 15)], fill=C[pe2], width=2)
     if G.get("patillas"): p([(33, 50), (39, 50), (42, 74), (37, 77), (33, 68)], pe); p([(87, 50), (81, 50), (78, 74), (83, 77), (87, 68)], pe); d.line((35, 54, 37, 72), fill=C[pe2])
-    if G.get("barba"): p([(33, 58), (38, 60), (42, 74), (52, 77), (60, 75), (68, 77), (78, 74), (82, 60), (87, 58), (85, 76), (76, 91), (66, 98), (54, 98), (44, 91), (35, 76)], pe); p([(60, 76), (68, 77), (78, 74), (82, 60), (87, 58), (85, 76), (76, 91), (66, 98), (62, 98)], "choco" if pe != "choco" else "ink"); d.line([(40, 72), (46, 84), (54, 91)], fill=C[pe2])
+    if G.get("barba"): p([(33, 58), (38, 60), (42, 74), (52, 77), (60, 75), (68, 77), (78, 74), (82, 60), (87, 58), (85, 76), (76, 91), (66, 98), (54, 98), (44, 91), (35, 76)], pe); p([(60, 76), (68, 77), (78, 74), (82, 60), (87, 58), (85, 76), (76, 91), (66, 98), (62, 98)], {"ice": "grey", "grey": "slate", "choco": "ink"}.get(pe, "choco")); d.line([(40, 72), (46, 84), (54, 91)], fill=C[pe2])
     if G.get("perilla"): p([(52, 86), (68, 86), (66, 96), (60, 101), (54, 96)], pe); p([(60, 76), (50, 79), (46, 77), (54, 74)], pe); p([(60, 76), (70, 79), (74, 77), (66, 74)], pe)
     if so: d.rectangle((39, 38, 81, 43), fill=C[p3])
     # ojos
@@ -98,6 +105,14 @@ def retrato(quien, boca=0.0, parpado=False, mira=0, gesto="normal", sombrero=Tru
         p([(38, 34), (39, 16), (81, 16), (82, 34)], "sand"); p([(72, 16), (81, 16), (82, 34), (73, 34)], "tan"); d.line((40, 17, 71, 17), fill=C["cream"]); d.rectangle((38, 25, 82, 33), fill=C["wine"]); p([(16, 38), (24, 34), (96, 34), (104, 38), (96, 42), (24, 42)], "sand"); d.line((20, 37, 78, 37), fill=C["cream"])
     elif so == "bombin":
         d.pieslice((36, 5, 84, 65), 180, 360, fill=C["choco"]); d.pieslice((60, 6, 84, 64), 270, 360, fill=C["ink"]); d.arc((41, 9, 70, 50), 195, 265, fill=C["tan"]); d.rectangle((36, 29, 84, 35), fill=C["wine"]); p([(22, 38), (28, 34), (92, 34), (98, 38), (90, 42), (30, 42)], "choco"); d.line((26, 37, 74, 37), fill=C["brown"])
+    elif so == "plato":
+        c = G.get("gorra", sa); p([(24, 22), (34, 8), (60, 3), (86, 8), (96, 22), (84, 30), (36, 30)], c); p([(74, 5), (86, 8), (96, 22), (84, 30), (72, 30)], G.get("gorra2", s2)); d.line([(27, 20), (36, 9), (60, 4)], fill=C["white" if c == "white" else sl]); d.rectangle((35, 27, 85, 35), fill=C[G.get("banda", "ink")]); d.ellipse((55, 12, 65, 22), fill=C["gold"]); d.ellipse((58, 15, 62, 19), fill=C[G.get("banda", "ink")])
+        p([(32, 40), (37, 34), (83, 34), (88, 40), (60, 46)], "ink"); d.line((40, 36, 70, 36), fill=C["slate"])
+    elif so == "fieltro":
+        c, c2, c3 = G.get("gorra", "slate"), G.get("gorra2", "coal"), G.get("gorra3", "grey"); p([(37, 36), (40, 13), (48, 7), (59, 12), (72, 6), (81, 13), (84, 36)], c); p([(71, 7), (81, 13), (84, 36), (74, 36)], c2); d.line([(41, 14), (49, 8), (58, 12)], fill=C[c3]); d.line([(58, 12), (61, 22)], fill=C[c2]); p([(37, 27), (83, 27), (84, 36), (36, 36)], "ink")
+        p([(16, 40), (25, 34), (95, 34), (105, 38), (97, 42), (60, 45), (22, 43)], c); p([(80, 34), (95, 34), (105, 38), (97, 42), (76, 44)], c2); d.line([(18, 39), (26, 35), (75, 35)], fill=C[c3])
+    elif so == "boina":
+        c, c2 = G.get("gorra", "wine"), G.get("gorra2", "choco"); p([(28, 34), (22, 24), (30, 12), (54, 6), (84, 10), (92, 22), (88, 32), (60, 30)], c); p([(70, 8), (84, 10), (92, 22), (88, 32), (74, 31)], c2); d.line((58, 7, 60, 1), fill=C[c], width=3); d.line([(31, 14), (54, 8)], fill=C["mag"]); d.line([(34, 35), (60, 32), (86, 34)], fill=C["ink"], width=3)
     elif so == "gorra":
         p([(33, 34), (34, 20), (46, 11), (72, 10), (86, 20), (88, 34)], "tan"); p([(70, 10), (86, 20), (88, 34), (72, 34)], "brown"); d.line([(37, 20), (47, 13), (66, 12)], fill=C["sand"]); p([(28, 40), (34, 33), (88, 33), (92, 37), (60, 43)], "brown"); d.line((34, 35, 78, 35), fill=C["tan"])
     return contorno(im)
@@ -138,6 +153,9 @@ def figura(quien, pose="pie", paso=0, izq=False, brazo=0, sombrero=True):
         elif so == "chaco": d.polygon([(cx - 5, 9 + y), (cx - 7, 0 + y), (cx + 9, 0 + y), (cx + 8, 9 + y)], fill=C[cs]); d.line((cx - 7, y, cx + 9, y), fill=C["gold"]); d.rectangle((cx + 2, 3 + y, cx + 5, 6 + y), fill=C["gold"]); d.line((cx + 3, 9 + y, cx + 13, 10 + y), fill=C["ink"], width=2)
         elif so == "bombin": d.pieslice((cx - 6, 1 + y, cx + 8, 17 + y), 180, 360, fill=C[cs]); d.line((cx - 6, 7 + y, cx + 8, 7 + y), fill=C["wine" if cs != "wine" else "gold"]); d.line((cx - 9, 9 + y, cx + 12, 9 + y), fill=C[cs], width=2)
         elif so == "birrete": d.polygon([(cx - 6, 9 + y), (cx - 6, 4 + y), (cx + 1, 2 + y), (cx + 8, 4 + y), (cx + 8, 9 + y)], fill=C[cs]); d.rectangle((cx - 1, y, cx + 3, 3 + y), fill=C["blue"])
+        elif so == "plato": d.polygon([(cx - 10, 5 + y), (cx - 5, y), (cx + 8, y), (cx + 13, 5 + y), (cx + 8, 8 + y), (cx - 6, 8 + y)], fill=C[cs]); d.line((cx - 6, 8 + y, cx + 8, 8 + y), fill=C["ink"], width=2); d.line((cx + 5, 10 + y, cx + 13, 11 + y), fill=C["ink"], width=2); d.point((cx + 4, 4 + y), fill=C["gold"])
+        elif so == "fieltro": d.polygon([(cx - 6, 9 + y), (cx - 5, 2 + y), (cx + 1, 1 + y), (cx + 3, 3 + y), (cx + 7, 1 + y), (cx + 8, 9 + y)], fill=C[cs]); d.rectangle((cx - 6, 6 + y, cx + 8, 8 + y), fill=C["ink"]); d.line((cx - 10, 9 + y, cx + 13, 9 + y), fill=C[cs], width=2)
+        elif so == "boina": d.polygon([(cx - 10, 7 + y), (cx - 6, 2 + y), (cx + 6, 1 + y), (cx + 11, 6 + y), (cx + 8, 9 + y), (cx - 6, 9 + y)], fill=C[cs])
         elif so == "gorra": d.polygon([(cx - 8, 9 + y), (cx - 6, 3 + y), (cx + 5, 2 + y), (cx + 13, 9 + y)], fill=C[cs])
     sx, sy = cx - 2, 31 + y
     if pose == "senala": ex, ey = sx + 20, sy - 4 - brazo; d.line((sx, sy, ex, ey), fill=C[lu], width=5); d.rectangle((ex, ey - 2, ex + 4, ey + 2), fill=C[pi])
