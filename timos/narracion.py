@@ -27,7 +27,11 @@ FONETICA = {"Lustig": "Lústig", "Victor": "Víctor", "Eiffel": "Eifel", "Poisso
             "1896": "mil ochocientos noventa y seis", "1924": "mil novecientos veinticuatro", "1926": "mil novecientos veintiséis", "1930": "mil novecientos treinta",
             "1932": "mil novecientos treinta y dos", "1955": "mil novecientos cincuenta y cinco", "Waterlow": "Uóterlou", "sir William": "ser Uíliam", "Sir William": "Ser Uíliam",
             "Marang": "Maráng", "Karel": "Kárel", "Adolph Hennies": "Ádolf Jénis", "Hennies": "Jénis", "Bandeira": "Bandéira", "Pereira": "Peréira", "Junior": "Yúnior", "Campos e Sá": "Campos i Sá",
-            "Smith": "Esmiz", "Cooper": "Cúper", "Jones": "Yóuns"}
+            "Smith": "Esmiz", "Cooper": "Cúper", "Jones": "Yóuns",
+            "1856": "mil ochocientos cincuenta y seis", "1898": "mil ochocientos noventa y ocho", "1902": "mil novecientos dos", "1903": "mil novecientos tres",
+            "1906": "mil novecientos seis", "1918": "mil novecientos dieciocho", "1302": "mil trescientos dos", "1202": "mil doscientos dos",
+            "Thérèse": "Terés", "Humbert": "Umbér", "Frédéric": "Frederík", "Crawford": "Cróford", "Toulouse": "Tulús", "Parmentier": "Parmantié", "Duret": "Diuré",
+            "Waldeck-Rousseau": "Valdék Rusó", "Regnier": "Reñié", "Le Matin": "Le Matán", "Broadway": "Bróduei", "Morgan": "Mórgan"}
 
 
 def trozos(md, tope=110):
