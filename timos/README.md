@@ -38,6 +38,8 @@ Vídeos horizontales generados solo con código (sin créditos ni marcas de agua
 - `ep06.py`: escenas del episodio 6 (mismas opciones que `ep01.py`).
 - `ep06_cortos.py`: los tres Shorts del episodio 6 (`caja`, `pleito`, `anonimo`).
 - `ep06_portadas.py`: miniaturas y portadas del episodio 6. Uso: `python3 timos/ep06_portadas.py carpeta`.
+- `berlin.py`: personajes, uniformes, decorados y objetos del Berlín de 1906 (se apoya en `paris.py`).
+- `ep07.py`: escenas del episodio 7 (mismas opciones que `ep01.py`).
 - `episodios/01-publicacion.md`: título, descripción, capítulos y orden de publicación.
 - `subir.py`: sube el episodio y sus Shorts a YouTube como privados, con los datos de `episodios/NN-publicacion.md`. `--ver` enseña lo que subiría.
 - `guion_eiffel.py` y `clip_eiffel.py`: clip de prueba de la Torre Eiffel.
