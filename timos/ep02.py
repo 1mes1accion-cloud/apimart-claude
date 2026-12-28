@@ -26,16 +26,6 @@ def presentador(im, x, y, t, n=None, gesto="pillo", mira=0, guino=False, juez=Fa
 def anda(q, t, v=9, **k): return figura(q, "anda", int(t * v) % 4, **k)
 
 
-def marco(sp, w, h, fondo="wine", col="gold"):
-    c = capa(w + 14, h + 14); d = lapiz(c); d.rectangle((1, 1, w + 12, h + 12), fill=C[col]); d.rectangle((4, 4, w + 9, h + 9), outline=C["sand"]); v = Image.new("RGBA", (w, h), C[fondo]); pega(v, sp, (w - sp.width) // 2, h - sp.height if sp.height <= h else 3); c.paste(v, (7, 7)); return contorno(c)
-
-
-def casilla(im, x, y, sp, s, t, t0, w=60, h=46):
-    """Hueco de inventario que se llena en t0."""
-    d = lapiz(im); d.rectangle((x, y, x + w, y + h), fill=C["ink"], outline=C["gold" if t > t0 else "slate"], width=2)
-    if t > t0: e = sale(t - t0, .2); v = sp if e >= 1 else sp.resize((max(1, int(sp.width * e)), max(1, int(sp.height * e))), Image.NEAREST); pega(im, v, x + w // 2 + 1 - v.width // 2, y + h // 2 - 5 - v.height // 2); texto(im, x + w // 2 + 1, y + h - 11, s, 8, "white", None, True)
-
-
 # ============ 1. EL GANCHO ============
 @lru_cache(None)
 def cityta(): return edificio("cupula").resize((29, 38), Image.NEAREST)
@@ -97,14 +87,6 @@ son(cuando(3, "doscientas"), "zas"); son(ini(3), "ola"); son(ini(3) + 1.6, "gavi
 
 
 @lru_cache(None)
-def pared(a="wine", b="mag"):
-    im = Image.new("RGBA", (W, H), C[a]); d = lapiz(im)
-    for y in range(0, 150, 14):
-        for x in range((y // 14 % 2) * 8, W, 16): d.point([(x, y + 3), (x - 1, y + 4), (x + 1, y + 4), (x, y + 5)], fill=C[b])
-    d.rectangle((0, 150, W, H), fill=C["choco"]); d.line((0, 150, W, 150), fill=C["gold"]); d.line((0, 153, W, 153), fill=C["tan"]); [d.rectangle((x, 160, x + 44, 212), outline=C["brown"]) for x in range(6, W, 54)]; return im
-
-
-@lru_cache(None)
 def ingenuos():
     c = capa(128, 100); [pega(c, sp, x, y) for sp, x, y in ((figura("c2"), 0, 28), (mujer("blue", "sky"), 28, 28), (figura("hastie"), 56, 28), (crio(), 46, 54), (figura("c3", izq=True), 80, 28))]; return c
 
@@ -118,21 +100,6 @@ def s_siempre(t):
 
 
 son(ini(4) + .3, "golpe", .7); son(cuando(4, "un timador"), "pop"); son(cuando(4, "un montón") + .2, "golpe", .7)
-
-
-@lru_cache(None)
-def estantes():
-    im = Image.new("RGBA", (760, H), C["ink"]); d = lapiz(im); r = random.Random(5)
-    for x in range(0, 760, 96):
-        d.rectangle((x, 0, x + 6, 190), fill=C["brown"]); d.line((x + 1, 0, x + 1, 190), fill=C["tan"])
-        for y in (44, 90, 136, 182):
-            d.rectangle((x, y, x + 96, y + 5), fill=C["brown"]); d.line((x, y, x + 96, y), fill=C["tan"]); xx = x + 9
-            while xx < x + 84:
-                w = r.choice((8, 10, 24, 30)); h = r.randint(26, 36); w = min(w, x + 92 - xx); c = r.choice(("wine", "pine", "navy", "sand", "tan", "slate")); d.rectangle((xx, y - h, xx + w - 2, y - 1), fill=C[c]); d.line((xx, y - h, xx, y - 1), fill=C["cream" if c in ("sand", "tan") else "grey"])
-                if w > 20: d.rectangle((xx + 5, y - h + 8, xx + w - 8, y - h + 15), fill=C["cream"])
-                else: d.line((xx + 2, y - h + 5, xx + w - 4, y - h + 5), fill=C["gold"])
-                xx += w
-    d.rectangle((0, 188, 760, H), fill=C["choco"]); d.line((0, 188, 760, 188), fill=C["brown"]); return im
 
 
 def s_archivo(t):
@@ -375,10 +342,6 @@ def s_rey(t):
 
 
 son(ini(18), "zas"); son(cuando(18, "George"), "pop"); son(cuando(18, "rey de"), "pop")
-
-
-@lru_cache(None)
-def pluma_(): c = capa(44, 62); d = lapiz(c); d.polygon([(4, 60), (18, 30), (40, 2), (34, 26), (20, 44)], fill=C["white"]); d.line((4, 60, 38, 4), fill=C["grey"]); d.polygon([(2, 61), (6, 52), (10, 56)], fill=C["ink"]); return contorno(c)
 
 
 def s_papel(t):

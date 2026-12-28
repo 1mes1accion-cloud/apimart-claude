@@ -22,6 +22,8 @@ Vídeos horizontales generados solo con código (sin créditos ni marcas de agua
 - `vertical.py`: decorados comunes de los Shorts.
 - `ep02_cortos.py`: los tres Shorts del episodio 2 (`pais`, `colchon`, `opera`).
 - `ep02_portadas.py`: miniaturas y portadas del episodio 2. Uso: `python3 timos/ep02_portadas.py carpeta`.
+- `madrid.py`: personajes, plazas, coches de caballos y objetos del Madrid de 1876 (se apoya en `epoca.py`).
+- `ep03.py`: escenas del episodio 3 (mismas opciones que `ep01.py`).
 - `episodios/01-publicacion.md`: título, descripción, capítulos y orden de publicación.
 - `subir.py`: sube el episodio y sus Shorts a YouTube como privados, con los datos de `episodios/NN-publicacion.md`. `--ver` enseña lo que subiría.
 - `guion_eiffel.py` y `clip_eiffel.py`: clip de prueba de la Torre Eiffel.
