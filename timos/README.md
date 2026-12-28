@@ -34,6 +34,8 @@ Vídeos horizontales generados solo con código (sin créditos ni marcas de agua
 - `ep05.py`: escenas del episodio 5 (mismas opciones que `ep01.py`).
 - `ep05_cortos.py`: los tres Shorts del episodio 5 (`carta`, `parejas`, `jueces`).
 - `ep05_portadas.py`: miniaturas y portadas del episodio 5. Uso: `python3 timos/ep05_portadas.py carpeta`.
+- `paris.py`: personajes, la caja fuerte, decorados y objetos del París, el Madrid y el Nueva York de 1900 (se apoya en `lisboa.py`).
+- `ep06.py`: escenas del episodio 6 (mismas opciones que `ep01.py`).
 - `episodios/01-publicacion.md`: título, descripción, capítulos y orden de publicación.
 - `subir.py`: sube el episodio y sus Shorts a YouTube como privados, con los datos de `episodios/NN-publicacion.md`. `--ver` enseña lo que subiría.
 - `guion_eiffel.py` y `clip_eiffel.py`: clip de prueba de la Torre Eiffel.

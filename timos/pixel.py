@@ -97,15 +97,16 @@ def ancho(s, t=8):
     return int(fuente(t).getlength(s))
 
 
-def tilde(s): return any(ch in "ÁÉÍÓÚÑÖÜ" for ch in s)
+def tilde(s): return any(ch in "ÁÉÍÓÚÑÖÜÈ" for ch in s)
 
 
 def letras(d, x, y, s, t, col):
     """Escribe s; la fuente encoge las mayúsculas con tilde, así que la tilde se dibuja aparte (ocupa 3/8 de t por encima)."""
-    u = t // 8; d.text((x, y), s.translate(str.maketrans("ÁÉÍÓÚÑÖÜ", "AEIOUNOU")), font=fuente(t), fill=C[col])
+    u = t // 8; d.text((x, y), s.translate(str.maketrans("ÁÉÍÓÚÑÖÜÈ", "AEIOUNOUE")), font=fuente(t), fill=C[col])
     for k, ch in enumerate(s):
         ax = x + k * t
         if ch in "ÁÉÍÓÚ": d.rectangle((ax + 4 * u, y - 3 * u, ax + 6 * u - 1, y - 2 * u - 1), fill=C[col]); d.rectangle((ax + 3 * u, y - 2 * u, ax + 5 * u - 1, y - u - 1), fill=C[col])
+        elif ch == "È": d.rectangle((ax + 2 * u, y - 3 * u, ax + 4 * u - 1, y - 2 * u - 1), fill=C[col]); d.rectangle((ax + 3 * u, y - 2 * u, ax + 5 * u - 1, y - u - 1), fill=C[col])
         elif ch in "ÖÜ": [d.rectangle((ax + q * u, y - 2 * u, ax + (q + 2) * u - 1, y - u - 1), fill=C[col]) for q in (1, 4)]
         elif ch == "Ñ": d.rectangle((ax + u, y - 2 * u, ax + 5 * u - 1, y - u - 1), fill=C[col])
 
