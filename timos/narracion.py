@@ -18,7 +18,12 @@ FONETICA = {"Lustig": "Lústig", "Victor": "Víctor", "Eiffel": "Eifel", "Poisso
             "MacGregor": "Magrégor", "Poyais": "Poyáis", "Gregor": "Grégor", "George Frederic": "Yorch Fréderic", "Glasgow": "Glásgou", "James Hastie": "Yeims Jeisti", "Hastie": "Jeisti",
             "Damian Clavel": "Damián Clavel", "Ponzi": "Pontsi",
             "1869": "mil ochocientos sesenta y nueve", "1873": "mil ochocientos setenta y tres", "1876": "mil ochocientos setenta y seis", "1878": "mil ochocientos setenta y ocho",
-            "1881": "mil ochocientos ochenta y uno", "Spitzeder": "Espítseder", "Adele": "Adéle", "Múnich": "Múnik", "Auteuil": "Otéi", "madame": "madám"}
+            "1881": "mil ochocientos ochenta y uno", "Spitzeder": "Espítseder", "Adele": "Adéle", "Múnich": "Múnik", "Auteuil": "Otéi", "madame": "madám",
+            "1937": "mil novecientos treinta y siete", "1940": "mil novecientos cuarenta", "1943": "mil novecientos cuarenta y tres", "1944": "mil novecientos cuarenta y cuatro",
+            "1945": "mil novecientos cuarenta y cinco", "1949": "mil novecientos cuarenta y nueve", "1951": "mil novecientos cincuenta y uno",
+            "Han van Meegeren": "Jan Van Méjeren", "Van Meegeren": "Van Méjeren", "Vermeer": "Vermér", "Göring": "Guéring", "Hermann": "Jérman", "Hitler": "Jítler", "Juliana": "Yuliána",
+            "Bredius": "Brédius", "Pieter de Hooch": "Píter de Jój", "Alois Miedl": "Álois Mídel", "Miedl": "Mídel", "Joop Piller": "Yóp Píler", "Jacques Goudstikker": "Yák Jáutstiker",
+            "Goudstikker": "Jáutstiker", "Führer": "Fiúrer", "Jonathan Lopez": "Yónatan López", "pizza": "pitsa"}
 
 
 def trozos(md, tope=110):
