@@ -23,7 +23,11 @@ FONETICA = {"Lustig": "Lústig", "Victor": "Víctor", "Eiffel": "Eifel", "Poisso
             "1945": "mil novecientos cuarenta y cinco", "1949": "mil novecientos cuarenta y nueve", "1951": "mil novecientos cincuenta y uno",
             "Han van Meegeren": "Jan Van Méjeren", "Van Meegeren": "Van Méjeren", "Vermeer": "Vermér", "Göring": "Guéring", "Hermann": "Jérman", "Hitler": "Jítler", "Juliana": "Yuliána",
             "Bredius": "Brédius", "Pieter de Hooch": "Píter de Jój", "Alois Miedl": "Álois Mídel", "Miedl": "Mídel", "Joop Piller": "Yóp Píler", "Jacques Goudstikker": "Yák Jáutstiker",
-            "Goudstikker": "Jáutstiker", "Führer": "Fiúrer", "Jonathan Lopez": "Yónatan López", "pizza": "pitsa"}
+            "Goudstikker": "Jáutstiker", "Führer": "Fiúrer", "Jonathan Lopez": "Yónatan López", "pizza": "pitsa",
+            "1896": "mil ochocientos noventa y seis", "1924": "mil novecientos veinticuatro", "1926": "mil novecientos veintiséis", "1930": "mil novecientos treinta",
+            "1932": "mil novecientos treinta y dos", "1955": "mil novecientos cincuenta y cinco", "Waterlow": "Uóterlou", "sir William": "ser Uíliam", "Sir William": "Ser Uíliam",
+            "Marang": "Maráng", "Karel": "Kárel", "Adolph Hennies": "Ádolf Jénis", "Hennies": "Jénis", "Bandeira": "Bandéira", "Pereira": "Peréira", "Junior": "Yúnior", "Campos e Sá": "Campos i Sá",
+            "Smith": "Esmiz", "Cooper": "Cúper", "Jones": "Yóuns"}
 
 
 def trozos(md, tope=110):
