@@ -10,7 +10,7 @@ Lo marcado como `idea` está escrito de memoria y hay que contrastarlo antes de 
 | 1 | El hombre que vendió la Torre Eiffel | Victor Lustig, París, 1925 | La vendió dos veces… o quizá nos vendió la historia | aprobado |
 | 2 | El país que no existía | Gregor MacGregor y Poyais, años 1820 | Vendió un país inventado… y algunas víctimas lo defendieron | aprobado |
 | 3 | Madrid sabía que era una trampa | Baldomera Larra, Madrid, 1876 | Pagaba un 30 % al mes, la prensa avisaba y la gente hacía cola | aprobado |
-| 4 | Para salvarse, tuvo que demostrar que era un falsificador | Han van Meegeren, Ámsterdam, 1945 | Pintó un Vermeer falso delante de testigos… y no era el héroe que cuentan | vídeo |
+| 4 | Para salvarse, tuvo que demostrar que era un falsificador | Han van Meegeren, Ámsterdam, 1945 | Pintó un Vermeer falso delante de testigos… y no era el héroe que cuentan | aprobado |
 | 5 | El hombre que imprimió billetes de verdad | Alves dos Reis, Portugal, 1925 | Los billetes eran auténticos; el permiso, no | idea |
 | 6 | La caja fuerte más famosa de Francia | Thérèse Humbert, París, 1902 | Vivió veinte años de una herencia que nadie había visto | idea |
 | 7 | El falso capitán que tomó un ayuntamiento | Wilhelm Voigt, Köpenick, 1906 | Le bastó un uniforme de segunda mano | idea |
