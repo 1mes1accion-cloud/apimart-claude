@@ -30,6 +30,8 @@ Vídeos horizontales generados solo con código (sin créditos ni marcas de agua
 - `ep04.py`: escenas del episodio 4 (mismas opciones que `ep01.py`).
 - `ep04_cortos.py`: los tres Shorts del episodio 4 (`receta`, `prueba`, `dedicatoria`).
 - `ep04_portadas.py`: miniaturas y portadas del episodio 4. Uso: `python3 timos/ep04_portadas.py carpeta`.
+- `lisboa.py`: personajes, billetes, decorados y objetos de la Lisboa, el Oporto y el Londres de los años veinte (se apoya en `holanda.py`).
+- `ep05.py`: escenas del episodio 5 (mismas opciones que `ep01.py`).
 - `episodios/01-publicacion.md`: título, descripción, capítulos y orden de publicación.
 - `subir.py`: sube el episodio y sus Shorts a YouTube como privados, con los datos de `episodios/NN-publicacion.md`. `--ver` enseña lo que subiría.
 - `guion_eiffel.py` y `clip_eiffel.py`: clip de prueba de la Torre Eiffel.
