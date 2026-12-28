@@ -20,26 +20,6 @@ def bustov(im, quien, x, t, boca=0, y=132, dy=0.0, gesto="normal", mira=0, guino
     pega(im, sp.crop((0, 0, sp.width, max(1, int(134 - dy)))), x, y + dy)
 
 
-@lru_cache(None)
-def cielov(tipo):
-    P = dict(dia=[(0, "blue"), (120, "sky"), (220, "ice"), (300, "cream")], ocaso=[(20, "navy"), (90, "dusk"), (165, "mag"), (225, "orange"), (285, "peach")], noche=[(0, "ink"), (110, "navy"), (290, "blue")])[tipo]; im = degradado(P, VW, VH); d = lapiz(im); r = random.Random(4)
-    if tipo == "ocaso": d.ellipse((128, 170, 206, 248), fill=C["peach"]); d.ellipse((134, 176, 200, 242), fill=C["cream"])
-    if tipo != "dia": [d.point((r.randrange(VW), r.randrange(130)), fill=C[r.choice(["cream", "sky", "white"])]) for _ in range(46)]
-    return im
-
-
-@lru_cache(None)
-def paredv(a="wine", b="mag"):
-    im = Image.new("RGBA", (VW, VH), C[a]); d = lapiz(im)
-    for y in range(0, VH, 14):
-        for x in range((y // 14 % 2) * 8, VW, 16): d.point([(x, y + 3), (x - 1, y + 4), (x + 1, y + 4), (x, y + 5)], fill=C[b])
-    return im
-
-
-@lru_cache(None)
-def mesav(): return luz(encuadra(escritorio(False), 60), 108, 150, 150, "ink", 200)
-
-
 def mapav(x=100, y=30, trozo=True):
     im = encuadra(mapa_costa(False, False), x, y)
     if trozo: pega(im, trozo_poyais(), 149 - x, 69 + y)

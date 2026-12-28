@@ -41,13 +41,6 @@ def sobre_grande(txt):
 
 
 @lru_cache(None)
-def pizarrav():
-    im = Image.new("RGBA", (VW, VH), C["pine"]); d = lapiz(im); r = random.Random(2)
-    for _ in range(280): x, y = r.randrange(VW), r.randrange(VH); d.line((x, y, x + r.randint(2, 9), y - 1), fill=C["green"])
-    im = luz(im, 108, 150, 170, "ink", 200); d = lapiz(im); d.rectangle((0, 0, VW, 5), fill=C["tan"]); d.rectangle((0, 0, 4, VH), fill=C["tan"]); d.rectangle((VW - 5, 0, VW, VH), fill=C["tan"]); d.rectangle((0, 306, VW, VH), fill=C["brown"]); d.line((0, 306, VW, 306), fill=C["sand"]); return im
-
-
-@lru_cache(None)
 def _mar(): return degradado([(0, "sky"), (130, "blue"), (330, "navy")], VW, VH)
 
 
