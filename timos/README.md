@@ -50,6 +50,10 @@ Vídeos horizontales generados solo con código (sin créditos ni marcas de agua
 - `ep09.py`: escenas del episodio 9 (mismas opciones que `ep01.py`).
 - `ep09_cortos.py`: los tres Shorts del episodio 9 (`rubi`, `rio`, `experto`).
 - `ep09_portadas.py`: miniaturas y portadas del episodio 9. Uso: `python3 timos/ep09_portadas.py carpeta`.
+- `valencia.py`: personajes, cartas, disfraces y decorados de España, Inglaterra y París entre 1797 y 1932 (se apoya en `colorado.py`).
+- `ep10.py`: escenas del episodio 10 (mismas opciones que `ep01.py`).
+- `ep10_cortos.py`: los tres Shorts del episodio 10 (`nemo`, `sobrina`, `filtro`).
+- `ep10_portadas.py`: miniaturas y portadas del episodio 10. Uso: `python3 timos/ep10_portadas.py carpeta`.
 - `episodios/01-publicacion.md`: título, descripción, capítulos y orden de publicación.
 - `subir.py`: sube el episodio y sus Shorts a YouTube como privados, con los datos de `episodios/NN-publicacion.md`. `--ver` enseña lo que subiría.
 - `guion_eiffel.py` y `clip_eiffel.py`: clip de prueba de la Torre Eiffel.
