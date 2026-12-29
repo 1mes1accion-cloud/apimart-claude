@@ -32,7 +32,12 @@ FONETICA = {"Lustig": "Lústig", "Victor": "Víctor", "Eiffel": "Eifel", "Poisso
             "1906": "mil novecientos seis", "1918": "mil novecientos dieciocho", "1302": "mil trescientos dos", "1202": "mil doscientos dos",
             "Thérèse": "Terés", "Humbert": "Umbér", "Frédéric": "Frederík", "Crawford": "Cróford", "Toulouse": "Tulús", "Parmentier": "Parmantié", "Duret": "Diuré",
             "Waldeck-Rousseau": "Valdék Rusó", "Regnier": "Reñié", "Le Matin": "Le Matán", "Broadway": "Bróduei", "Morgan": "Mórgan",
-            "1908": "mil novecientos ocho", "1922": "mil novecientos veintidós", "Köpenick": "Képenik", "Wilhelm": "Víljelm", "Voigt": "Fókt", "Langerhans": "Lánguerjans", "Wismar": "Vísmar"}
+            "1908": "mil novecientos ocho", "1922": "mil novecientos veintidós", "Köpenick": "Képenik", "Wilhelm": "Víljelm", "Voigt": "Fókt", "Langerhans": "Lánguerjans", "Wismar": "Vísmar",
+            "1857": "mil ochocientos cincuenta y siete", "1890": "mil ochocientos noventa", "1897": "mil ochocientos noventa y siete", "1904": "mil novecientos cuatro",
+            "1905": "mil novecientos cinco", "1907": "mil novecientos siete", "1916": "mil novecientos dieciséis",
+            "Cassie": "Kássi", "Chadwick": "Chádwik", "Elizabeth": "Elísabez", "Bigley": "Bígli", "Andrew": "Ándru", "Carnegie": "Cárnegui", "Cleveland": "Clívland", "Ohio": "Ojáio",
+            "De Vere": "De Vir", "Leroy": "Lerói", "Iri": "Íri", "Reynolds": "Réinolds", "Oberlin": "Óuberlin", "Charles Beckwith": "Charls Békuiz", "Beckwith": "Békuiz",
+            "Newton": "Niúton", "Buckeye Fish Company": "Bákai Fish Cómpani"}
 
 
 def trozos(md, tope=110):
