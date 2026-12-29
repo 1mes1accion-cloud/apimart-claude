@@ -182,6 +182,7 @@ def nota(ins, m, d):
     if ins == "pulso": return .13 * pulso(f, d, .25, 1)
     if ins == "clarin": return .20 * filtro(pulso(f, d, .5, 1.3), .3)
     if ins == "acordeon": return .085 * filtro(pulso(f * 1.004, d, .3) + pulso(f * .996, d, .3), .5) * env(n, .03, .06)
+    if ins == "piano": return .15 * filtro(pulso(f, d, .4) + .5 * pulso(f * 2.003, d, .5), .45) * dec(n, 5.5) * env(n, .002)
     if ins == "caja": return .16 * (np.sin(2 * np.pi * f * t) + .35 * np.sin(2 * np.pi * f * 3 * t)) * dec(n, 5) * env(n, .002)
     if ins == "platillo": return .12 * filtro(ruido(.04, 1), .8) * dec(int(.04 * SR), 90)
     if ins == "escobilla": return .09 * (ruido(.14) - filtro(ruido(.14), .4)) * dec(int(.14 * SR), 20)
@@ -204,6 +205,8 @@ PIEZAS = {
                  "-:1 B4:1 E5:1.5 D#5:.5|E5:3 -:1|-:1 G4:1 C5:1.5 B4:.5|C5:3 -:1|-:1 A4:1 C5:1 B4:1|A4:1 G4:1 F#4:1 E4:1|D#4:2 F#4:2|B4:3 -:1|E5:1 D#5:.5 E5:.5 G5:2|B4:3 -:1|D5:1 C5:.5 D5:.5 B4:2|G4:3 -:1|A4:1 C#5:1 F#5:1 C#5:1|D#5:1 B4:1 A4:1 F#4:1|G4:2 B4:2|E4:3 -:1"),
     "maquina": (138, 4, "maquina", "pulso", "C C A7 A7 D7 G7 C G7 C C A7 A7 D7 G7 C C F F C A7 D7 D7 G7 G7",
                 "E4:.5 G4:1 E4:.5 C5:1 G4:1|E5:.5 D#5:.5 E5:.5 C5:1 A4:.5 G4:1|C#5:.5 E5:1 C#5:.5 A4:1 G4:1|E4:1 A4:1 C#5:2|F#4:.5 A4:1 C5:.5 D5:1 C5:1|B4:.5 D5:1 B4:.5 G4:1 F4:1|E4:.5 G4:.5 C5:1 E5:1 C5:1|D5:1 B4:1 G4:2|G4:.5 C5:1 G4:.5 E5:1 C5:1|G5:.5 E5:.5 C5:1 G4:2|A4:.5 C#5:1 E5:.5 G5:1 E5:1|C#5:.5 A4:.5 C#5:1 E5:2|D5:.5 F#5:1 D5:.5 C5:1 A4:1|G4:.5 B4:.5 D5:1 F5:1 D5:1|C5:1 E5:1 C5:2|-:4|F5:.5 C5:1 A4:.5 C5:1 F5:1|A5:1 F5:1 C5:2|E5:.5 C5:1 G4:.5 C5:1 E5:1|G5:1 E5:1 C#5:2|F#5:.5 D5:1 A4:.5 F#5:1 D5:1|C5:1 D5:1 A4:2|B4:.5 D5:.5 F5:1 D5:1 B4:1|G4:2 -:2"),
+    "rag": (152, 4, "rag", "piano", "F F D7 D7 G7 C7 F C7 F F7 Bb Bbm F D7 G7 C7",
+            "C5:.5 F5:1 C5:.5 A4:1 C5:1|A4:.5 C5:.5 F5:.5 A5:1 F5:.5 C5:1|D5:.5 F#5:1 D5:.5 C5:1 A4:1|F#4:.5 A4:.5 C5:.5 D5:1.5 -:1|B4:.5 D5:1 B4:.5 F5:1 D5:1|E5:.5 G5:1 E5:.5 A#4:1 G4:1|A4:.5 C5:.5 F5:1 E5:.5 D#5:.5 D5:1|C5:1 G4:.5 A4:.5 A#4:1 B4:1|C5:.5 F5:1 C5:.5 A5:1 F5:1|D#5:.5 F5:1 D#5:.5 C5:1 A4:1|D5:.5 F5:1 D5:.5 A#5:1 F5:1|C#5:.5 F5:1 C#5:.5 A#4:2|A4:.5 C5:.5 F5:.5 A5:1 F5:.5 C5:1|D5:.5 F#5:.5 A5:1 F#5:1 D5:1|F5:.5 D5:.5 B4:.5 G4:1 B4:.5 D5:1|E5:.5 C5:.5 A#4:1 -:2"),
     "noir": (88, 4, "noir", "clarin", "Dm6 Dm6 Gm7 Gm7 Dm6 Bb7 E7 A7 Dm6 Dm6 Gm7 C7 F6 Bb7 A7 A7",
              "-:1 A4:.67 G#4:.33 A4:1 D5:1|F5:2.67 E5:.33 D5:1|A#4:.67 A4:.33 A#4:1 D5:2|G4:3 -:1|A4:.67 G#4:.33 A4:1 F5:1 E5:1|D5:.67 C5:.33 G#4:1 F4:2|G#4:1 B4:1 D5:1.67 C#5:.33|C#5:2 -:2|-:1 D5:.67 C#5:.33 D5:1 F5:1|A5:2.67 G#5:.33 A5:1|G5:.67 F5:.33 D5:1 A#4:2|E5:.67 D5:.33 C5:1 A#4:1 G4:1|A4:1 C5:1 F5:1.67 D5:.33|G#4:.67 A#4:.33 D5:1 F5:2|E5:1 C#5:1 A4:1 G4:1|A4:2 -:2"),
     "fuga": (150, 4, "fuga", "pulso", "Gm Gm Gm Gm Eb Eb D7 D7 Gm Gm Cm Cm A7 D7 Gm D7",
@@ -245,6 +248,9 @@ def musica(dur, pieza="vals", bpm=None):
         elif est == "maquina":
             for k in range(4): mete("bajo", R if k % 2 == 0 else R + 7, b * .45, t + k * b, .9); [mete("acorde", m, b * .2, t + (k + .5) * b, .9) for m in V[:3]]; mete("platillo", 0, 0, t + (k + .5) * b)
             mete("bombo", 0, 0, t, .6); mete("redoble", 0, 0, t + 3 * b, .5)
+        elif est == "rag":
+            for k, m in ((0, R), (2, R + 7 if not alt else R + 12)): mete("bajo", m, b * .6, t + k * b, .9); mete("piano", m + 12, b * .8, t + k * b, .35)
+            for k in (1, 3): [mete("piano", m, b * .5, t + k * b, .42) for m in V[:3]]; mete("escobilla", 0, 0, t + k * b, .6)
         elif est == "noir":
             for k, m in enumerate((R, R + q[1], R + 7, R + (q[3] if len(q) > 3 else 12))): mete("bajo", m + (12 if R < 40 else 0) - 0, b * .8, t + k * b, .8); mete("escobilla", 0, 0, t + k * b, .7 if k % 2 == 0 else 1.2)
             for k in (1.67, 3.67): mete("escobilla", 0, 0, t + k * b, .6); [mete("acorde", m, b * .25, t + k * b, .8) for m in V]
