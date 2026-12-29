@@ -41,7 +41,10 @@ FONETICA = {"Lustig": "Lústig", "Victor": "Víctor", "Eiffel": "Eifel", "Poisso
             "1871": "mil ochocientos setenta y uno", "1872": "mil ochocientos setenta y dos", "George Roberts": "Yorch Róberts", "Roberts": "Róberts", "William": "Uíliam", "Ralston": "Rólston",
             "Philip Arnold": "Fílip Árnold", "Arnold": "Árnold", "John": "Yon", "Slack": "Eslák", "Kentucky": "Kentáki", "Leopold Keller": "Léopold Kéler", "Asbury Harpending": "Ásberi Jarpénding", "Harpending": "Jarpénding",
             "Tiffany": "Tífani", "Henry Janin": "Jénri Yánin", "Janin": "Yánin", "Wyoming": "Uayóming", "Rothschild": "Rótschild", "Clarence": "Clárens", "King": "King", "Colton": "Cólton", "whisky": "uíski",
-            "Ada Copeland": "Éida Cóupland", "James Todd": "Yéims Tod"}
+            "Ada Copeland": "Éida Cóupland", "James Todd": "Yéims Tod",
+            "1797": "mil setecientos noventa y siete", "1893": "mil ochocientos noventa y tres", "1895": "mil ochocientos noventa y cinco", "1899": "mil ochocientos noventa y nueve", "1913": "mil novecientos trece",
+            "1914": "mil novecientos catorce", "1920": "mil novecientos veinte", "1923": "mil novecientos veintitrés", "2012": "dos mil doce", "Mary": "Méri", "Bicêtre": "Bisétr", "Vidocq": "Vidók", "Rodolphe Reiss": "Rodólf Ráis", "Reiss": "Ráis",
+            "Tranchard": "Tranchár", "Elliot": "Éliot", "Microsoft": "Máicrosoft"}
 
 
 def trozos(md, tope=110):

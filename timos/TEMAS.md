@@ -16,7 +16,7 @@ Lo marcado como `idea` está escrito de memoria y hay que contrastarlo antes de 
 | 7 | El falso capitán que tomó un ayuntamiento | Wilhelm Voigt, Köpenick, 1906 | No fue el uniforme: fueron diez soldados de verdad. Y el pasaporte fue su defensa | aprobado |
 | 8 | La hija secreta del rey del acero | Cassie Chadwick, Ohio, 1902-1904 | Ningún banco se atrevió a preguntar. Y cuando Carnegie lo negó, un banquero lo tomó como un sí | aprobado |
 | 9 | Sembraron un desierto de diamantes | Philip Arnold y John Slack, EE. UU., 1870-1872 | Todos los expertos se fiaron del anterior. Hasta que un geólogo miró un hormiguero y vio dos agujeros | aprobado |
-| 10 | El timo que lleva tu nombre en una carta | El prisionero español, siglo XIX | El antepasado del correo del príncipe nigeriano | idea |
+| 10 | El preso que no existía y mandó 50.000 cartas | El prisionero español, 1792-1932 | Las faltas estaban puestas a propósito: la carta es un filtro para quedarse solo con los confiados | guion |
 
 ## Segunda tanda
 
