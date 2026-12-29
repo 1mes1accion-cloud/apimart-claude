@@ -13,7 +13,7 @@ Lo marcado como `idea` está escrito de memoria y hay que contrastarlo antes de 
 | 4 | Para salvarse, tuvo que demostrar que era un falsificador | Han van Meegeren, Ámsterdam, 1945 | Pintó un Vermeer falso delante de testigos… y no era el héroe que cuentan | aprobado |
 | 5 | El hombre que imprimió billetes de verdad | Alves dos Reis, Portugal, 1925 | Los billetes eran auténticos; el permiso, no | aprobado |
 | 6 | La caja fuerte que nadie podía abrir | Thérèse Humbert, París, 1902 | El truco no era la caja: eran los juicios contra unos sobrinos que no existían | aprobado |
-| 7 | El falso capitán que tomó un ayuntamiento | Wilhelm Voigt, Köpenick, 1906 | No fue el uniforme: fueron diez soldados de verdad. Y el pasaporte fue su defensa | vídeo |
+| 7 | El falso capitán que tomó un ayuntamiento | Wilhelm Voigt, Köpenick, 1906 | No fue el uniforme: fueron diez soldados de verdad. Y el pasaporte fue su defensa | aprobado |
 | 8 | La hija secreta del millonario | Cassie Chadwick, Ohio, 1897-1904 | Ningún banco se atrevió a preguntar | idea |
 | 9 | La montaña de diamantes | El fraude de los diamantes, EE. UU., 1872 | Sembraron el desierto de piedras preciosas | idea |
 | 10 | El timo que lleva tu nombre en una carta | El prisionero español, siglo XIX | El antepasado del correo del príncipe nigeriano | idea |
