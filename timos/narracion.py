@@ -37,7 +37,11 @@ FONETICA = {"Lustig": "Lústig", "Victor": "Víctor", "Eiffel": "Eifel", "Poisso
             "1905": "mil novecientos cinco", "1907": "mil novecientos siete", "1916": "mil novecientos dieciséis",
             "Cassie": "Kássi", "Chadwick": "Chádwik", "Elizabeth": "Elísabez", "Bigley": "Bígli", "Andrew": "Ándru", "Carnegie": "Cárnegui", "Cleveland": "Clívland", "Ohio": "Ojáio",
             "De Vere": "De Vir", "Leroy": "Lerói", "Iri": "Íri", "Reynolds": "Réinolds", "Oberlin": "Óuberlin", "Charles Beckwith": "Charls Békuiz", "Beckwith": "Békuiz",
-            "Newton": "Niúton", "Buckeye Fish Company": "Bákai Fish Cómpani"}
+            "Newton": "Niúton", "Buckeye Fish Company": "Bákai Fish Cómpani",
+            "1871": "mil ochocientos setenta y uno", "1872": "mil ochocientos setenta y dos", "George Roberts": "Yorch Róberts", "Roberts": "Róberts", "William": "Uíliam", "Ralston": "Rólston",
+            "Philip Arnold": "Fílip Árnold", "Arnold": "Árnold", "John": "Yon", "Slack": "Eslák", "Kentucky": "Kentáki", "Leopold Keller": "Léopold Kéler", "Asbury Harpending": "Ásberi Jarpénding", "Harpending": "Jarpénding",
+            "Tiffany": "Tífani", "Henry Janin": "Jénri Yánin", "Janin": "Yánin", "Wyoming": "Uayóming", "Rothschild": "Rótschild", "Clarence": "Clárens", "King": "King", "Colton": "Cólton", "whisky": "uíski",
+            "Ada Copeland": "Éida Cóupland", "James Todd": "Yéims Tod"}
 
 
 def trozos(md, tope=110):
