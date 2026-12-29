@@ -44,7 +44,7 @@ FONETICA = {"Lustig": "Lústig", "Victor": "Víctor", "Eiffel": "Eifel", "Poisso
             "Ada Copeland": "Éida Cóupland", "James Todd": "Yéims Tod",
             "1797": "mil setecientos noventa y siete", "1893": "mil ochocientos noventa y tres", "1895": "mil ochocientos noventa y cinco", "1899": "mil ochocientos noventa y nueve", "1913": "mil novecientos trece",
             "1914": "mil novecientos catorce", "1920": "mil novecientos veinte", "1923": "mil novecientos veintitrés", "2012": "dos mil doce", "Mary": "Méri", "Bicêtre": "Bisétr", "Vidocq": "Vidók", "Rodolphe Reiss": "Rodólf Ráis", "Reiss": "Ráis",
-            "Tranchard": "Tranchár", "Elliot": "Éliot", "Microsoft": "Máicrosoft"}
+            "Tranchard": "Tranchár", "Elliot": "Éliot", "Microsoft": "Máicrosoft", "No hay niña": "No hay niñia"}
 
 
 def trozos(md, tope=110):

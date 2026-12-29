@@ -18,6 +18,13 @@ SR = sonido.SR; _VIVO = [None]
 def _cuadro(i): return _VIVO[0].cuadro(i)
 
 
+def _lineas(txt, tope):
+    """Reparte un texto en líneas de tope caracteres como mucho."""
+    L = [""]
+    for w in txt.split(" "): L = L + [w] if L[-1] and len(L[-1]) + 1 + len(w) > tope else L[:-1] + [(L[-1] + " " + w).strip()]
+    return L
+
+
 class Montaje:
     w, h = W, H
 
@@ -89,6 +96,7 @@ class Montaje:
                     c = min(cor, key=lambda i: abs(i - med)); pag += [[a, c], [c + (t[c] == " "), b]]
             for k, (a, b) in enumerate(pag):
                 txt = t[a:b].strip(); tope = 44 if len(txt) <= 44 else max(24, min(44, len(txt) // 2 + 5)); lin = [[]]; c = a + (len(t[a:b]) - len(t[a:b].lstrip()))
+                while len(_lineas(txt, tope)) > 2 and tope < 47: tope += 1
                 for w in txt.split(" "):
                     if sum(len(x[0]) + 1 for x in lin[-1]) + len(w) > tope and lin[-1]: lin.append([])
                     lin[-1].append((w, s.car(n, c) - .06)); c += len(w) + 1
