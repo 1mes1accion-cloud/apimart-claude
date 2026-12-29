@@ -15,7 +15,7 @@ Lo marcado como `idea` está escrito de memoria y hay que contrastarlo antes de 
 | 6 | La caja fuerte que nadie podía abrir | Thérèse Humbert, París, 1902 | El truco no era la caja: eran los juicios contra unos sobrinos que no existían | aprobado |
 | 7 | El falso capitán que tomó un ayuntamiento | Wilhelm Voigt, Köpenick, 1906 | No fue el uniforme: fueron diez soldados de verdad. Y el pasaporte fue su defensa | aprobado |
 | 8 | La hija secreta del rey del acero | Cassie Chadwick, Ohio, 1902-1904 | Ningún banco se atrevió a preguntar. Y cuando Carnegie lo negó, un banquero lo tomó como un sí | aprobado |
-| 9 | Sembraron un desierto de diamantes | Philip Arnold y John Slack, EE. UU., 1870-1872 | Todos los expertos se fiaron del anterior. Hasta que un geólogo miró un hormiguero y vio dos agujeros | guion |
+| 9 | Sembraron un desierto de diamantes | Philip Arnold y John Slack, EE. UU., 1870-1872 | Todos los expertos se fiaron del anterior. Hasta que un geólogo miró un hormiguero y vio dos agujeros | vídeo |
 | 10 | El timo que lleva tu nombre en una carta | El prisionero español, siglo XIX | El antepasado del correo del príncipe nigeriano | idea |
 
 ## Segunda tanda
