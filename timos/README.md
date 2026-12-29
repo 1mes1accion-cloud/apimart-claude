@@ -48,6 +48,8 @@ Vídeos horizontales generados solo con código (sin créditos ni marcas de agua
 - `ep08_portadas.py`: miniaturas y portadas del episodio 8. Uso: `python3 timos/ep08_portadas.py carpeta`.
 - `colorado.py`: personajes, piedras, decorados y objetos de San Francisco, Londres y el desierto de Colorado hacia 1872 (se apoya en `cleveland.py` y `paris.py`).
 - `ep09.py`: escenas del episodio 9 (mismas opciones que `ep01.py`).
+- `ep09_cortos.py`: los tres Shorts del episodio 9 (`rubi`, `rio`, `experto`).
+- `ep09_portadas.py`: miniaturas y portadas del episodio 9. Uso: `python3 timos/ep09_portadas.py carpeta`.
 - `episodios/01-publicacion.md`: título, descripción, capítulos y orden de publicación.
 - `subir.py`: sube el episodio y sus Shorts a YouTube como privados, con los datos de `episodios/NN-publicacion.md`. `--ver` enseña lo que subiría.
 - `guion_eiffel.py` y `clip_eiffel.py`: clip de prueba de la Torre Eiffel.

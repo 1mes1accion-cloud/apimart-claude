@@ -46,6 +46,25 @@ def pizarrav():
     im = luz(im, 108, 150, 170, "ink", 200); d = lapiz(im); d.rectangle((0, 0, VW, 5), fill=C["tan"]); d.rectangle((0, 0, 4, VH), fill=C["tan"]); d.rectangle((VW - 5, 0, VW, VH), fill=C["tan"]); d.rectangle((0, 306, VW, VH), fill=C["brown"]); d.line((0, 306, VW, 306), fill=C["sand"]); return im
 
 
+def grande(im, y, s, tam=24, col="gold", x=108): texto(im, x, y, s, tam, col, centro=True, sombra="ink")
+
+
+def centra(im, sp, y, x=108): pega(im, sp, x - sp.width // 2, y)
+
+
+def rotulo_(im, s, t, t0, y, fondo="gold", col="ink", dx=0, dy=-60, x=108, tam=8): p = placa(s, col, fondo, t=tam); entra(im, p, t, t0, x - p.width // 2, y, dx, dy)
+
+
+def tramo(c):
+    """Instante del Short en que se dice la palabra w de la frase n del episodio."""
+    def f(n, w):
+        k = [o[0] if o else -1 for o in c.ORI].index(n); return c.ini(k) + c.EP.cuando(n, w) - c.ORI[k][1]
+    return f
+
+
+def habla(t, a, b, v=9): return .65 * abs(math.sin(t * v)) if a < t < b else 0
+
+
 def completo(im, t, x=40, y=328):
     """Llamada al vídeo largo: rótulo y flecha hacia el enlace."""
     texto(im, 108, 40, "VÍDEO", 24, "cream", centro=True, sombra="wine"); texto(im, 108, 70, "COMPLETO", 24, "gold", centro=True, sombra="wine"); y += 5 * math.sin(t * 9); flecha(im, x, y - 34, x, y, "gold", 6)
