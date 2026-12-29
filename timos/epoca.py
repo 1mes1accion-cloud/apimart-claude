@@ -68,7 +68,7 @@ def retrato(quien, boca=0.0, parpado=False, mira=0, gesto="normal", sombrero=Tru
     if G.get("patillas"): p([(33, 50), (39, 50), (42, 74), (37, 77), (33, 68)], pe); p([(87, 50), (81, 50), (78, 74), (83, 77), (87, 68)], pe); d.line((35, 54, 37, 72), fill=C[pe2])
     if G.get("barba"): p([(33, 58), (38, 60), (42, 74), (52, 77), (60, 75), (68, 77), (78, 74), (82, 60), (87, 58), (85, 76), (76, 91), (66, 98), (54, 98), (44, 91), (35, 76)], pe); p([(60, 76), (68, 77), (78, 74), (82, 60), (87, 58), (85, 76), (76, 91), (66, 98), (62, 98)], {"ice": "grey", "grey": "slate", "choco": "ink"}.get(pe, "choco")); d.line([(40, 72), (46, 84), (54, 91)], fill=C[pe2])
     if G.get("perilla"): p([(52, 86), (68, 86), (66, 96), (60, 101), (54, 96)], pe); p([(60, 76), (50, 79), (46, 77), (54, 74)], pe); p([(60, 76), (70, 79), (74, 77), (66, 74)], pe)
-    if so: d.rectangle((39, 38, 81, 43), fill=C[p3])
+    if so and so != "calvo": d.rectangle((39, 38, 81, 43), fill=C[p3])
     # ojos
     ey = 58; ce = pe if pe not in ("sand", "grey", "orange") else {"sand": "tan", "grey": "slate", "orange": "tan"}[pe]
     for s, ex in ((-1, 50), (1, 70)):
