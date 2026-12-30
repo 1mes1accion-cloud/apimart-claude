@@ -24,7 +24,7 @@ Lo marcado como `idea` está escrito de memoria y hay que contrastarlo antes de 
 |---|---|---|---|
 | 11 | Ponzi: hacían cola para que los estafara | Carlo Ponzi, Boston, 1920 | aprobado |
 | 12 | El puente que se vendía dos veces por semana | George C. Parker, Edward Basso y el puente de Brooklyn | aprobado |
-| 13 | Setenta mil herederos para un pirata | Oscar Hartzell y la herencia de Francis Drake, 1915-1943 | vídeo |
+| 13 | Setenta mil herederos para un pirata | Oscar Hartzell y la herencia de Francis Drake, 1915-1943 | aprobado |
 | 14 | La máquina de fabricar dinero | Lustig y la «caja rumana» (ya sale un resumen en el episodio 1) | idea |
 | 15 | El robot que ganaba al ajedrez | El Turco mecánico, 1770 | idea |
 | 16 | La ruleta que hundió a un gobierno | El estraperlo, España, 1934-1935 | idea |
