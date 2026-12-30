@@ -52,7 +52,8 @@ FONETICA = {"Lustig": "Lústig", "Victor": "Víctor", "Eiffel": "Eifel", "Poisso
             "George Parker": "Yorch Párker", "Parker": "Párker", "William McCloundy": "Uíliam Makláundi", "McCloundy": "Makláundi", "O'Brien": "Obráien", "Wikipedia": "Uikipédia", "New York World": "Niu York Uórld",
             "Peter Jensen Brown": "Píter Yénsen Bráun", "Brown": "Bráun", "Luigi Corelli": "Luíyi Coréli", "Corelli": "Coréli", "Central Park": "Céntral Park", "Edward Basso": "Éduar Báso", "Basso": "Báso", "Ellis Island": "Élis Áiland",
             "Karl Hoopes": "Karl Júps", "Boston Globe": "Bóston Glóub", "Mae West": "Méi Uést", "Lloyd Haigh": "Lóid Jéig", "Haigh": "Jéig", "Washington Roebling": "Uáshinton Róublin", "Sing Sing": "Sin Sin",
-            "Richard Haw": "Ríchar Jo", "Drake": "Dréik"}
+            "Richard Haw": "Ríchar Jo", "Drake": "Dréik",
+            "1596": "mil quinientos noventa y seis", "1915": "mil novecientos quince", "1931": "mil novecientos treinta y uno", "1933": "mil novecientos treinta y tres", "1936": "mil novecientos treinta y seis", "1939": "mil novecientos treinta y nueve", "Oscar Hartzell": "Óscar Jártsel", "Hartzell": "Jártsel", "Sudie": "Súdi", "Iowa": "Áioua", "Minnesota": "Minesóta", "Adrian": "Éidrian", "Zachman": "Sákman", "John Maynard Keynes": "Yon Méinar Kéins", "Keynes": "Kéins", "Sioux City": "Su Síti", "Charlie Jones": "Chárli Yóuns", "Buckland": "Bákland", "Devon": "Dévon", "Abraham Lincoln": "Ábraham Línkoln", "Sir Francis": "Ser Fránsis", "Francis": "Fránsis"}
 
 
 def trozos(md, tope=110):
