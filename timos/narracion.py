@@ -47,7 +47,12 @@ FONETICA = {"Lustig": "Lústig", "Victor": "Víctor", "Eiffel": "Eifel", "Poisso
             "Tranchard": "Tranchár", "Elliot": "Éliot", "Microsoft": "Máicrosoft", "No hay niña": "No hay niñia",
             "1919": "mil novecientos diecinueve", "1934": "mil novecientos treinta y cuatro", "Charles.": "Charls.", "Rose": "Róus", "Benjamin Brown": "Benjamín Bráun", "Benjamin": "Benjamín", "Hanover": "Jánover",
             "Patrick Horan": "Pátrik Jóran", "Horan": "Jóran", "Boston Post": "Bóston Póust", "Miller": "Míler", "McMasters": "Makmásters", "Pulitzer": "Púlitser", "Houston": "Jiúston", "Brooklyn": "Brúklin",
-            "Sic vos non vobis": "Sik vos non vobis"}
+            "Sic vos non vobis": "Sik vos non vobis",
+            "1880": "mil ochocientos ochenta", "1883": "mil ochocientos ochenta y tres", "1885": "mil ochocientos ochenta y cinco", "1900": "mil novecientos", "1901": "mil novecientos uno", "1911": "mil novecientos once", "1928": "mil novecientos veintiocho",
+            "George Parker": "Yorch Párker", "Parker": "Párker", "William McCloundy": "Uíliam Makláundi", "McCloundy": "Makláundi", "O'Brien": "Obráien", "Wikipedia": "Uikipédia", "New York World": "Niu York Uórld",
+            "Peter Jensen Brown": "Píter Yénsen Bráun", "Brown": "Bráun", "Luigi Corelli": "Luíyi Coréli", "Corelli": "Coréli", "Central Park": "Céntral Park", "Edward Basso": "Éduar Báso", "Basso": "Báso", "Ellis Island": "Élis Áiland",
+            "Karl Hoopes": "Karl Júps", "Boston Globe": "Bóston Glóub", "Mae West": "Méi Uést", "Lloyd Haigh": "Lóid Jéig", "Haigh": "Jéig", "Washington Roebling": "Uáshinton Róublin", "Sing Sing": "Sin Sin",
+            "Richard Haw": "Ríchar Jo", "Drake": "Dréik"}
 
 
 def trozos(md, tope=110):
