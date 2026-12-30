@@ -58,6 +58,12 @@ Vídeos horizontales generados solo con código (sin créditos ni marcas de agua
 - `ep11.py`: escenas del episodio 11 (mismas opciones que `ep01.py`).
 - `ep11_cortos.py`: los tres Shorts del episodio 11 (`cuenta`, `quien`, `rapidos`).
 - `ep11_portadas.py`: miniaturas y portadas del episodio 11. Uso: `python3 timos/ep11_portadas.py carpeta`.
+- `nuevayork.py`: personajes, el puente, decorados y objetos de Nueva York y Brooklyn entre 1878 y 1928 (se apoya en `boston.py`).
+- `ep12.py`: escenas del episodio 12 (mismas opciones que `ep01.py`).
+- `ep12_cortos.py`: los tres Shorts del episodio 12 (`abrigo`, `alambre`, `barbero`).
+- `ep12_portadas.py`: miniaturas y portadas del episodio 12. Uso: `python3 timos/ep12_portadas.py carpeta`.
+- `iowa.py`: personajes, el disfraz de Drake, decorados y objetos de Iowa, Minnesota, Londres y Devon (se apoya en `nuevayork.py`).
+- `ep13.py`: escenas del episodio 13 (mismas opciones que `ep01.py`).
 - `episodios/01-publicacion.md`: título, descripción, capítulos y orden de publicación.
 - `subir.py`: sube el episodio y sus Shorts a YouTube como privados, con los datos de `episodios/NN-publicacion.md`. `--ver` enseña lo que subiría.
 - `guion_eiffel.py` y `clip_eiffel.py`: clip de prueba de la Torre Eiffel.

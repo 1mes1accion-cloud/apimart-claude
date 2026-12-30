@@ -310,7 +310,7 @@ Fuentes leídas el 30 de diciembre de 2026:
 | «Para que no haya ninguna discusión» | Confirmado. En el original: «to th'intent noe controversie or discention shoulde after my decease arise» | [Testamento][wi] |
 | La madre pone 6.500 dólares en 1915; el abogado Milo Lewis y Sudie Whittaker; le ofrecen trabajo; en Londres ve que es un timo | Según *Forbes*. *Time* dice 6.000. Él mismo contó que llegó a Inglaterra «con una banda de granujas» | [Forbes][fo], [Time][t35], [sentencia][sj] |
 | Granjero, vendedor de casas, ayudante del sheriff | Confirmado | [Wikipedia][wh] |
-| Todo el oro del mundo, once mil millones | Oro de bancos y gobiernos a finales de 1929, según la Sociedad de Naciones: 11.272 millones de dólares. No cuenta el oro guardado por particulares en Asia y África | [Hansard, 1934][ha] |
+| Todo el oro del mundo, once mil millones | Oro de bancos y gobiernos a finales de 1929, según la Sociedad de Naciones: 11.272 millones de dólares. No cuenta el oro guardado por particulares en Asia y África. Leído en el resumen del buscador | [Hansard, 1934][ha] |
 | El doble de todo el oro; más de treinta mil toneladas | **Cuenta nuestra**, con el precio de entonces: 20,67 dólares la onza. Salen unas 33.900 toneladas | — |
 | Los recibos decían «donativo»; Minnesota e Iowa se reunieron; los que quisieron desgravarlo | Confirmado | [Detroit Lakes Tribune][dl] |
 | 2.500 dólares a la semana | Era lo que pedía. En algunas cartas subía hasta 5.000 | [Sentencia][sj] |
