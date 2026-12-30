@@ -296,7 +296,7 @@
 Fuentes leídas el 30 de diciembre de 2026:
 - **La sentencia:** [*Hartzell contra Estados Unidos*][sj], tribunal federal de apelación, 16 de agosto de 1934. Es la fuente principal. Copia las cartas, las promesas y los interrogatorios.
 - **Prensa de la época:** [*Time*, 2 de diciembre de 1935][t35], [*Time*, 17 de febrero de 1936][t36] y [*Time*, febrero de 1933][t33].
-- **Reportajes de hoy:** [*Detroit Lakes Tribune*][dl], que cita a una veintena de periódicos de Minnesota, Iowa y las Dakotas de los años veinte y treinta. Y [*Forbes*, 2002][fo], que resume el libro de Richard Rayner *Drake's Fortune*.
+- **Reportajes de hoy:** [*Detroit Lakes Tribune*][dl], que copia prensa local de los años veinte y treinta. Y [*Forbes*, 2002][fo], que resume el libro de Richard Rayner *Drake's Fortune*.
 - **El testamento de Drake:** [transcripción completa y comentario de Susan Jackson][wi], Drake Exploration Society.
 - **La casa:** [National Trust][nt] y [Wikipedia][wb].
 - **Keynes:** [*Essays in Persuasion*][ke], páginas 361 y 362.
@@ -328,7 +328,7 @@ Fuentes leídas el 30 de diciembre de 2026:
 | «¿Dónde está la herencia?» | Interrogatorio del inspector Williamson, diciembre de 1932. Resumimos dos entrevistas en una | [Sentencia][sj] |
 | «Esto es un timo basado en una vieja leyenda» | Lo declaró Thomas Barnard de una charla en Londres, en junio de 1930. En el original: «This is a racket based on an old legend» | [Sentencia][sj] |
 | Detenido el 16 de febrero de 1933; reunión en Sioux City el 24; 2.000 a la semana; «antes del 1 de junio»; 68.000 dólares | Confirmado | [Sentencia][sj], [Detroit Lakes Tribune][dl] |
-| Los bancos cerrados en marzo; el juez al que casi ahorcan en abril | El juez Charles Bradley, en Le Mars, a unos 40 kilómetros de Sioux City, 27 de abril de 1933. Leído en el resumen del buscador | [Annals of Iowa][an], [Iowa History Journal][ih] |
+| Los bancos cerrados en marzo; el juez al que casi ahorcan en abril | El juez Charles Bradley, en Le Mars, cerca de Sioux City, 27 de abril de 1933. Leído en el resumen del buscador | [Annals of Iowa][an], [Iowa History Journal][ih] |
 | Cientos de personas vitorean al acusado | Confirmado | [Forbes][fo] |
 | Los dos jurados que habían pagado; «un maldito timo» | Confirmado. En el original: «Damned scheme» | [Sentencia][sj] |
 | Diez años; de 700.000 a 800.000 dólares; «fantásticas y absurdas» | Confirmado. Condenado el 15 de noviembre de 1933. La cantidad y la frase son del tribunal de apelación | [Sentencia][sj], [Detroit Lakes Tribune][dl] |
