@@ -54,6 +54,10 @@ Vídeos horizontales generados solo con código (sin créditos ni marcas de agua
 - `ep10.py`: escenas del episodio 10 (mismas opciones que `ep01.py`).
 - `ep10_cortos.py`: los tres Shorts del episodio 10 (`nemo`, `sobrina`, `filtro`).
 - `ep10_portadas.py`: miniaturas y portadas del episodio 10. Uso: `python3 timos/ep10_portadas.py carpeta`.
+- `boston.py`: personajes, objetos y decorados del Boston de 1920, más el barco, Nueva Orleans y Río (se apoya en los módulos anteriores).
+- `ep11.py`: escenas del episodio 11 (mismas opciones que `ep01.py`).
+- `ep11_cortos.py`: los tres Shorts del episodio 11 (`cuenta`, `quien`, `rapidos`).
+- `ep11_portadas.py`: miniaturas y portadas del episodio 11. Uso: `python3 timos/ep11_portadas.py carpeta`.
 - `episodios/01-publicacion.md`: título, descripción, capítulos y orden de publicación.
 - `subir.py`: sube el episodio y sus Shorts a YouTube como privados, con los datos de `episodios/NN-publicacion.md`. `--ver` enseña lo que subiría.
 - `guion_eiffel.py` y `clip_eiffel.py`: clip de prueba de la Torre Eiffel.

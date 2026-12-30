@@ -1655,7 +1655,7 @@ def s_otras(t):
 
 def s_mismo16(t):
     b, h = cuando(156, "«Funciona") - .1, cuando(156, "A mi cuñado") - .1; im = calle11(300); H2 = calle_hoy(); im.paste(H2.crop((120, 0, 312, H)).convert("RGB"), (192, 0)); f = (t - b) if t > b else 0
-    cara(im, "cunado", 36, 76, t, 156 if t > b else None, "pillo", 0); v = Image.new("RGBA", (W, H)); s = retrato("cuhoy", q5(boca(156, t)) if t > b else 0, parpadeo(t), 0, "pillo"); pega(im, s, 206, 76); d = lapiz(im); d.rectangle((190, 0, 194, H), fill=C["gold"]); pega(im, placa("1920", "ink", "gold", t=16), 62, 16); pega(im, placa("HOY", "ink", "gold", t=16), 262, 16); d = lapiz(im); pega(im, movil10(("+50 %",), "mint", 60, 84), 318, 100); pega(im, gira(pagarito(), -8), 142, 140); return im
+    cara(im, "cunado", 36, 76, t, 156 if t > b else None, "pillo", 0); v = Image.new("RGBA", (W, H)); s = retrato("cuhoy", q5(boca(156, t)) if t > b else 0, parpadeo(t), 0, "pillo"); pega(im, s, 206, 76); d = lapiz(im); d.rectangle((190, 0, 194, H), fill=C["gold"]); pega(im, placa("1920", "ink", "gold", t=16), 62, 16); pega(im, placa("HOY", "ink", "gold", t=16), 262, 16); d = lapiz(im); pega(im, movil10(("+50",), "mint", 60, 84), 318, 100); pega(im, gira(pagarito(), -8), 142, 140); return im
 
 
 son(ini(156), "zas", .5); son(cuando(156, "«Funciona"), "pop", .8); son(cuando(156, "A mi cuñado"), "moneda", .6)

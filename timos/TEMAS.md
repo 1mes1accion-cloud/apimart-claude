@@ -22,7 +22,7 @@ Lo marcado como `idea` está escrito de memoria y hay que contrastarlo antes de 
 
 | # | Título provisional | La historia | Estado |
 |---|---|---|---|
-| 11 | Ponzi: hacían cola para que los estafara | Carlo Ponzi, Boston, 1920 | guion |
+| 11 | Ponzi: hacían cola para que los estafara | Carlo Ponzi, Boston, 1920 | aprobado |
 | 12 | ¿Quién compra un puente? | George C. Parker y el puente de Brooklyn | idea |
 | 13 | La máquina de fabricar dinero | Lustig y la «caja rumana» | idea |
 | 14 | La herencia del pirata Drake | Oscar Hartzell, años 1920-1930 | idea |
