@@ -1266,7 +1266,7 @@ son(ini(117), "flash", .6); son(ini(117) + .6, "flash", .5); son(cuando(117, "Y 
 
 
 def s_costumbre(t):
-    b = cuando(118, "tenemos") - .1; im = celda().copy(); osc(im, 5, 300, 190, "sentado" if t > b else "pie", izq=True, k=1.5); cara(im, _DIR, 10, 66, t, 118, "firme" if t < b else "pillo", 1); s = felpudo13(); t > b and pone(im, s, t, b, 244, 184, dy=50); return im
+    b = cuando(118, "tenemos") - .1; im = celda().copy(); osc(im, 5, 322, 184, "sentado" if t > b else "pie", izq=True, k=1.5); cara(im, _DIR, 10, 66, t, 118, "firme" if t < b else "pillo", 1); s = felpudo13(); t > b and pone(im, s, t, b, 214, 166, dy=60); return im
 
 
 son(cuando(118, "tenemos"), "golpe", .7); son(fin(118) - .3, "llaves", .8)
@@ -1501,7 +1501,7 @@ def _taqb(): c = capa(74, 84); d = lapiz(c); d.rectangle((6, 22, 66, 82), fill=C
 
 
 def s_visitar(t):
-    c = cuando(145, "Y la entrada") - .1; im = buckland13(t, "dia"); pega(im, G_(_taqb(), 1.2), 6, 96); [fig(im, hoy(k, izq=True), 104 + 34 * k - 6 * ((t - ini(145)) * .8), 206 - 1.2 * abs(math.sin(t * 4 + k)), k=1.2) for k in range(7)]
+    c = cuando(145, "Y la entrada") - .1; im = buckland13(t, "dia"); pega(im, G_(_taqb(), 1.2), 6, 96); [fig(im, hoy(k, izq=True), 126 + 34 * k - 6 * ((t - ini(145)) * .8), 206 - 1.2 * abs(math.sin(t * 4 + k)), k=1.2) for k in range(7)]
     if t > c: balanza(im, 270, 40, .75, (moneda(9),), (G_(saco8(), .9),), .8); pega(im, placa("ENTRADA", "ink", "white"), 164, 22); pega(im, placa("ABOGADO", "ink", "gold"), 300, 22)
     return im
 
